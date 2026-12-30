@@ -3446,7 +3446,7 @@ window.MidiSeq = {
     const g = at.id.replace(/-?\d+$/, ''), L = vis.filter(c => c.id.replace(/-?\d+$/, '') === g);
     return { itens: L.map(c => ({ id: c.id, sym: '' })), ini: L.indexOf(at) };
   },
-  mostrar(it) { const c = it.id && document.getElementById(it.id); if (!c) return; const som = window.playChordAudio; window.playChordAudio = () => {}; try { c.click(); } finally { window.playChordAudio = som; } it.sym = activeDockChord.symbol; }
+  mostrar(it) { const c = it.id && document.getElementById(it.id); if (!c) return; if (c.classList.contains('chord-card-active')) { it.sym = activeDockChord.symbol; return; } const som = window.playChordAudio; window.playChordAudio = () => {}; try { c.click(); } finally { window.playChordAudio = som; } it.sym = activeDockChord.symbol; }
 };
 </script>
 <script src="midi.js"></script>

@@ -2,6 +2,12 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v15 (2026-12-30)
+- Praticar em ciclos: ao chegar no fim, a prática volta ao começo sozinha e só termina no botão Parar prática. A linha de aviso mostra o número do ciclo.
+- A prática continua ligada ao trocar de acorde, tom, abertura ou área. Quando o app toca a música, ela faz uma pausa e volta quando o som para.
+- Acordes repetidos precisam ser tocados de novo para contar.
+- Correção: na Composição, a prática do trecho travava no último acorde.
+
 ## v14 (2026-12-30)
 - Revisão das aberturas de acordes do app inteiro. Nas aulas e clichês, contando os 12 tons, 580 de 2.388 acordes tinham mãos cruzadas, polegares colados ou notas fora do alcance. Agora nenhum tem.
 - Dedilhado calculado pela distância entre as notas, com pelo menos três semitons entre os dois polegares.

@@ -115,8 +115,8 @@
   }
   // modo Praticar (midi.js): nota por nota, subindo e descendo
   window.MidiSeq = {
-    montar() {
-      parar(); labStop(); const c = dock.cur; if (!c || !c.notes.length) return null;
+    montar(op, suave) {
+      if (!suave) { parar(); labStop(); } const c = dock.cur; if (!c || !c.notes.length) return null;
       const vistas = new Set(), n = c.notes.filter(x => x.c !== 'lh' && !vistas.has(x.midi) && vistas.add(x.midi)).sort((a, b) => a.midi - b.midi); if (!n.length) return null;
       return { itens: n.concat(n.slice(0, -1).reverse()).map(x => ({ sym: pcName(x.label) + (x.deg ? ' (' + x.deg + ')' : ''), alvo: [x.midi] })), ini: 0 };
     }

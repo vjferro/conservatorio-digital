@@ -97,7 +97,7 @@
       <div class="linha sorteio"><button type="button" class="btn novo" data-sorteia>↻ Nova combinação</button><button type="button" class="btn ghost" id="anterior"${hist.length ? '' : ' disabled'}>Voltar à anterior</button>${st.semente || Object.keys(st.escolhas).length ? '<button type="button" class="btn ghost" id="refazer">Sugestão inicial</button>' : ''}<span class="why">${Object.keys(st.fixos).length ? 'O que você escolheu à mão fica preso no sorteio.' : 'Sorteia outras passagens e outros empréstimos para a música toda.'}</span></div>
       ${R.secs.map(s => `<section class="secao">${s.nome || R.secs.length > 1 ? `<h2>${esc(s.nome || 'Música')}</h2>` : ''}<div class="chart">${s.bars.map(b => compasso(b)).join('')}</div>${s.bars.some(b => b.n === st.sel) ? `<div class="det" id="det">${detalhe(s.bars.find(b => b.n === st.sel))}</div>` : ''}</section>`).join('')}
       ${estudo()}`;
-    if (tocando) recarregar(); if (window.Midi) Midi.parar();
+    if (tocando) recarregar(); if (window.Midi) Midi.refazer();
     salvarSt();
   }
   const compasso = b => `<button type="button" class="cp" data-bar="${b.n}" aria-pressed="${b.n === st.sel}"><span class="de" data-n="${b.n + 1}">${b.fs.map(f => `<span>${esc(Comp.simbolo({ ...f.orig, root: bestRoot(f.orig.root, 'tri') }))}</span>`).join('')}</span><span class="pa">${R.voz.filter(v => v.bar === b.n).map(v => `<span class="t-${v.papel}" data-ev="${v.id}">${esc(v.sym)}</span>`).join('')}</span></button>`;
@@ -221,7 +221,7 @@
   const botoes = () => { const on = !!toc && toc.longo; $('dk-comp').textContent = on ? '■ Parar' : '▶ Composição'; $('dk-comp').setAttribute('aria-pressed', String(on)); };
   function parar() {
     const t = toc; toc = null; timers.forEach(clearTimeout); timers = []; if (t) { clearInterval(t.rel); if (t.bat && window.Bateria) Bateria.stop(); }
-    sinos.forEach(o => { try { o.stop(); } catch (e) {} }); sinos = []; if (window.Som && Som.ok) Som.stopAll(); apaga(); botoes();
+    sinos.forEach(o => { try { o.stop(); } catch (e) {} }); sinos = []; if (window.Som && Som.ok) Som.stopAll(); apaga(); botoes(); if (window.Midi) Midi.voltar();
   }
   function acende(v) {
     apaga(); mostrar(v); if (v.tomT) { $('dk-fn').textContent = `Tom de ${v.tomT}${suf()} · ${v.fn || ''}`; if (treino.tom !== v.tomT) { treino.tom = v.tomT; refazTreino(); } } if (!toc || !toc.marca) return;
@@ -258,7 +258,7 @@
     avancar(atraso, passo);
   }
   function tocar(vs, marca, op = {}) {
-    parar(); if (window.Midi) Midi.parar(); if (!vs.length) return;
+    parar(); if (!vs.length) return; if (window.Midi) Midi.pausar();
     const T = toc = { p: partitura(vs, op.longo ? ritmoAtual() : 'bloco'), pos: 0, i: 0, marca, longo: !!op.longo, treino: !!op.treino, orig: !!op.orig };
     if (op.bar) { const m = T.p.marcas.find(x => x.v.bar === op.bar); if (m) ir(T, m.t); }
     if (window.Som) Som.resume();
@@ -352,8 +352,8 @@
   /* modo Praticar (midi.js) */
   window.MidiSeq = {
     opcoes: [['musica', 'Música toda'], ['trecho', 'Trecho do compasso'], ['tons', 'Trecho nos 12 tons']],
-    montar(op) {
-      if (!R || !R.voz) return null; parar();
+    montar(op, suave) {
+      if (!R || !R.voz) return null; if (!suave) parar();
       if (op === 'musica') return { itens: R.voz, ini: Math.max(0, R.voz.findIndex(v => v.bar === st.sel)) };
       const tons = tonsTreino(), i = Math.max(0, tons.indexOf(treino.tom)), L = op === 'tons' ? tons.slice(i).concat(tons.slice(0, i)) : [tons[i]];
       return { itens: abrir(L.flatMap(trecho), st.estilo), ini: 0 };

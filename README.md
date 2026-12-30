@@ -19,7 +19,7 @@ Não precisa instalar nada. Para usar um teclado MIDI, ligue o cabo USB antes de
 | Melodia | Escalas, dedilhados, arpejos, ornamentos, frases e improviso com bateria |
 | Composição | Recebe uma sequência de acordes e devolve uma versão rearmonizada, com acordes de passagem e empréstimo modal |
 
-Em todas as áreas há teclado fixo com graus e dedos, timbres, bateria, teclado MIDI e o modo **Praticar**.
+Em todas as áreas há teclado fixo com graus e dedos, timbres, bateria, teclado MIDI e o modo **Praticar**, que espera o acorde certo e repete a sequência em ciclos até você desligar.
 
 ### Aberturas
 

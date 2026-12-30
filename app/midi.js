@@ -55,6 +55,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       teclas = new Map();
       caixa.querySelectorAll('rect').forEach(r => { const on = /\((\d+)\)/.exec(r.getAttribute('onclick') || ''); const m = r.dataset.m !== undefined ? +r.dataset.m : on ? +on[1] : null; if (m !== null) teclas.set(m, r); });
     }
+    const alvoDe = it => !!it && Array.isArray(it.alvo); // na Composição, alvo é só uma marca do acorde de chegada
     const centro = r => +r.getAttribute('x') + r.getAttribute('width') / 2;
     const FL = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
     function nome(m) { // usa a grafia escrita na tecla, se houver
@@ -65,7 +66,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       let a = [];
       if (typeof activeDockChord !== 'undefined' && activeDockChord) a = activeDockChord.lh.map(m => ({ m, h: 'lh' })).concat(activeDockChord.rh.map(m => ({ m, h: 'rh' })));
       else teclas.forEach((r, m) => { const h = ['lh', 'rh', 'ct', 'tn', 'av', 'ap'].find(c => r.classList.contains(c)); if (h) a.push({ m, h }); });
-      const it = prat && prat.itens[prat.i]; if (it && it.alvo) a = it.alvo.map(m => ({ m, h: it.h || 'rh' }));
+      const it = prat && prat.itens[prat.i]; if (alvoDe(it)) a = it.alvo.map(m => ({ m, h: it.h || 'rh' }));
       const temMaos = a.some(x => x.h === 'lh') && a.some(x => x.h === 'rh');
       if (temMaos && cf.maos !== 'duas') a = a.filter(x => x.h === cf.maos);
       const vistos = new Set(); alvos = a.filter(x => !vistos.has(x.m) && vistos.add(x.m)).sort((x, y) => x.m - y.m);
@@ -78,17 +79,17 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     }
 
     /* ---------- estado do que está pressionado ---------- */
-    const dedos = new Set(), pedal = new Set(), marcadas = new Set(), velhas = new Set(); let durante = false, fim = '', pisando = false, prat = null, travado = false;
+    const dedos = new Set(), pedal = new Set(), marcadas = new Set(), velhas = new Set(); let durante = false, pausada = false, pisando = false, prat = null, travado = false;
     const tocadas = () => new Set([...dedos, ...pedal, ...marcadas]);
     const casa = (a, b) => cf.oitava === 'livre' ? (a - b) % 12 === 0 : a === b;
     let ativo = false; // só pinta quando há MIDI ou prática
     function pintar() {
-      const T = [...tocadas()].filter(m => !velhas.has(m) || alvos.some(x => casa(m, x.m)));
+      const T = [...tocadas()].filter(m => !velhas.has(m) || (!(prat && prat.solta) && alvos.some(x => casa(m, x.m))));
       caixa.querySelectorAll('.mk-ov').forEach(e => e.remove());
       teclas.forEach((r, m) => {
         const alvo = alvos.find(x => x.m === m), ok = alvo && T.some(t => casa(t, m)), aperta = T.includes(m), certa = aperta && alvos.some(x => casa(m, x.m));
-        r.style.fill = ok || certa ? '#22c55e' : aperta ? (alvos.length ? '#f43f5e' : '#fbbf24') : prat && prat.itens[prat.i].alvo && !alvo ? (preta(m) ? '#0f172a' : '#f8fafc') : '';
-        r.classList.toggle('mk-falta', !!(prat && alvo && !ok));
+        r.style.fill = ok || certa ? '#22c55e' : aperta ? (alvos.length ? '#f43f5e' : '#fbbf24') : prat && alvoDe(prat.itens[prat.i]) && !alvo ? (preta(m) ? '#0f172a' : '#f8fafc') : '';
+        r.classList.toggle('mk-falta', !!(prat && !pausada && alvo && !ok));
         if (alvo && alvo.dedo && cf.dedos) {
           const w = +r.getAttribute('width'), H = +r.getAttribute('height'), k = preta(m) ? w * .4 : w * .27, bh = Math.max(...[...teclas].filter(([n]) => preta(n)).map(([, e]) => +e.getAttribute('height')));
           const y = preta(m) ? k + H * .14 : bh + k + 1, g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'mk-ov');
@@ -98,26 +99,26 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       });
       const falta = alvos.filter(x => !T.some(t => casa(t, x.m))), erradas = T.filter(t => alvos.length && !alvos.some(x => casa(t, x.m)));
       if (prat || ativo) {
-        const it = prat && prat.itens[prat.i], px = prat && prat.itens[prat.i + 1]; lin.hidden = false;
+        const it = prat && prat.itens[prat.i], px = prat && prat.itens.length > 1 && prat.itens[seguinte()]; lin.hidden = false;
         const f = falta.map(x => nome(x.m) + (x.dedo && cf.dedos ? ` (${x.h === 'lh' ? 'ME' : 'MD'} ${x.dedo})` : '')).join(', ');
-        txt.innerHTML = (prat ? `<b>${prat.i + 1} de ${prat.itens.length}</b> ${it.sym ? `<b>${esc(it.sym)}</b> ` : ''}` : '') +
+        txt.innerHTML = (prat ? `${prat.ciclo > 1 ? `Ciclo ${prat.ciclo} · ` : ''}<b>${prat.i + 1} de ${prat.itens.length}</b> ${it.sym ? `<b>${esc(it.sym)}</b> ` : ''}` : '') +
           (!alvos.length ? 'Escolha um acorde para ver as teclas.' : falta.length ? `<span class="f">Faltam: ${esc(f)}</span>` : erradas.length ? '' : '<span class="o">Certo!</span>') +
           (erradas.length ? ` <span class="r">Fora do acorde: ${esc(erradas.map(nome).join(', '))}</span>` : '') + (px && px.sym ? ` · Próximo: <b>${esc(px.sym)}</b>` : '');
         lin.classList.toggle('certo', !!alvos.length && !falta.length && !erradas.length);
       } else lin.hidden = true;
-      if (fim && !prat) { lin.hidden = false; lin.classList.add('certo'); txt.textContent = fim; }
+      if (prat && pausada) { lin.classList.remove('certo'); txt.textContent = 'Prática em pausa enquanto o app toca. Ela volta sozinha quando o som parar.'; }
       q('.mi-ant').hidden = q('.mi-pro').hidden = !prat; if (prat) q('.mi-ant').disabled = !prat.i;
       return alvos.length > 0 && !falta.length && !erradas.length;
     }
     const atualizar = () => { mapear(); lerAlvos(); return pintar(); };
     // a página redesenha o teclado a cada acorde
-    new MutationObserver(ms => { if (!ms.some(m => m.target === caixa)) return; if (prat && Date.now() - prat.t > 150) return parar(); atualizar(); }).observe(caixa, { childList: true });
+    const olho = new MutationObserver(ms => { if (!ms.some(m => m.target === caixa)) return; if (prat && !pausada) return trocou(); atualizar(); }); olho.observe(caixa, { childList: true });
 
     function apertou(m) {
-      if (m !== null) velhas.delete(m); if (travado) durante = true; else fim = '';
-      const ok = pintar(); if (!prat || !ok || travado) return;
-      travado = true; durante = false; prat.certos++; dedos.forEach(x => velhas.add(x)); pedal.clear();
-      setTimeout(() => { travado = false; if (!prat) return; marcadas.clear(); if (prat.i + 1 >= prat.itens.length) return concluir(); irPara(prat.i + 1); if (durante) { durante = false; apertou(null); } }, prat.itens[prat.i].alvo ? 60 : 380);
+      if (m !== null) velhas.delete(m); if (travado) durante = true;
+      const ok = pintar(); if (!prat || pausada || !ok || travado) return;
+      travado = true; durante = false; const eu = prat; dedos.forEach(x => velhas.add(x)); pedal.clear();
+      setTimeout(() => { if (prat !== eu) return; travado = false; if (pausada) return; marcadas.clear(); avancar(); if (durante) { durante = false; apertou(null); } }, alvoDe(prat.itens[prat.i]) ? 60 : 380);
     }
 
     /* ---------- som do que chega pelo MIDI ---------- */
@@ -151,29 +152,42 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     addEventListener('message', e => {
       const d = e.data; if (!d || d.app !== 'harmonia' || e.source !== parent) return;
       if (d.midiEstado) mostrarEstado(d.midiEstado, clicou); else if (d.midiMsg) mensagem(d.midiMsg);
-      if (d.stopDrums) { if (prat) parar(); soltarTudo(); }
+      if (d.stopDrums) soltarTudo(); // trocar de área não desliga a prática
     });
     if (solto) con.hidden = true; else pedir('estado');
 
     /* ---------- modo Praticar ---------- */
     const sel = q('.mi-seq'), pb = q('.mi-prat');
     const opcoes = () => { const s = temSeq(); if (s && s.opcoes) { const v = sel.value; sel.innerHTML = s.opcoes.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join(''); if (v) sel.value = v; sel.hidden = false; } };
-    function irPara(i) { prat.i = i; prat.t = Date.now(); const it = prat.itens[i], s = temSeq(); if (s && s.mostrar) s.mostrar(it, i); atualizar(); }
+    function irPara(i) { prat.i = i; prat.solta = false; const it = prat.itens[i], s = temSeq(); if (prat.mostrar) prat.mostrar(it); else if (s && s.mostrar) s.mostrar(it, i); olho.takeRecords(); mapear(); lerAlvos();
+      if (alvos.length && alvos.every(x => [...dedos].some(t => casa(t, x.m)))) { prat.solta = true; dedos.forEach(m => velhas.add(m)); } // acorde igual ao anterior: precisa tocar de novo
+      pintar(); }
+    /* a prática roda em ciclos: depois do último item volta ao primeiro e só para no botão */
+    const mesmo = (a, b) => alvoDe(a) && alvoDe(b) && a.alvo.join() === b.alvo.join();
+    function seguinte() { const L = prat.itens; return prat.i + 1 < L.length ? prat.i + 1 : L.length > 2 && mesmo(L[0], L[L.length - 1]) ? 1 : 0; }
+    function avancar() { const j = seguinte(); if (j <= prat.i) prat.ciclo++; irPara(j); }
+    // o conteúdo mudou (tom, abertura, outro acorde): a prática continua com o que está na tela
+    function refazer(manter) {
+      if (!prat) return; if (pausada) { prat.suja = true; return; }
+      const s = temSeq(), r = s ? s.montar(sel.value, true) : null, L = r && r.itens.length ? r.itens : [{}], n = prat.itens.length;
+      marcadas.clear(); travado = false; prat = { itens: L, i: 0, ciclo: prat.ciclo }; irPara(manter && n === L.length ? Math.min(manter.i, n - 1) : r && r.ini || 0);
+    }
+    function trocou() { const v = window.AberturaPag && AberturaPag.atual(), j = v ? prat.itens.indexOf(v) : -1; if (j < 0) return refazer(); marcadas.clear(); travado = false; irPara(j); }
     function comecar() {
       const s = temSeq(); const r = s ? s.montar(sel.value) : { itens: [{}], ini: 0 }; if (!r || !r.itens.length) { lin.hidden = false; txt.textContent = 'Escolha um acorde primeiro.'; return; }
-      fim = ''; marcadas.clear(); prat = { itens: r.itens, i: 0, certos: 0 }; pb.textContent = 'Parar prática'; pb.setAttribute('aria-pressed', 'true');
+      marcadas.clear(); pausada = false; travado = false; prat = { itens: r.itens, i: 0, ciclo: 1 }; pb.textContent = 'Parar prática'; pb.setAttribute('aria-pressed', 'true');
       const m = document.getElementById('dk-min'); if (document.documentElement.classList.contains('dock-min') && m) m.click(); irPara(r.ini || 0); if (innerWidth < 700) setTimeout(() => caixa.scrollIntoView({ block: 'end' }), 60);
     }
-    function parar() { prat = null; travado = false; marcadas.clear(); pb.textContent = 'Praticar'; pb.setAttribute('aria-pressed', 'false'); atualizar(); }
-    function concluir() { const n = prat.certos, t = prat.itens.length; parar(); fim = `Fim da sequência: ${n} de ${t} ${t === 1 ? 'tocado' : 'tocados'} certo. Clique em Praticar para repetir.`; pintar(); }
+    function parar() { prat = null; travado = pausada = false; marcadas.clear(); pb.textContent = 'Praticar'; pb.setAttribute('aria-pressed', 'false'); atualizar(); }
     pb.addEventListener('click', () => prat ? parar() : comecar());
     sel.addEventListener('change', () => { if (prat) comecar(); });
-    q('.mi-pro').addEventListener('click', () => { if (!prat) return; marcadas.clear(); if (prat.i + 1 < prat.itens.length) irPara(prat.i + 1); else concluir(); });
+    q('.mi-pro').addEventListener('click', () => { if (!prat) return; travado = false; marcadas.clear(); avancar(); });
     q('.mi-ant').addEventListener('click', () => { if (prat && prat.i) { marcadas.clear(); irPara(prat.i - 1); } });
     [['.mi-maos', 'maos', 'value'], ['.mi-oit', 'oitava', 'value'], ['.mi-ded', 'dedos', 'checked'], ['.mi-som', 'som', 'checked']].forEach(([s, k, p]) => q(s).addEventListener('change', e => { cf[k] = e.target[p]; salvar(); if (k === 'som' && !cf.som) [...dedos, ...pedal].forEach(cala); atualizar(); }));
     // sem teclado físico: na prática, cada clique prende ou solta a tecla da tela
-    caixa.addEventListener('pointerdown', e => { if (!prat || travado) return; const r = e.target.closest('rect'); for (const [m, x] of teclas) if (x === r) { if (marcadas.has(m)) marcadas.delete(m); else marcadas.add(m); if (prat.itens[prat.i].alvo && !alvos.some(a => casa(m, a.m))) setTimeout(() => { marcadas.delete(m); pintar(); }, 300); apertou(m); } });
-    window.Midi = { parar: () => { if (prat) parar(); }, get praticando() { return !!prat; } };
+    caixa.addEventListener('pointerdown', e => { if (!prat || travado || pausada) return; const r = e.target.closest('rect'); for (const [m, x] of teclas) if (x === r) { if (marcadas.has(m)) marcadas.delete(m); else marcadas.add(m); if (alvoDe(prat.itens[prat.i]) && !alvos.some(a => casa(m, a.m))) setTimeout(() => { marcadas.delete(m); pintar(); }, 300); apertou(m); } });
+    window.Midi = { refazer: () => { if (prat) refazer({ i: prat.i }); }, este: (v, mostrar) => { if (prat) { marcadas.clear(); travado = false; prat = { itens: [v], i: 0, ciclo: prat.ciclo, mostrar }; irPara(0); } else mostrar(v); },
+      pausar: () => { if (prat) { pausada = true; marcadas.clear(); travado = false; pintar(); } }, voltar: () => { if (!prat || !pausada) return; pausada = false; if (prat.suja) refazer({ i: prat.i }); else irPara(prat.i); }, get praticando() { return !!prat; } };
     addEventListener('DOMContentLoaded', opcoes); opcoes(); atualizar();
   }
 }

@@ -32,7 +32,7 @@
     gaveta.prepend(barra);
     const sel = barra.querySelector('.ab-sel');
     const sinc = () => { sel.value = A.geral; const f = P.fixo && P.fixo(); sel.disabled = !!f; sel.title = f ? 'Nesta parte, cada exercício já ensina uma abertura. Use Comparar aberturas para ouvir outras.' : 'Vale para todos os acordes. Em Comparar aberturas você escolhe por tipo de acorde.'; };
-    const mudou = () => { if (window.Midi) Midi.parar(); P.atualizar(); const v = P.atual(); if (v && !(P.fixo && P.fixo())) { const b = base(v); P.mostrar({ ...v, ...A.aplicar(b, v.ant) }); } sinc(); };
+    const mudou = () => { P.atualizar(); const v = P.atual(); if (v && !(P.fixo && P.fixo())) { const b = base(v); P.mostrar({ ...v, ...A.aplicar(b, v.ant) }); } sinc(); if (window.Midi) Midi.refazer(); };
     const base = v => ({ sym: v.sym, lh: (v.base || v).lh, rh: (v.base || v).rh });
     sel.addEventListener('change', () => { A.escolherGeral(sel.value); mudou(); });
     addEventListener('hashchange', () => setTimeout(sinc, 0));
@@ -69,15 +69,15 @@
     }
     barra.querySelector('.ab-cmp').addEventListener('click', () => {
       cur = P.atual(); if (!cur) { const t = document.querySelector('.mi-txt'), l = document.querySelector('.mi-lin'); if (t && l) { l.hidden = false; t.textContent = 'Clique em um acorde primeiro para comparar as aberturas dele.'; } return; }
-      if (window.Midi) Midi.parar(); const q = A.daVez(cur.sym); pos = { [q.modo]: q.n || 0 }; pintar(); dlg.showModal(); dlg.scrollTop = 0;
+      const q = A.daVez(cur.sym); pos = { [q.modo]: q.n || 0 }; pintar(); dlg.showModal(); dlg.scrollTop = 0;
     });
     dlg.addEventListener('click', e => {
       if (e.target === dlg) return dlg.close(); const b = e.target.closest('button'); if (!b) return; const { f, id } = b.dataset;
       if (f === 'x') return dlg.close();
       if (f === 'ouvir') return P.tocar(mapa[id]);
       if (f === 'outra') { pos[id] = (pos[id] || 0) + 1; const y = dlg.scrollTop; pintar(); dlg.scrollTop = y; P.tocar(mapa[id]); const n = dlg.querySelector(`[data-f="outra"][data-id="${id}"]`); if (n) n.focus(); return; }
-      if (f === 'ver') { dlg.close(); return P.mostrar(mapa[id]); }
-      if (f === 'usar') { A.escolherTipo(cur.sym, id, pos[id] || 0); dlg.close(); const v = mapa[id]; if (window.Midi) Midi.parar(); P.atualizar(); P.mostrar(v); sinc(); }
+      if (f === 'ver') { dlg.close(); return window.Midi ? Midi.este(mapa[id], P.mostrar) : P.mostrar(mapa[id]); }
+      if (f === 'usar') { A.escolherTipo(cur.sym, id, pos[id] || 0); dlg.close(); const v = mapa[id]; P.atualizar(); P.mostrar(v); sinc(); if (window.Midi) Midi.refazer(); }
     });
     sinc();
   }
