@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keys Academy Studio | Catálogo de 24 Lições &amp; Dicionário de Acordes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              950: '#070a10',
+              900: '#0d121c',
+              850: '#111827',
+              800: '#161f30',
+              700: '#212e45',
+              600: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070a10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #212e45;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    .piano-white-key {
+      transition: fill 0.1s ease;
+      cursor: pointer;
+    }
+    .piano-white-key:hover {
+      fill: #e2e8f0;
+    }
+    .piano-black-key {
+      transition: fill 0.1s ease;
+      cursor: pointer;
+    }
+    .piano-black-key:hover {
+      fill: #334155;
+    }
+
+    .chord-card-active {
+      border-color: #f59e0b !important;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .glass-panel {
+      background: rgba(13, 18, 28, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-studio-950 text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 pb-[300px]">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90 shadow-xl shadow-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('catalog')">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-studio-950 font-extrabold shadow-lg shadow-amber-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-base sm:text-lg text-white block leading-none">
+            Keys Academy <span class="text-amber-400">Studio</span>
+          </span>
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Conservatório Digital • Gospel, Worship &amp; Neo-Soul</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 bg-studio-950/90 p-1 rounded-xl border border-slate-800">
+        <button id="tab-catalog" onclick="switchView('catalog')"
+                class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-studio-950 shadow">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Catálogo (24 Lições)</span>
+        </button>
+
+        <button id="tab-classroom" onclick="switchView('classroom')"
+                class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-studio-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="hidden md:inline">Sala de Aula</span>
+          <span class="md:hidden">Aula</span>
+        </button>
+
+        <button id="tab-cliches" onclick="switchView('cliches')"
+                class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-studio-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span class="hidden sm:inline">Clichês Gospel &amp; Walk-Ups</span>
+          <span class="sm:hidden">Clichês</span>
+        </button>
+
+        <button id="tab-dictionary" onclick="switchView('dictionary')"
+                class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-studio-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          <span>Dicionário</span>
+        </button>
+      </nav>
+
+      <!-- Student Progress Pill -->
+      <div class="hidden lg:flex items-center gap-3 bg-studio-950 border border-slate-800 px-3.5 py-1.5 rounded-xl">
+        <div class="text-right">
+          <span class="text-[10px] uppercase tracking-wider text-slate-400 block font-semibold">Seu Progresso</span>
+          <span id="header-progress-text" class="text-xs font-mono font-bold text-amber-400">0 / 23 concluídas</span>
+        </div>
+        <div class="w-20 h-2 bg-studio-800 rounded-full overflow-hidden">
+          <div id="header-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       VIEW 1: CATÁLOGO DE LIÇÕES (23 LIÇÕES COMPLETAS)
+       ========================================================================== -->
+  <section id="view-catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-studio-900 via-studio-850 to-studio-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+              Trilha Completa de Teclado Moderno
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+              Inspirado em @Thiaguinhokeys, Thiago Rosário &amp; Tiago Mallen
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
+            Catálogo de Estudos: <span class="text-amber-400">24 Lições Práticas</span>
+          </h1>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
+            Domine acordes de passagem, Movimento 1-2 com Drop 2, Walk-Ups gospel americanos, rearmonização de hinos, fundo musical worship e aberturas profissionais com diagramas visuais e áudio interativo.
+          </p>
+        </div>
+
+        <!-- Mobile/Tablet Progress Card -->
+        <div class="bg-studio-950/90 border border-slate-800 rounded-2xl p-4 sm:p-5 min-w-[260px] shrink-0">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Progresso de Estudo</span>
+            <span id="card-progress-pct" class="font-mono text-sm font-extrabold text-amber-400">0%</span>
+          </div>
+          <div class="w-full h-2.5 bg-studio-800 rounded-full overflow-hidden mb-2.5">
+            <div id="card-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="card-progress-count">0 de 23 lições estudadas</span>
+            <button onclick="switchView('cliches')" class="text-amber-400 hover:underline font-bold">
+              Clichês &amp; Walk-Ups →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search & Filters Bar -->
+    <div class="bg-studio-900/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="catalog-search" type="text" placeholder="Buscar lição, acorde, técnica (ex: Drop 2, SubV7, Hinos, Worship, Diminuto)..."
+                 oninput="renderCatalog()"
+                 class="w-full bg-studio-950 border border-slate-800 focus:border-amber-500/60 focus:outline-none rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 placeholder-slate-500" />
+        </div>
+
+        <!-- Level Filter -->
+        <div class="flex items-center gap-2">
+          <label for="catalog-level-filter" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Nível:</label>
+          <select id="catalog-level-filter" onchange="renderCatalog()"
+                  class="bg-studio-950 border border-slate-800 focus:border-amber-500/60 focus:outline-none rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-200 font-medium">
+            <option value="all">Todos os Níveis</option>
+            <option value="Iniciante">Iniciante</option>
+            <option value="Intermediário">Intermediário</option>
+            <option value="Avançado">Avançado</option>
+          </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="flex items-center gap-2">
+          <label for="catalog-status-filter" class="text-xs font-semibold text-slate-400 whitespace-nowrap">Status:</label>
+          <select id="catalog-status-filter" onchange="renderCatalog()"
+                  class="bg-studio-950 border border-slate-800 focus:border-amber-500/60 focus:outline-none rounded-xl px-3 py-2.5 text-xs sm:text-sm text-slate-200 font-medium">
+            <option value="all">Todas</option>
+            <option value="pending">Pendentes</option>
+            <option value="completed">Estudadas ✓</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="catalog-category-pills" class="flex flex-wrap gap-2 pt-1">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+
+    <!-- Lessons Grid -->
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 22 Lesson Cards injected via JS -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2: SALA DE AULA INTERATIVA DA LIÇÃO SELECIONADA
+       ========================================================================== -->
+  <section id="view-classroom" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <!-- Top Breadcrumb & Lesson Switcher -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-studio-900/80 border border-slate-800 rounded-2xl p-4">
+      <div class="flex items-center gap-3">
+        <button onclick="switchView('catalog')"
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-200 text-xs font-semibold border border-slate-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          Voltar ao Catálogo
+        </button>
+
+        <select id="classroom-lesson-select" onchange="openLesson(parseInt(this.value, 10))"
+                class="bg-studio-950 border border-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-amber-400 focus:outline-none focus:border-amber-500 max-w-[240px] sm:max-w-md">
+          <!-- Options injected via JS -->
+        </select>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="classroom-prev-btn" onclick="navigateLesson(-1)"
+                class="px-3 py-2 rounded-xl bg-studio-950 hover:bg-studio-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">
+          ← Anterior
+        </button>
+        <button id="classroom-next-btn" onclick="navigateLesson(1)"
+                class="px-3 py-2 rounded-xl bg-studio-950 hover:bg-studio-800 border border-slate-800 text-xs font-semibold text-slate-300 transition">
+          Próxima →
+        </button>
+        <button id="classroom-complete-btn" onclick="toggleCurrentLessonComplete()"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition border">
+          <!-- Updated dynamically -->
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Lesson Content Container -->
+    <div id="classroom-content" class="space-y-6">
+      <!-- Rendered dynamically by openLesson() -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 2B: CLICHÊS GOSPEL AMERICANO & WALK-UPS (THIAGO ROSÁRIO MOVIMENTO 1-2)
+       ========================================================================== -->
+  <section id="view-cliches" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <!-- Hero Banner -->
+    <div class="bg-gradient-to-r from-studio-900 via-studio-850 to-studio-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+      <div class="absolute -right-20 -top-20 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-400 border border-amber-500/35">
+              Estúdio Gospel Americano
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+              Baseado na aula "Movimento 1-2": Thiago Rosário
+            </span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Clichês do Gospel Americano &amp; <span class="text-amber-400">Walk-Ups</span>
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
+            Domine a linguagem dos pianistas americanos: o <strong class="text-slate-200">Movimento 1-2 com tríades opostas em Drop 2</strong>, <strong class="text-slate-200">Walk-Ups diatônicos, cromáticos e Shout</strong>, passagens 7-3-6 com trítono e turnarounds completos transponíveis em todos os 12 tons.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0">
+          <a href="https://www.youtube.com/watch?v=vVfuvpT8D7o" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold shadow-lg transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            Assistir Aula Base no YouTube
+          </a>
+          <button onclick="openLesson(23)"
+                  class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-studio-950 hover:bg-studio-800 text-amber-300 border border-amber-500/35 text-xs font-bold transition">
+            Abrir como Lição #23 na Sala →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real-Time 12-Key Transposition Bar + Category Filters -->
+    <div id="cliches-controls-panel" class="bg-studio-900/85 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
+      <!-- Populated dynamically by renderClichesView() -->
+    </div>
+
+    <!-- Educational Concept Banner for Movimento 1-2 & Drop 2 (shown when relevant) -->
+    <div id="cliches-concept-banner">
+      <!-- Populated dynamically by renderClichesView() -->
+    </div>
+
+    <!-- Cards Container for Clichés & Walk-Ups -->
+    <div id="cliches-list-container" class="space-y-6">
+      <!-- Populated dynamically by renderClichesView() -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       VIEW 3: DICIONÁRIO DE ACORDES & VOICINGS COMPLETO (12 TONS x 36 QUALIDADES x 5 VOICINGS)
+       ========================================================================== -->
+  <section id="view-dictionary" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <!-- Dictionary Header -->
+    <div class="bg-studio-900/80 border border-slate-800 rounded-3xl p-6 shadow-xl">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+            Consulta Instantânea • 1.500+ Combinações
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+            Dicionário de Acordes &amp; Voicings
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">
+            Escolha a tônica, a qualidade harmônica e o tipo de abertura (Fechada, Inversões, Drop 2 ou Shell Voicing) para ver as mãos no teclado e ouvir o som.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button onclick="playDictionaryChord(false)"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-studio-950 font-bold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Tocar Arpejado
+          </button>
+          <button onclick="playDictionaryChord(true)"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-amber-300 border border-amber-500/30 font-bold text-xs sm:text-sm transition">
+            Tocar em Bloco
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 1: 12 Root Notes -->
+      <div class="mb-5">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          1. Selecione a Tônica (Fundamental):
+        </label>
+        <div id="dict-roots-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-2">
+          <!-- 12 keys injected via JS -->
+        </div>
+      </div>
+
+      <!-- Step 2: 25 Chord Qualities grouped by Family -->
+      <div class="mb-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">
+            2. Selecione a Qualidade / Estrutura Harmônica (36 Qualidades):
+          </label>
+          <div id="dict-family-filters" class="flex flex-wrap items-center gap-1.5">
+            <!-- Family filter chips injected via JS -->
+          </div>
+        </div>
+        <div id="dict-qualities-container" class="space-y-3">
+          <!-- Grouped quality pills injected via JS -->
+        </div>
+      </div>
+
+      <!-- Step 3: 5 Voicing Types -->
+      <div>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+          3. Selecione a Abertura / Voicing das Mãos:
+        </label>
+        <div id="dict-voicings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          <!-- 5 Voicing buttons injected via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Dictionary Output Card (Analysis + Hybrid Trick + Large Visual Diagram) -->
+    <div id="dict-result-panel" class="bg-studio-900/90 border border-slate-800 rounded-3xl p-6 shadow-2xl">
+      <!-- Populated dynamically -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       PERSISTENT FOOTER VIRTUAL PIANO STUDIO DECK (F2 to E5)
+       ========================================================================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-50 glass-panel border-t border-slate-800 shadow-[0_-12px_40px_rgba(0,0,0,0.75)]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5">
+      <!-- Top Control Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <!-- Active Chord Badge + Hand Legend -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 bg-studio-950 border border-slate-800 px-3 py-1 rounded-xl">
+            <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Ativo:</span>
+            <span id="dock-chord-name" class="font-mono text-sm sm:text-base font-extrabold text-amber-400">D9</span>
+            <span id="dock-chord-desc" class="text-[11px] text-slate-400 hidden md:inline border-l border-slate-800 pl-2">Tônica com 9ª adicionada</span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-3 text-[11px] font-medium bg-studio-950/70 px-2.5 py-1 rounded-xl border border-slate-800/80">
+            <span class="flex items-center gap-1.5 text-cyan-300">
+              <span class="w-2.5 h-2.5 rounded-sm bg-cyan-500 inline-block"></span>
+              Mão Esq.
+            </span>
+            <span class="flex items-center gap-1.5 text-amber-300">
+              <span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>
+              Mão Dir.
+            </span>
+          </div>
+        </div>
+
+        <!-- Synth Timbre, Volume & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="replayDockChord()"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Ouvir
+          </button>
+
+          <button id="dock-stop-btn" onclick="stopProgression()"
+                  class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold transition">
+            ■ Parar
+          </button>
+
+          <!-- Timbre Selector -->
+          <div class="flex items-center gap-1.5 bg-studio-950 border border-slate-800 px-2.5 py-1 rounded-xl">
+            <span class="text-[11px] text-slate-400 hidden sm:inline">Timbre:</span>
+            <select id="timbre-select" onchange="updateTimbre(this.value)"
+                    class="bg-transparent text-xs font-semibold text-cyan-300 focus:outline-none cursor-pointer">
+              <option value="pianopad" class="bg-studio-900">Piano + Pad</option>
+              <option value="rhodes" class="bg-studio-900">Electric Piano (Rhodes)</option>
+              <option value="grand" class="bg-studio-900">Grand Piano</option>
+            </select>
+          </div>
+
+          <!-- BPM Control -->
+          <div class="hidden md:flex items-center gap-1.5 bg-studio-950 border border-slate-800 px-2.5 py-1 rounded-xl">
+            <span class="text-[11px] text-slate-400">BPM:</span>
+            <input id="bpm-slider" type="range" min="40" max="200" value="76" class="w-16 accent-amber-500 cursor-pointer" />
+            <span id="bpm-value" class="font-mono text-[11px] font-bold text-slate-200 w-7 text-right">76</span>
+          </div>
+
+          <!-- Master Volume -->
+          <div class="flex items-center gap-1.5 bg-studio-950 border border-slate-800 px-2.5 py-1 rounded-xl">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+            <input id="volume-slider" type="range" min="0" max="100" value="80" class="w-14 sm:w-16 accent-cyan-400 cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <div data-drum-slot data-bpm="bpm-slider"></div>
+
+      <!-- Active Notes & Harmonic Degrees Strip -->
+      <div id="dock-degrees-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1.5 mb-1.5 text-[11px] whitespace-nowrap">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Master 3-Octave Virtual Keyboard (F2 to E5) -->
+      <div class="w-full overflow-x-auto">
+        <div id="master-piano-container" class="min-w-[660px] w-full bg-studio-950 p-1.5 rounded-xl border border-slate-800/90">
+          <!-- Master SVG Keyboard injected via JS -->
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. CORE MUSIC THEORY & MIDI UTILITIES
+     * ============================================================================
+     */
+    const MASTER_START_MIDI = 41; // F2
+    const MASTER_END_MIDI = 76;   // E5
+
+    const NOTE_NAMES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    const NOTE_NAMES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+    function midiToNoteLabel(midi, preferFlats = false) {
+      const pc = ((midi % 12) + 12) % 12;
+      const octave = Math.floor(midi / 12) - 1;
+      const name = preferFlats ? NOTE_NAMES_FLAT[pc] : NOTE_NAMES_SHARP[pc];
+      return `${name}${octave}`;
+    }
+
+    function midiToPitchName(midi, preferFlats = false) {
+      const pc = ((midi % 12) + 12) % 12;
+      return preferFlats ? NOTE_NAMES_FLAT[pc] : NOTE_NAMES_SHARP[pc];
+    }
+
+    function isBlackKey(midi) {
+      return [1, 3, 6, 8, 10].includes(((midi % 12) + 12) % 12);
+    }
+
+    /**
+     * Helper to build concise chord objects with automatic degree labels if needed
+     */
+    function chordDegreeLabel(symbol, semis) {
+      const s = String(symbol || '').replace(/\s*\(?(Drop 2|Mov\.?|Passagem|Alvo|Shell|Modo|Planing|Quartal)[^)]*\)?/g, '');
+      const q = s.replace(/^[A-G](#|b)?/, '').split('/')[0];
+      const minor = /^m(?!aj)/.test(q);
+      const dim = q.includes('°');
+      switch (semis) {
+        case 0: return 'R';
+        case 1: return 'b9';
+        case 2: return /sus2|^2/.test(q) ? '2' : '9';
+        case 3: return (minor || dim) ? 'b3' : '#9';
+        case 4: return '3';
+        case 5: return /sus|^4/.test(q) ? '4' : '11';
+        case 6: return (dim || /b5|ø/.test(q)) ? 'b5' : '#11';
+        case 7: return '5';
+        case 8: return (/#5|\+/.test(q)) ? '#5' : 'b13';
+        case 9: return dim && q.includes('7') ? 'bb7' : (/6/.test(q) && !/13/.test(q) ? '6' : '13');
+        case 10: return 'b7';
+        case 11: return '7M';
+      }
+      return '';
+    }
+
+    function makeChord(symbol, subtitle, lh, rh, trick, preferFlats = false, customDegrees = null) {
+      const rootMatch = String(symbol).match(/^([A-G])(#|b)?/);
+      const rootPc = rootMatch ? ((({C:0,D:2,E:4,F:5,G:7,A:9,B:11})[rootMatch[1]] + (rootMatch[2] === '#' ? 1 : rootMatch[2] === 'b' ? -1 : 0)) + 12) % 12 : null;
+      const lab = (m) => rootPc === null ? '' : chordDegreeLabel(symbol, ((m - rootPc) % 12 + 12) % 12);
+      const degrees = customDegrees || [
+        ...lh.map((m, i) => ({
+          note: midiToPitchName(m, preferFlats),
+          role: (i === 0 && lab(m) !== 'R' ? 'Baixo (' + lab(m) + ')' : lab(m)),
+          hand: 'lh'
+        })),
+        ...rh.map((m) => ({
+          note: midiToPitchName(m, preferFlats),
+          role: lab(m),
+          hand: 'rh'
+        }))
+      ];
+      return { symbol, subtitle, lh, rh, trick, preferFlats, degrees };
+    }
+
+    /**
+     * ============================================================================
+     * 1B. REAL-TIME 12-KEY TRANSPOSITION ENGINE
+     * ============================================================================
+     */
+    const TRANSPOSE_KEYS = [
+      { label: 'C',  pc: 0,  flat: false },
+      { label: 'Db', pc: 1,  flat: true  },
+      { label: 'D',  pc: 2,  flat: false },
+      { label: 'Eb', pc: 3,  flat: true  },
+      { label: 'E',  pc: 4,  flat: false },
+      { label: 'F',  pc: 5,  flat: true  },
+      { label: 'F#', pc: 6,  flat: false },
+      { label: 'G',  pc: 7,  flat: false },
+      { label: 'Ab', pc: 8,  flat: true  },
+      { label: 'A',  pc: 9,  flat: false },
+      { label: 'Bb', pc: 10, flat: true  },
+      { label: 'B',  pc: 11, flat: false }
+    ];
+
+    const PITCH_CLASS_MAP = {
+      'C': 0, 'B#': 0,
+      'C#': 1, 'Db': 1,
+      'D': 2,
+      'D#': 3, 'Eb': 3,
+      'E': 4, 'Fb': 4,
+      'F': 5, 'E#': 5,
+      'F#': 6, 'Gb': 6,
+      'G': 7,
+      'G#': 8, 'Ab': 8,
+      'A': 9,
+      'A#': 10, 'Bb': 10,
+      'B': 11, 'Cb': 11
+    };
+
+    function transposeNoteToken(noteToken, semitones, preferFlats) {
+      const pc = PITCH_CLASS_MAP[noteToken];
+      if (pc === undefined) return noteToken;
+      const newPc = ((pc + semitones) % 12 + 12) % 12;
+      return preferFlats ? NOTE_NAMES_FLAT[newPc] : NOTE_NAMES_SHARP[newPc];
+    }
+
+    function transposeChordText(text, semitones, preferFlats) {
+      if (!text || semitones === 0) return text;
+      // Match musical root/bass note tokens (e.g. D7M(9), Bb7M, C°/D, F#m7, Ab, etc.)
+      // Avoid matching Portuguese words by requiring chord/note boundary context
+      return text.replace(
+        /(^|[^A-Za-zÀ-ÿ])([A-G](?:#|b)?)(?=(?:m(?!a)|M|7|9|11|13|6|4|2|°|\+|sus|dim|aug|add|\(|\/|\b|$))/g,
+        (match, prefix, noteTok) => {
+          return prefix + transposeNoteToken(noteTok, semitones, preferFlats);
+        }
+      );
+    }
+
+    function getTransposedLesson(lesson, targetPc) {
+      const origPc = lesson.originalKeyPc !== undefined ? lesson.originalKeyPc : 0;
+      const targetKeyObj = TRANSPOSE_KEYS.find(k => k.pc === targetPc) || TRANSPOSE_KEYS[0];
+      let delta = ((targetPc - origPc) % 12 + 12) % 12;
+      // Choose shortest musical shift (-5 to +6) so voicings stay close to original register
+      if (delta > 6) delta -= 12;
+
+      if (delta === 0) {
+        return {
+          ...lesson,
+          activeKeyObj: targetKeyObj,
+          semitoneDelta: 0
+        };
+      }
+
+      const preferFlats = targetKeyObj.flat;
+
+      const transposedProgressions = lesson.progressions.map(prog => {
+        const transposedChords = prog.chords.map(chord => {
+          let newLh = chord.lh.map(m => m + delta);
+          let newRh = chord.rh.map(m => m + delta);
+
+          // Keep LH comfortably inside F2..E4 (41..64) without muddy low notes
+          if (Math.min(...newLh) < 41) {
+            newLh = newLh.map(m => m + 12);
+          } else if (Math.max(...newLh) > 64 && Math.min(...newLh) >= 53) {
+            newLh = newLh.map(m => m - 12);
+          }
+
+          // Keep RH comfortably inside A3..E5 (57..76) on the master keyboard
+          if (Math.max(...newRh) > 76) {
+            newRh = newRh.map(m => m - 12);
+          } else if (Math.min(...newRh) < 55) {
+            newRh = newRh.map(m => m + 12);
+          }
+
+          const newDegrees = chord.degrees.map(d => ({
+            ...d,
+            note: transposeNoteToken(d.note, delta, preferFlats)
+          }));
+
+          return {
+            ...chord,
+            symbol: transposeChordText(chord.symbol, delta, preferFlats),
+            subtitle: transposeChordText(chord.subtitle, delta, preferFlats),
+            trick: transposeChordText(chord.trick, delta, preferFlats),
+            lh: newLh,
+            rh: newRh,
+            preferFlats,
+            degrees: newDegrees
+          };
+        });
+
+        return {
+          ...prog,
+          label: transposeChordText(prog.label, delta, preferFlats),
+          chords: transposedChords
+        };
+      });
+
+      return {
+        ...lesson,
+        activeKeyObj: targetKeyObj,
+        semitoneDelta: delta,
+        progressions: transposedProgressions
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 2. COMPLETE 22-LESSON CATALOG DATASET
+     * ============================================================================
+     */
+    const LESSONS_CATALOG = [
+      // LESSON #01: Original Tiago Mallen Lesson (7 Maneiras de Terminar uma Música em D)
+      {
+        id: 1,
+        number: '01',
+        originalKeyPc: 2,
+        originalKeyLabel: 'D Maior',
+        title: '7 Maneiras de Terminar uma Música (em Ré Maior)',
+        category: 'Finalizações',
+        level: 'Intermediário',
+        duration: '17 min',
+        instructor: 'Tiago Mallen',
+        videoUrl: 'https://www.youtube.com/watch?v=ptTBodL7I3g',
+        summary: 'Substituições avançadas para o final de músicas em Ré Maior: engano com bVI7M, clichê turbinado com terças no baixo, acordes alterados Neo-Soul, ciclo de quartas e finalização no 6º grau menor (Bm7).',
+        theoryNote: 'Em vez de resolver sempre do V grau (A4) diretamente para o I grau (D), podemos enganar o ouvido subindo meio tom para Bb7M(9), aplicar o II-V emprestado de Fá Maior (Gm7 -> C7) ou conduzir o baixo cromaticamente até repousar no relativo menor Bm7(9).',
+        tip: 'Macete de ouro: Para montar D7(b9) antes de Gm7, toque C° na mão direita com baixo em D. Para Gm7(9), toque Bb7M na direita com baixo em G. Antes de Bm7(9), toque tríade de Eb invertida com baixo em F#!',
+        progressions: [
+          {
+            label: 'Finalização 1: Engano & Subdominante Menor (Bb7M -> Gm7 -> Em7b5 -> D)',
+            chords: [
+              makeChord('A7sus4(9)', 'V grau suspenso (preparação)', [45, 57], [59, 62, 64, 67], 'Em vez de resolver em D, sobe meio tom para Bb.', false, [
+                { note: 'A', role: 'Tônica', hand: 'lh' }, { note: 'B', role: '9ª', hand: 'rh' }, { note: 'D', role: '4ª', hand: 'rh' }, { note: 'E', role: '5ª', hand: 'rh' }, { note: 'G', role: 'b7', hand: 'rh' }
+              ]),
+              makeChord('Bb7M(9)', 'bVI7M: Acorde de engano', [46, 58], [60, 62, 65, 69], 'Mão direita toca Dm7 (C-D-F-A) sobre baixo em Sib.', true, [
+                { note: 'Bb', role: 'Tônica', hand: 'lh' }, { note: 'C', role: '9ª', hand: 'rh' }, { note: 'D', role: '3ª', hand: 'rh' }, { note: 'F', role: '5ª', hand: 'rh' }, { note: 'A', role: '7M', hand: 'rh' }
+              ]),
+              makeChord('C°7/D', 'Equivale a D7(b9): Prepara Gm', [50], [60, 63, 66, 69], 'Tétrade diminuta de C (C Eb F# A) sobre D = D7(b9).', true, [
+                { note: 'D', role: 'Baixo (R de D7)', hand: 'lh' }, { note: 'C', role: 'b7', hand: 'rh' }, { note: 'Eb', role: 'b9', hand: 'rh' }, { note: 'F#', role: '3ª', hand: 'rh' }, { note: 'A', role: '5ª', hand: 'rh' }
+              ]),
+              makeChord('Gm7(9)', 'ivm7: Subdominante menor', [43, 55], [58, 62, 65, 69], 'Toque Bb7M na mão direita com baixo em G.', true, [
+                { note: 'G', role: 'Tônica', hand: 'lh' }, { note: 'Bb', role: '3m', hand: 'rh' }, { note: 'D', role: '5ª', hand: 'rh' }, { note: 'F', role: '7ª', hand: 'rh' }, { note: 'A', role: '9ª', hand: 'rh' }
+              ]),
+              makeChord('Gm/E', 'Equivale a Em7(b5)', [52], [58, 62, 67], 'Mantenha tríade de Gm na direita e desça baixo para E.', true, [
+                { note: 'E', role: 'Baixo', hand: 'lh' }, { note: 'Bb', role: 'b5', hand: 'rh' }, { note: 'D', role: '7ª', hand: 'rh' }, { note: 'G', role: '3m', hand: 'rh' }
+              ]),
+              makeChord('D7M(9)', 'Resolução Final em Ré Maior', [50, 57], [61, 64, 66, 69], 'F#m7 na mão direita sobre D + A na esquerda.', false, [
+                { note: 'D', role: 'Tônica', hand: 'lh' }, { note: 'A', role: '5ª', hand: 'lh' }, { note: 'C#', role: '7M', hand: 'rh' }, { note: 'E', role: '9ª', hand: 'rh' }, { note: 'F#', role: '3ª', hand: 'rh' }, { note: 'A', role: '5ª', hand: 'rh' }
+              ])
+            ]
+          },
+          {
+            label: 'Finalização 2: Clichê Turbinado com Baixo nas Terças (G -> A -> Bb -> C -> D -> E -> D)',
+            chords: [
+              makeChord('Gm7', 'Início da linha ascendente (Baixo G)', [43, 55], [58, 62, 65], 'Baixo inicia em Sol.', true),
+              makeChord('F/A', '1ª Inversão: Terça no baixo (Baixo A)', [45, 57], [60, 65, 69], 'Baixo caminha por grau conjunto: G -> A.', false),
+              makeChord('Bb', 'Fundamental (Baixo Bb)', [46, 58], [62, 65, 70], 'Baixo chega em Bb.', true),
+              makeChord('C', 'Fundamental (Baixo C)', [48, 60], [64, 67, 72], 'Baixo chega em C.', false),
+              makeChord('Bb/D', '1ª Inversão: Terça no baixo (Baixo D)', [50, 62], [65, 70, 74], 'Inverte Bb colocando a terça D no baixo.', true),
+              makeChord('C/E', '1ª Inversão: Terça no baixo (Baixo E)', [52], [67, 72, 76], 'Máxima tensão ascendente antes de resolver.', false),
+              makeChord('D', 'Resolução Triunfante em Ré Maior', [50, 57], [62, 66, 69, 74], 'Pouso épico em D.', false)
+            ]
+          },
+          {
+            label: 'Finalização 3: Neo-Soul & Acordes Alterados (A7#5#9 -> A7#5b9)',
+            chords: [
+              makeChord('Bb7M', 'bVI7M de entrada', [46, 58], [62, 65, 69], 'Tríade de Dm sobre Bb.', true),
+              makeChord('C7M/D', 'D7(9,11,13): Dominante suspenso rico', [50], [59, 60, 64, 67], 'C7M na direita (cluster B+C) sobre baixo D.', false),
+              makeChord('Ebm6', 'Deslize cromático mantendo Dó', [51], [58, 60, 63, 66], 'Eb Gb Bb C: a 6ª (C4) fica parada enquanto o resto desliza.', true),
+              makeChord('Gm7(9)', 'Preparação suave para o V alterado', [43, 55], [58, 62, 65, 69], 'Subdominante menor com 9ª.', true),
+              makeChord('A7(#5,#9)', 'Acorde Alterado: Tensão máxima', [45, 55], [61, 65, 72], 'ME: A + G | MD: C# + F + C.', false),
+              makeChord('A7(#5,b9)', 'Condução de voz na ponta (C -> Bb)', [45, 55], [61, 65, 70], 'Apenas desça a ponta de C5 para Bb4.', true),
+              makeChord('D7M(9)', 'Resolução Neo-Soul', [50, 57], [61, 64, 66, 69], 'O Bb4 resolve em A4 no acorde final.', false)
+            ]
+          },
+          {
+            label: 'Finalização 6: Acabando no 6º Grau Menor (Bm7(9))',
+            chords: [
+              makeChord('G7M', 'IV grau após A7sus4', [43, 55], [59, 62, 66], 'Prepara o acorde lídio seguinte.', false),
+              makeChord('G7(9,#11)', 'Lídio Dominante', [43, 55], [59, 61, 65, 69], 'F# desce para F natural com #11 (C#).', false),
+              makeChord('F#7sus4(9)', 'Macete: tríade de E com baixo F# (E/F#)', [42, 54], [59, 64, 68], 'MD toca a tríade de E (B3 E4 G#4) sobre F#: 4, b7 e 9.', false),
+              makeChord('B7(9,13)', 'V7/iv secundário aberto', [47], [57, 61, 63, 68], 'Dominante secundário com 9ª e 13ª.', false),
+              makeChord('B7(9,b13)', 'Condução interna (G# -> G)', [47], [57, 61, 63, 67], 'Desce G#4 para G4 puxando para Em7.', false),
+              makeChord('Em7(9)', 'iv grau do relativo menor', [52], [59, 62, 66, 67], 'Subdominante menor.', false),
+              makeChord('Eb/F#', 'Macete: Eb invertido sobre F#', [42, 54], [58, 63, 67], 'Gera F#7(b9,13) com sonoridade moderna.', true),
+              makeChord('Bm7(9)', 'Repouso Final no vi grau', [47, 54], [57, 61, 62, 66], 'Encerramento introspectivo e cinematográfico.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #02
+      {
+        id: 2,
+        number: '02',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Acordes de Passagem para o 4º Grau (Movimento Gospel)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Intermediário',
+        duration: '14 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Aprenda os 3 movimentos mais usados no teclado gospel brasileiro para sair do 1º grau (C) e chegar com peso e pressão no 4º grau (F7M).',
+        theoryNote: 'A chegada no IV grau (F7M) fica muito mais expressiva quando inserimos um II-V secundário (Gm7 -> C7(9,13)) ou um dominante alterado (C7#5#9) antecedido por aproximação cromática.',
+        tip: 'No C7(9,13), toque Bb - D - E - A na mão direita e apenas Dó (C) na mão esquerda. Depois altere para C7(#5,#9) tocando Bb - E - G# - D#!',
+        progressions: [
+          {
+            label: 'Movimento 1: II-V Secundário Clássico para o IV (em Dó Maior)',
+            chords: [
+              makeChord('C7M(9)', 'I Grau: Repouso inicial', [48, 55], [59, 62, 64, 67], 'G7M na direita sobre Dó.', false),
+              makeChord('Gm7(9)', 'ii/IV: Preparação menor', [43, 55], [58, 62, 65, 69], 'Bb7M na direita sobre Sol.', true),
+              makeChord('C7(9,13)', 'V7/IV: Dominante com 13ª', [48], [58, 62, 64, 69], 'Voicing clássico de dominante aberto.', true),
+              makeChord('C7(#5,#9)', 'V7/IV Alterado: Pressão máxima', [48], [58, 64, 68, 75], 'G# (#5) e D# (#9) criam tensão gospel.', false),
+              makeChord('F7M(9)', 'IV Grau: Chegada gloriosa', [41, 53], [57, 60, 64, 67], 'Am7 na direita sobre Fá.', false)
+            ]
+          },
+          {
+            label: 'Movimento 2: Passagem Cromática com Diminuto (C -> C#° -> Dm7 -> D#° -> Em7 -> F7M)',
+            chords: [
+              makeChord('C7M', 'I Grau', [48, 55], [59, 64, 67], 'Base em Dó.', false),
+              makeChord('C#°7', 'Diminuto ascendente para ii', [49], [58, 61, 64, 67], 'Aproxima cromaticamente o Dm7.', false),
+              makeChord('Dm7(9)', 'ii Grau', [50], [60, 64, 65, 69], 'F7M na direita sobre Ré.', false),
+              makeChord('D#°7', 'Diminuto ascendente para iii', [51], [60, 63, 66, 69], 'Aproxima cromaticamente o Em7.', false),
+              makeChord('Em7', 'iii Grau', [52], [59, 62, 64, 67], 'Ponte para o 4º grau.', false),
+              makeChord('F7M(9)', 'IV Grau', [41, 53], [57, 60, 64, 67], 'Chegada suave no F7M.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #03
+      {
+        id: 3,
+        number: '03',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Movimento Gospel Americano: 2-5-1 com Tritono & Tritone Sub',
+        category: 'Gospel & Neo-Soul',
+        level: 'Avançado',
+        duration: '19 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como transformar um simples Dm7 - G7 - C7M em uma cadência gospel americana cheia de acordes de passagem, substituições de trítono (Db7#11) e voicings quartais.',
+        theoryNote: 'O trítono de G7 (notas F e B) é exatamente o mesmo trítono de Db7 (notas F e Cb/B). Por isso podemos substituir G7 por Db7(9,#11), criando um baixo cromático D -> Db -> C.',
+        tip: 'No Db7(9,#11), toque B - Eb - G - Bb na mão direita (um acorde de Eb7/B) com baixo em Db na esquerda!',
+        progressions: [
+          {
+            label: 'Cadência 2 - subV7 - 1 em Dó Maior',
+            chords: [
+              makeChord('Dm11', 'ii Grau Quartal', [50], [60, 65, 69, 72], 'Quartas empilhadas (C - F - A - C) sobre Ré.', false),
+              makeChord('G7(b9,13)', 'V7 Alterado', [43], [59, 64, 65, 68], 'B - E - F - Ab sobre Sol (3, 13, b7, b9).', true),
+              makeChord('Db7(9,#11,13)', 'SubV7: Substituto do Trítono', [49, 53], [59, 63, 67, 70], 'Baixo desce meio tom para Db; tríade de Eb na direita (9, #11, 13) sobre Db + F + B.', true),
+              makeChord('C7M(9,13)', 'I Grau Rico', [48, 55], [59, 62, 64, 69], 'B - D - E - A sobre C + G.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #04
+      {
+        id: 4,
+        number: '04',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Drop 2 na Prática: Harmonizando Melodias no Teclado',
+        category: 'Técnica & Voicings',
+        level: 'Intermediário',
+        duration: '16 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Entenda a técnica de arranjo mais usada pelos pianistas profissionais: pegar a segunda nota mais aguda de uma tétrade fechada e jogá-la uma oitava abaixo para a mão esquerda.',
+        theoryNote: 'Quando você toca uma tétrade fechada na mão direita (ex: E - G - B - D), o som pode soar embolado na região média. Ao descer a 2ª voz de cima para baixo (B) uma oitava na mão esquerda, o acorde abre com clareza orquestral.',
+        tip: 'Regra rápida do Drop 2: Mão esquerda toca Tônica + 7ª (ou 3ª), enquanto a mão direita toca as vozes restantes mantendo a melodia na ponta.',
+        progressions: [
+          {
+            label: 'Comparação & Aplicação Drop 2 em C7M -> Am7 -> Dm7 -> G7',
+            chords: [
+              makeChord('C7M (Drop 2)', 'Vozes: C3+B3 (ME) | E4+G4 (MD)', [48, 59], [64, 67], 'O B3 foi "dropado" uma oitava abaixo do B4.', false),
+              makeChord('Am7 (Drop 2)', 'Vozes: A2+G3 (ME) | C4+E4 (MD)', [45, 55], [60, 64], 'Abertura cristalina para acorde menor.', false),
+              makeChord('Dm7 (Drop 2)', 'Vozes: D3+C4 (ME) | F4+A4 (MD)', [50, 60], [65, 69], 'Excelente encadeamento de vozes internas.', false),
+              makeChord('G13 (Drop 2)', 'Vozes: G2+F3 (ME) | B3+E4 (MD)', [43, 53], [59, 64], 'Shell + 3ª e 13ª na direita.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #05
+      {
+        id: 5,
+        number: '05',
+        originalKeyPc: 5,
+        originalKeyLabel: 'F Maior',
+        title: 'Rearmonização de Hinos Clássicos (Harpa & Louvor)',
+        category: 'Rearmonização',
+        level: 'Avançado',
+        duration: '21 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como pegar uma melodia tradicional simples em Fá Maior e aplicar acordes de passagem diminutos, II-V menores e empréstimo modal sem brigar com quem está cantando.',
+        theoryNote: 'O segredo da rearmonização é manter a nota da melodia intacta na ponta (nota mais aguda da mão direita) e trocar apenas os acordes de suporte por baixo dela.',
+        tip: 'Sempre que a melodia repousar na 3ª do acorde, experimente colocar o relativo menor ou o III grau menor (Am7) no baixo para criar profundidade emocional.',
+        progressions: [
+          {
+            label: 'Rearmonização Moderna em Fá Maior (F -> Em7b5 -> A7 -> Dm7 -> Cm7 -> F7 -> Bb7M -> Bbm6 -> F)',
+            chords: [
+              makeChord('F7M(9)', 'I Grau Acolhedor', [41, 53], [57, 60, 64, 67], 'Am7 na direita sobre Fá.', false),
+              makeChord('Em7(b5)', 'vii°: Prepara o V7/vi', [52], [58, 62, 67], 'Gm/E com melodia em Sol.', true),
+              makeChord('A7(b9,#5)', 'V7/vi: Tensão dramática', [45, 55], [61, 65, 70], 'A + G na esquerda; C# + F + Bb na direita.', true),
+              makeChord('Dm7(9)', 'vi Grau Menor', [50, 57], [60, 64, 65, 69], 'F7M na direita sobre Ré.', false),
+              makeChord('Cm7(9)', 'ii/IV: Empréstimo para ir ao Bb', [48, 55], [58, 62, 63, 67], 'Eb7M na direita sobre Dó.', true),
+              makeChord('F7(9,13)', 'V7/IV', [41], [57, 63, 67, 74], 'Prepara o 4º grau Bb7M.', true),
+              makeChord('Bb7M(9)', 'IV Grau', [46, 58], [60, 62, 65, 69], 'Dm7 na direita sobre Sib.', true),
+              makeChord('Bbm6', 'ivm6: Subdominante menor nostálgico', [46, 58], [61, 65, 67], 'Desça D4 para Db4 e adicione Sol (6ª).', true),
+              makeChord('F7M(9)/C', 'Repouso Final Suave', [48, 53], [57, 60, 64, 67], 'Baixo em C (5ª) suaviza o pouso final.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #06
+      {
+        id: 6,
+        number: '06',
+        originalKeyPc: 7,
+        originalKeyLabel: 'G Maior',
+        title: 'Fundo Musical (Worship Pads & Dedilhados Atmosféricos)',
+        category: 'Worship & Fundo',
+        level: 'Iniciante',
+        duration: '12 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como criar uma cama sonora envolvente para momentos de oração, ministração e fala, usando intervalos de 5ª e 9ª sem poluir a harmonia.',
+        theoryNote: 'Em fundos musicais, evite acordes muito fechados na região grave. Use tônica + 5ª na mão esquerda e explore a 9ª (2ª) e a 5ª na mão direita com bastante sustain.',
+        tip: 'Mantenha o timbre "Piano + Pad" ativado no teclado abaixo e toque os acordes lentamente deixando o Pad preencher o ambiente!',
+        progressions: [
+          {
+            label: 'Ciclo Contínuo de Fundo Musical em Sol Maior (G2 -> D/F# -> Em7 -> C9)',
+            chords: [
+              makeChord('G7M(9)', 'I Grau Aberto', [43, 50], [59, 62, 66, 69], 'G3+D3 na esquerda; B3+D4+F#4+A4 na direita.', false),
+              makeChord('D/F# (add4)', 'V/3ª: Movimento suave', [42, 54], [57, 62, 66, 67], 'Baixo desce meio tom para F#.', false),
+              makeChord('Em7(9)', 'vi Grau Atmosférico', [40 + 12], [59, 62, 66, 67], 'B - D - F# - G na direita sobre Mi.', false),
+              makeChord('C7M(9)', 'IV Grau Luminoso', [48, 55], [59, 62, 64, 67], 'G7M na direita sobre Dó.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #07
+      {
+        id: 7,
+        number: '07',
+        originalKeyPc: 9,
+        originalKeyLabel: 'A Menor / C',
+        title: 'Inversões Avançadas & Baixo Pedal (Slash Chords)',
+        category: 'Técnica & Voicings',
+        level: 'Intermediário',
+        duration: '15 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Domine a técnica de manter uma nota fixa no baixo (pedal) enquanto a mão direita troca de acordes por cima, criando tensão e modernidade instantânea.',
+        theoryNote: 'Quando tocamos acordes diferentes sobre um baixo fixo em Lá (A) ou Sol (G), geramos acordes suspensos complexos como A11, F7M/A e Dm7/A com pouquíssimo movimento nas mãos.',
+        tip: 'Experimente tocar as tríades de G, F, Dm e Em mantendo sempre a nota Lá (A2 + A3) presa na mão esquerda!',
+        progressions: [
+          {
+            label: 'Pedal em Lá (A): Sequência de Slash Chords',
+            chords: [
+              makeChord('Am7(9)', 'Base menor sobre pedal A', [45, 57], [59, 60, 64, 67], 'B - C - E - G sobre A.', false),
+              makeChord('G/A', 'A7(9,11): Tríade de G sobre A', [45, 57], [59, 62, 67], 'Tríade de G na direita.', false),
+              makeChord('F7M/A', 'Aeolian Sound: F7M sobre A', [45, 57], [60, 64, 65, 69], 'C - E - F - A na direita.', false),
+              makeChord('Dm7/A', 'Quarta suspensa sobre A', [45, 57], [60, 62, 65, 69], 'C - D - F - A na direita.', false),
+              makeChord('E/A', 'A7M(#11): Lídio sobre pedal A', [45, 57], [59, 64, 68], 'Tríade de E maior sobre baixo A!', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #08
+      {
+        id: 8,
+        number: '08',
+        originalKeyPc: 5,
+        originalKeyLabel: 'F Menor',
+        title: 'Neo-Soul Chords & Voicings Quartais (Estilo Robert Glasper)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Avançado',
+        duration: '18 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Saia das terças tradicionais e aprenda a empilhar intervalos de 4ª justa (voicings quartais) e deslizamentos cromáticos paralelos característicos do Neo-Soul.',
+        theoryNote: 'Um voicing quartal sobre Em7 consiste em empilhar E - A - D - G - B. Como todas as notas têm distâncias simétricas de 4ª, você pode deslizar esse mesmo desenho meio tom acima ou abaixo (planing).',
+        tip: 'Tente o "Planing" Neo-Soul: Monte um acorde quartal em Fm11, deslize tudo meio tom acima para F#m11 e volte para Fm11!',
+        progressions: [
+          {
+            label: 'Groove Quartal & Planing Cromático em Fá Menor',
+            chords: [
+              makeChord('Fm11 (Quartal)', 'Empilhamento em 4ªs: F - Bb - Eb - Ab - C', [41, 53], [58, 63, 68, 72], 'Sonoridade aberta e moderna sem terças emboladas.', true),
+              makeChord('F#m11 (Planing)', 'Deslize paralelo meio tom acima', [42, 54], [59, 64, 69, 73], 'Exatamente o mesmo formato 1 semitom acima!', false),
+              makeChord('Fm11 (Quartal)', 'Retorno ao centro tonal', [41, 53], [58, 63, 68, 72], 'Resolução fluida.', true),
+              makeChord('Db7M(#11)', 'bVI7M Lídio', [49, 56], [60, 65, 67, 72], 'C - F - G - C sobre Db + Ab.', true),
+              makeChord('C7(#5,#9)', 'V7 Alterado Neo-Soul', [48, 58], [64, 68, 75], 'ME: C + Bb | MD: E + G# + D#.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #09
+      {
+        id: 9,
+        number: '09',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Acordes Diminutos de Passagem: Como Nunca Errar',
+        category: 'Finalizações',
+        level: 'Iniciante',
+        duration: '13 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'A regra definitiva para encaixar acordes diminutos entre qualquer acorde maior e menor do campo harmônico.',
+        theoryNote: 'Sempre que houver um intervalo de 1 tom entre dois acordes do campo harmônico (ex: C para Dm, ou Dm para Em, ou F para G, ou G para Am), você pode inserir o acorde diminuto meio tom abaixo do acorde alvo!',
+        tip: 'Macete visual: O acorde diminuto tem a mesma função de um dominante com b9 sem fundamental. Por exemplo, G#°7 = E7(b9) sem a nota Mi!',
+        progressions: [
+          {
+            label: 'Escada Diminuta Completa em Dó Maior (C -> C#° -> Dm7 -> D#° -> Em7 -> G#° -> Am7)',
+            chords: [
+              makeChord('C7M', 'I Grau', [48], [60, 64, 67, 71], 'Base.', false),
+              makeChord('C#°7', 'Passagem para Dm7 (= A7b9)', [49], [58, 61, 64, 67], 'Aproxima Dm7.', false),
+              makeChord('Dm7', 'ii Grau', [50], [60, 62, 65, 69], 'Alvo 1.', false),
+              makeChord('D#°7', 'Passagem para Em7 (= B7b9)', [51], [60, 63, 66, 69], 'Aproxima Em7.', false),
+              makeChord('Em7', 'iii Grau', [52], [59, 62, 64, 67], 'Alvo 2.', false),
+              makeChord('G#°7', 'Passagem para Am7 (= E7b9)', [44], [59, 62, 65, 68], 'Aproxima o relativo menor Am7.', false),
+              makeChord('Am7(9)', 'vi Grau', [45, 52], [59, 60, 64, 67], 'Repouso expressivo no relativo menor.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #10
+      {
+        id: 10,
+        number: '10',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Substituição SubV7: O Segredo dos Baixos Cromáticos',
+        category: 'Rearmonização',
+        level: 'Intermediário',
+        duration: '15 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Substitua qualquer acorde dominante (V7) por um acorde dominante localizado meio tom acima do acorde de destino (SubV7).',
+        theoryNote: 'Vai resolver em Am7? Em vez de E7, use Bb7(#11). Vai resolver em G7M? Em vez de D7, use Ab7(#11). Vai resolver em C7M? Use Db7(#11).',
+        tip: 'Monte sempre o SubV7 com 9ª e #11: Mão esquerda toca Tônica + 7ª menor; Mão direita toca tríade maior um tom acima da tônica!',
+        progressions: [
+          {
+            label: 'Cadeia de SubV7 em Dó Maior (Em7 -> Eb7#11 -> Dm7 -> Db7#11 -> C7M9)',
+            chords: [
+              makeChord('Em7(9)', 'iii Grau', [52], [59, 62, 66, 67], 'Início da descida cromática.', false),
+              makeChord('Eb7(9,#11,13)', 'SubV7 de Dm7 (Tríade de F sobre Eb)', [51, 55, 61], [65, 69, 72], 'Baixo desce: E -> Eb.', true),
+              makeChord('Dm7(9)', 'ii Grau', [50, 60], [64, 65, 69], 'Baixo desce: Eb -> D.', false),
+              makeChord('Db7(9,#11,13)', 'SubV7 de C7M (Tríade de Eb sobre Db)', [49, 53, 59], [63, 67, 70], 'Baixo desce: D -> Db.', true),
+              makeChord('C7M(9)', 'I Grau Final', [48, 55], [59, 62, 64, 67], 'Baixo pousa em C: E -> Eb -> D -> Db -> C!', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #11
+      {
+        id: 11,
+        number: '11',
+        originalKeyPc: 7,
+        originalKeyLabel: 'G → A Maior',
+        title: 'Modulação Profissional: Subindo Meio Tom ou Um Tom Inteiro',
+        category: 'Finalizações',
+        level: 'Intermediário',
+        duration: '14 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como preparar a banda e a congregação para subir o tom do refrão (ex: de G para A, ou de C para Db) com impacto e naturalidade.',
+        theoryNote: 'Para modular de G para A, basta tocar o V4 do novo tom (E4 -> E7(b9)) ou fazer o II-V do novo tom (Bm7 -> E4). Para subir meio tom (C para Db), use Ab4 (tríade de Gb sobre Ab).',
+        tip: 'O acorde "4" (sus4 com 9ª, ex: Gb/Ab para ir para Db) é o sinal universal entre músicos para avisar que a música vai subir de tom!',
+        progressions: [
+          {
+            label: 'Modulação de Sol Maior (G) para Lá Maior (A)',
+            chords: [
+              makeChord('G7M(9)', 'Tom Original (G)', [43, 55], [59, 62, 66, 69], 'Refrão em Sol Maior.', false),
+              makeChord('Bm7(9)', 'ii do Novo Tom (A)', [47, 54], [57, 61, 62, 66], 'Ponte preparando a subida.', false),
+              makeChord('D/E', 'E7(9,11): Sinal de Modulação', [52], [57, 62, 66, 69], 'Tríade de D sobre baixo em Mi.', false),
+              makeChord('E7(b9)', 'Dominante tenso para o novo tom', [52], [56, 62, 65, 68], 'Puxa com força para Lá Maior.', false),
+              makeChord('A7M(9)', 'Novo Tom: Lá Maior!', [45, 57], [61, 64, 68, 71], 'C#m7 na direita sobre Lá.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #12
+      {
+        id: 12,
+        number: '12',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Escala Pentatônica Aplicada aos Acordes (Frases & Dedilhados)',
+        category: 'Técnica & Voicings',
+        level: 'Intermediário',
+        duration: '16 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como usar a escala pentatônica maior e menor para criar frases melódicas, apogiaturas e preenchimentos modernos sobre acordes estáticos.',
+        theoryNote: 'Sobre um acorde de C7M(9), você pode tocar a pentatônica de G maior (G - A - B - D - E), que destaca exatamente as tensões 5ª, 6ª(13ª), 7M, 9ª e 3ª do acorde de Dó!',
+        tip: 'Macete de ouro: Sobre qualquer acorde X7M, toque a pentatônica maior da 5ª justa dele. Sobre qualquer Xm7, toque a pentatônica menor da tônica!',
+        progressions: [
+          {
+            label: 'Acordes Base para Praticar Pentatônicas (C7M9 -> Am7 -> F7M9 -> G13)',
+            chords: [
+              makeChord('C7M(9)', 'Use Pentatônica de G Maior (G-A-B-D-E)', [48, 55], [59, 62, 64, 67], 'Realça 7M, 9ª e 13ª.', false),
+              makeChord('Am7(11)', 'Use Pentatônica de A Menor (A-C-D-E-G)', [45, 52], [60, 62, 64, 67], 'Sonoridade soul limpa.', false),
+              makeChord('F7M(9)', 'Use Pentatônica de C Maior (C-D-E-G-A)', [41, 53], [57, 60, 64, 67], 'Realça 7M, 9ª e 13ª de Fá.', false),
+              makeChord('G7(9,13)', 'Use Pentatônica de F Maior (F-G-A-C-D)', [43], [53, 59, 64, 69], 'F B E A sobre Sol (b7, 3, 13, 9); a pentatônica de F realça b7, 9, 11 e 13.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #13
+      {
+        id: 13,
+        number: '13',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Shell Voicings: A Base de Todo Tecladista Profissional',
+        category: 'Técnica & Voicings',
+        level: 'Iniciante',
+        duration: '11 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Aprenda a tocar apenas as notas essenciais (Tônica + 7ª na mão esquerda, 3ª + tensões na mão direita) para soar limpo junto com baixista e guitarra.',
+        theoryNote: 'Em banda, o baixista já faz o grave e a guitarra faz o médio. Se você tocar acordes muito cheios, tudo embola. O Shell Voicing deixa espaço na mixagem e soa extremamente sofisticado.',
+        tip: 'Mão esquerda: Tônica + 7ª (ou Tônica + 3ª). Mão direita: 3ª + 9ª + 13ª.',
+        progressions: [
+          {
+            label: 'Progressão 2-5-1-6 em Shell Voicings (Dm9 -> G13 -> C7M9 -> A7#5b9)',
+            chords: [
+              makeChord('Dm9 (Shell)', 'ME: D3+C4 | MD: F4+E4+A4', [50, 60], [64, 65, 69], '7ª na esquerda, 3ª e 9ª na direita.', false),
+              makeChord('G13 (Shell)', 'ME: G2+F3 | MD: B3+E4+A4', [43, 53], [59, 64, 69], 'Apenas o F3 desce para E4 e B3 entra.', false),
+              makeChord('C7M(9) (Shell)', 'ME: C3+B3 | MD: E4+D4+G4', [48, 59], [62, 64, 67], 'Resolução cristalina.', false),
+              makeChord('A7(#5,b9) (Shell)', 'ME: A2+G3 | MD: C#4+F4+Bb4', [45, 55], [61, 65, 70], 'Turnaround para voltar ao Dm9.', true)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #14
+      {
+        id: 14,
+        number: '14',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Turnarounds de Jazz e Gospel (1 - 6 - 2 - 5 Turbinado)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Avançado',
+        duration: '17 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como transformar o ciclo repetitivo 1 - 6 - 2 - 5 (C - Am - Dm - G) em uma máquina de movimento harmônico usando dominantes secundários e substituições.',
+        theoryNote: 'Em vez de Am7 (vi), usamos A7(#5,b9) (V7/ii). Em vez de Dm7 (ii), usamos D7(9,#11) (V7/V) ou Eb7(#11) (SubV7/ii).',
+        tip: 'Pratique esse turnaround em looping aumentando gradualmente o BPM no rodapé!',
+        progressions: [
+          {
+            label: 'Turnaround Gospel/Jazz em Dó Maior',
+            chords: [
+              makeChord('C7M(9)', 'I Grau', [48, 55], [59, 62, 64, 67], 'Ponto de partida.', false),
+              makeChord('Eb7(9,#11,13)', 'SubV7/ii: Passagem cromática', [51, 55, 61], [65, 69, 72], 'Prepara o Dm9.', true),
+              makeChord('Dm9', 'ii Grau', [50, 60], [64, 65, 69], 'Repouso breve no ii.', false),
+              makeChord('Db7(9,#11,13)', 'SubV7/I: Aproximação final', [49, 53, 59], [63, 67, 70], 'Desliza meio tom para o C7M(9).', true)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #15
+      {
+        id: 15,
+        number: '15',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Acordes Sus4 e Híbridos (Poliacordes Simplificados)',
+        category: 'Worship & Fundo',
+        level: 'Iniciante',
+        duration: '13 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como montar acordes complexos com 9ª, 11ª e 13ª pensando apenas em tríades simples da mão direita sobre notas diferentes na mão esquerda.',
+        theoryNote: 'Um acorde híbrido (ex: F/G) une a estabilidade de uma tríade maior na mão direita com um baixo deslocado na mão esquerda, criando o som característico do pop e worship moderno.',
+        tip: 'Tabela rápida: Tríade um tom abaixo do baixo = Acorde 9sus4 (ex: Bb/C = C9sus4). Tríade menor na 3ª = Acorde 7M(9) (ex: Em7/C = C7M9).',
+        progressions: [
+          {
+            label: 'Os 4 Acordes Híbridos Essenciais em Dó Maior',
+            chords: [
+              makeChord('G/C', 'Equivale a C7M(9): Tríade de G sobre C', [48, 55], [59, 62, 67], 'Tríade de Sol na direita sobre Dó.', false),
+              makeChord('F/A', 'Equivale a Am7(b13): Tríade de F sobre A', [45, 57], [60, 65, 69], 'Tríade de Fá na direita sobre Lá.', false),
+              makeChord('C/F', 'Equivale a F7M(9): Tríade de C sobre F', [41, 53], [60, 64, 67], 'Tríade de Dó na direita sobre Fá.', false),
+              makeChord('F/G', 'Equivale a G9sus4: Tríade de F sobre G', [43, 55], [60, 65, 69], 'Tríade de Fá na direita sobre Sol.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #16
+      {
+        id: 16,
+        number: '16',
+        originalKeyPc: 4,
+        originalKeyLabel: 'E Maior',
+        title: 'Caminho de Baixo (Walking & Passing Bass na Mão Esquerda)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Intermediário',
+        duration: '16 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Quando você toca sozinho (piano solo ou voz e piano), a mão esquerda assume o papel do contrabaixista conectando os acordes com notas de passagem.',
+        theoryNote: 'Conecte os acordes usando graus conjuntos da escala ou aproximações cromáticas meio tom acima ou abaixo da próxima tônica.',
+        tip: 'Mantenha a mão direita rítmica no contratempo enquanto a mão esquerda caminha de forma firme nos tempos 1, 2, 3 e 4.',
+        progressions: [
+          {
+            label: 'Linha de Baixo Conectada em Mi Maior (E -> G#m7 -> A7M -> B4 -> E)',
+            chords: [
+              makeChord('E7M(9)', 'I Grau (Baixo E)', [40 + 12], [59, 63, 66, 68], 'Baixo em Mi.', false),
+              makeChord('E/G#', 'I/3ª (Baixo G#)', [44, 56], [59, 64, 68], 'Baixo sobe para G#.', false),
+              makeChord('A7M(9)', 'IV Grau (Baixo A)', [45, 57], [61, 64, 68, 71], 'Baixo chega em Lá.', false),
+              makeChord('A#°7', 'Passagem cromática (Baixo A#)', [46], [58, 61, 64, 67], 'Sobe meio tom para A# antes do B.', false),
+              makeChord('A/B', 'V9sus4 (Baixo B)', [47], [61, 64, 69], 'Baixo chega em Si.', false),
+              makeChord('E7M(9)', 'Resolução em Mi Maior', [40 + 12, 59], [63, 66, 68, 71], 'Pouso limpo em E.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #17
+      {
+        id: 17,
+        number: '17',
+        originalKeyPc: 9,
+        originalKeyLabel: 'A Maior',
+        title: 'Rearmonização de Baladas Worship Contemporâneas',
+        category: 'Worship & Fundo',
+        level: 'Intermediário',
+        duration: '18 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como enriquecer baladas lentas (estilo Morada, Alessandro Vilas Boas, Elevation Worship) usando acordes menores com 11ª, 6ª maior e cadências plagais.',
+        theoryNote: 'Em baladas worship em Lá Maior (A), trocar o V grau (E) por E/G# e o IV grau (D) por Dm6 antes de voltar para A cria uma emoção imediata.',
+        tip: 'Explore bastante a nota Mi (5ª de A) como nota pedal aguda na ponta da mão direita em quase todos os acordes!',
+        progressions: [
+          {
+            label: 'Balada Worship em Lá Maior (F#m11 -> D7M9 -> A -> E/G# -> Dm6/F -> A)',
+            chords: [
+              makeChord('F#m7(11)', 'vi Grau profundo', [42, 54], [59, 61, 64, 69], 'B3 (11ª) traz abertura moderna.', false),
+              makeChord('D7M(9)', 'IV Grau luminoso', [50, 57], [61, 64, 66, 69], 'F#m7 na direita sobre D.', false),
+              makeChord('A7M(9)', 'I Grau', [45, 57], [61, 64, 68, 71], 'Repouso.', false),
+              makeChord('E/G#', 'V/3ª: Descida suave', [44, 56], [59, 64, 68], 'Baixo em G#.', false),
+              makeChord('Dm6/F', 'ivm6 invertido: Emoção máxima', [41, 53], [59, 62, 65, 69], 'Empréstimo modal do tom menor.', false),
+              makeChord('A7M(9)', 'Resolução Final', [45, 57], [61, 64, 68, 71], 'Resolução acolhedora.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #18
+      {
+        id: 18,
+        number: '18',
+        originalKeyPc: 4,
+        originalKeyLabel: 'E Menor',
+        title: 'Grooves e Levadas Rítmicas no Piano (Pop, Soul & Gospel)',
+        category: 'Técnica & Voicings',
+        level: 'Iniciante',
+        duration: '14 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Saia dos acordes parados! Aprenda a dividir o ritmo entre o polegar da mão esquerda e os acordes sincopados da mão direita.',
+        theoryNote: 'O segredo do groove no teclado é a percussividade: notas curtas (staccato) intercaladas com acordes sustentados no contratempo (1 e 2 e 3 e 4 e).',
+        tip: 'Aumente o BPM para 95-105 no rodapé e clique rapidamente nos acordes abaixo sentindo a síncope!',
+        progressions: [
+          {
+            label: 'Groove Soul em Mi Menor (Em9 -> Am11 -> Bm7 -> C7M9 -> B7#5#9)',
+            chords: [
+              makeChord('Em9', 'i Grau Groove', [40 + 12], [59, 62, 66, 67], 'Ataque firme no tempo 1.', false),
+              makeChord('Am11', 'iv Grau Quartal', [45, 55], [60, 62, 64, 67], 'Contratempo no "e" do 2.', false),
+              makeChord('Bm', 'v Grau Menor', [47, 54], [59, 62, 66], 'Passagem curta.', false),
+              makeChord('C7M(9)', 'bVI7M', [48, 55], [59, 62, 64, 67], 'Apoio no tempo 3.', false),
+              makeChord('B7(#5,#9)', 'V7 Alterado (Chamada)', [47, 57], [63, 67, 74], 'Tensão percussiva para reiniciar o groove.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #19
+      {
+        id: 19,
+        number: '19',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C7 → F7M',
+        title: 'Poliacordes (Upper Structures): Sonoridade Orquestral',
+        category: 'Gospel & Neo-Soul',
+        level: 'Avançado',
+        duration: '20 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como sobrepor duas tríades completas (uma na mão esquerda e outra na mão direita) para gerar acordes alterados e lídios de altíssimo nível.',
+        theoryNote: 'Uma Upper Structure (Estrutura Superior) acontece quando tocamos o trítono na mão esquerda (ex: C + Bb + E para C7) e uma tríade maior na mão direita: tríade de A sobre C7 gera C13(b9); tríade de Ab sobre C7 gera C7(#5,#9)!',
+        tip: 'Fórmula Upper Structure VI (US VI): Mão esquerda toca 1 + 7ª (ou 3ª + 7ª) do dominante, e mão direita toca a tríade maior da 6ª (13ª) do acorde!',
+        progressions: [
+          {
+            label: 'Upper Structures sobre Dominante C7',
+            chords: [
+              makeChord('C13(#11) [US II]', 'ME: C+Bb+E | MD: Tríade de D', [48, 58, 64], [62, 66, 69], 'Tríade de D maior sobre C7 = C7(9,#11,13).', false),
+              makeChord('C13(b9) [US VI]', 'ME: C+Bb+E | MD: Tríade de A', [48, 58, 64], [61, 64, 69], 'Tríade de A maior sobre C7 = C13(b9).', false),
+              makeChord('C7(#5,#9) [US bVI]', 'ME: C+Bb+E | MD: Tríade de Ab', [48, 58, 64], [60, 63, 68], 'Tríade de Ab maior sobre C7 = C7(#5,#9).', true),
+              makeChord('F7M(9)', 'Resolução Orquestral em Fá', [41, 53], [57, 60, 64, 67], 'Alívio imediato após as tensões.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #20
+      {
+        id: 20,
+        number: '20',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Modos',
+        title: 'Aplicação dos Modos Gregos no Teclado (Lídio, Dórico & Mixolídio)',
+        category: 'Técnica & Voicings',
+        level: 'Intermediário',
+        duration: '17 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Deixe de ver os modos gregos apenas como escalas teóricas e aprenda os acordes característicos de cada modo para criar atmosferas únicas.',
+        theoryNote: 'Cada modo tem uma nota característica: o Lídio tem a #11 (tríade maior um tom acima, ex: D/C); o Dórico tem a 6ª maior (ex: Dm7 -> G7); o Mixolídio tem a 7ª menor (ex: C7M -> Bb/C).',
+        tip: 'Para soar instantaneamente Lídio em Dó, toque D/C (tríade de Ré maior na direita com baixo em Dó na esquerda)!',
+        progressions: [
+          {
+            label: 'As 3 Cores Modais Principais em Dó',
+            chords: [
+              makeChord('D/C (Modo Lídio)', 'C7M(#11): Brilho cinematográfico', [48, 55], [62, 66, 69], 'Tríade de D sobre C destaca o F# (#11).', false),
+              makeChord('G/C (Modo Jônio)', 'C7M(9): Estabilidade maior', [48, 55], [59, 62, 67], 'Tríade de G sobre C.', false),
+              makeChord('Bb/C (Modo Mixolídio)', 'C9sus4: Sonoridade pop/gospel', [48, 55], [58, 62, 65], 'Tríade de Bb sobre C.', true),
+              makeChord('Dm6 (Modo Dórico)', 'Dórico: Menor com 6ª maior (B)', [50, 57], [59, 62, 65], 'A nota B (6ª maior de Dm) define o Dórico.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #21
+      {
+        id: 21,
+        number: '21',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Finalizações Épicas e Cadências Plagais (IVm -> I)',
+        category: 'Finalizações',
+        level: 'Iniciante',
+        duration: '12 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'O famoso "Amém" cinematográfico: como usar o 4º grau menor (ivm6, ivm7M) e o bVII7 para encerrar músicas com emoção profunda.',
+        theoryNote: 'A cadência plagal tradicional é IV -> I (F -> C). Quando transformamos o IV maior em IV menor (Fm6 -> C7M9), pegamos emprestado o acorde do tom homônimo menor (Dó Menor), criando um contraste emocionante.',
+        tip: 'No Fm6, toque D - F - Ab - C na mão direita sobre Fá na esquerda. Depois resolva em C7M(9)!',
+        progressions: [
+          {
+            label: 'Cadência Plagal Cinematográfica em Dó Maior (F7M9 -> Fm6 -> Bb9#11 -> C7M9)',
+            chords: [
+              makeChord('F7M(9)', 'IV Grau Maior', [41, 53], [57, 60, 64, 67], 'Clima luminoso.', false),
+              makeChord('Fm6(9)', 'ivm6: Empréstimo Modal', [41, 53], [56, 60, 62, 67], 'A terça menor (Ab) e a 6ª (D) trazem nostalgia.', true),
+              makeChord('Bb7(9,#11)', 'bVII7: Backdoor Dominant', [46, 58], [60, 62, 64, 68], 'C - D - E - Ab sobre Bb.', true),
+              makeChord('C7M(9)', 'I Grau Final', [48, 55], [59, 62, 64, 67], 'Repouso grandioso.', false)
+            ]
+          }
+        ]
+      },
+
+      // LESSON #22
+      {
+        id: 22,
+        number: '22',
+        originalKeyPc: 4,
+        originalKeyLabel: 'E Maior',
+        title: 'Montagem de Timbres: Combinando Piano, Rhodes & Warm Pad',
+        category: 'Worship & Fundo',
+        level: 'Iniciante',
+        duration: '15 min',
+        instructor: 'Thiaguinho Keys Style',
+        videoUrl: 'https://www.youtube.com/@Thiaguinhokeys/videos',
+        summary: 'Como equilibrar o ataque brilhante do piano acústico com o calor do Electric Piano (Rhodes) e a sustentação de um Warm Pad sem embolar os graves.',
+        theoryNote: 'Ao criar layers (camadas) no teclado ou MainStage/Kontakt, corte os graves do Pad abaixo de 180Hz e deixe o brilho agudo para o piano. Use o seletor de timbre no rodapé para testar cada camada!',
+        tip: 'Teste agora mesmo os 3 timbres no rodapé ("Piano + Pad", "Electric Piano Rhodes" e "Grand Piano") tocando a progressão abaixo!',
+        progressions: [
+          {
+            label: 'Progressão de Teste de Timbres & Dinâmica (E7M9 -> C#m11 -> A7M9 -> B9sus4)',
+            chords: [
+              makeChord('E7M(9)', 'Brilho nos agudos + Pad quente', [40 + 12, 59], [63, 66, 68, 71], 'G#m7 na direita sobre E + B.', false),
+              makeChord('C#m11', 'Sustentação no relativo menor', [49, 56], [59, 64, 66, 68], 'Quartas abertas.', false),
+              makeChord('A7M(9)', 'Amplitude estéreo no IV grau', [45, 57], [61, 64, 68, 71], 'C#m7 na direita sobre A.', false),
+              makeChord('B9sus4', 'Suspensão atmosférica (A/B)', [47, 54], [61, 64, 69], 'Tríade de A sobre B + F#.', false)
+            ]
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. CHORD DICTIONARY ENGINE (12 ROOTS x 25 QUALITIES x 5 VOICINGS)
+     * ============================================================================
+     */
+    const DICT_ROOTS = [
+      { label: 'C', pc: 0, flat: false },
+      { label: 'C# / Db', pc: 1, flat: true },
+      { label: 'D', pc: 2, flat: false },
+      { label: 'D# / Eb', pc: 3, flat: true },
+      { label: 'E', pc: 4, flat: false },
+      { label: 'F', pc: 5, flat: false },
+      { label: 'F# / Gb', pc: 6, flat: false },
+      { label: 'G', pc: 7, flat: false },
+      { label: 'G# / Ab', pc: 8, flat: true },
+      { label: 'A', pc: 9, flat: false },
+      { label: 'A# / Bb', pc: 10, flat: true },
+      { label: 'B', pc: 11, flat: false }
+    ];
+
+    const DICT_QUALITIES = [
+      // Tríades & Básicos
+      { id: 'maj', family: 'Tríades & Básicos', suffix: '', name: 'Maior', intervals: [0, 4, 7], degrees: ['1', '3', '5'], hybridHint: 'Tríade fundamental maior.' },
+      { id: 'min', family: 'Tríades & Básicos', suffix: 'm', name: 'Menor', intervals: [0, 3, 7], degrees: ['1', 'b3', '5'], hybridHint: 'Tríade fundamental menor.' },
+      { id: 'dim', family: 'Tríades & Básicos', suffix: '°', name: 'Diminuto', intervals: [0, 3, 6], degrees: ['1', 'b3', 'b5'], hybridHint: 'Tríade simétrica com 5ª diminuta.' },
+      { id: 'aug', family: 'Tríades & Básicos', suffix: '+', name: 'Aumentado', intervals: [0, 4, 8], degrees: ['1', '3', '#5'], hybridHint: 'Tríade simétrica com 5ª aumentada.' },
+      { id: 'sus4', family: 'Tríades & Básicos', suffix: 'sus4', name: 'Suspenso (4ª)', intervals: [0, 5, 7], degrees: ['1', '4', '5'], hybridHint: 'Substitui a 3ª pela 4ª justa.' },
+      { id: 'sus2', family: 'Tríades & Básicos', suffix: 'sus2', name: 'Suspenso (2ª)', intervals: [0, 2, 7], degrees: ['1', '2', '5'], hybridHint: 'Substitui a 3ª pela 2ª maior.' },
+      { id: 'add9', family: 'Tríades & Básicos', suffix: 'add9', name: 'Maior com 9ª', intervals: [0, 4, 7, 14], degrees: ['1', '3', '5', '9'], hybridHint: 'Tríade maior adicionando a 9ª (sem 7ª).' },
+
+      // Tétrades
+      { id: 'maj7', family: 'Tétrades', suffix: '7M', name: 'Sétima Maior', intervals: [0, 4, 7, 11], degrees: ['1', '3', '5', '7M'], hybridHint: 'Toque a tríade menor da 3ª na mão direita sobre a tônica.' },
+      { id: 'm7', family: 'Tétrades', suffix: 'm7', name: 'Menor com 7ª', intervals: [0, 3, 7, 10], degrees: ['1', 'b3', '5', 'b7'], hybridHint: 'Toque a tríade maior da b3 na mão direita sobre a tônica.' },
+      { id: '7', family: 'Tétrades', suffix: '7', name: 'Dominante', intervals: [0, 4, 7, 10], degrees: ['1', '3', '5', 'b7'], hybridHint: 'Tétrade dominante com trítono entre 3ª e b7.' },
+      { id: 'm7b5', family: 'Tétrades', suffix: 'm7(b5)', name: 'Meio-Diminuto', intervals: [0, 3, 6, 10], degrees: ['1', 'b3', 'b5', 'b7'], hybridHint: 'Toque a tríade menor da b3 na mão direita sobre a tônica!' },
+      { id: 'dim7', family: 'Tétrades', suffix: '°7', name: 'Diminuto com 7ª', intervals: [0, 3, 6, 9], degrees: ['1', 'b3', 'b5', 'bb7'], hybridHint: 'Empilhamento de terças menores; equivale a um dominante b9 sem fundamental.' },
+      { id: 'mmaj7', family: 'Tétrades', suffix: 'm(7M)', name: 'Menor com 7M', intervals: [0, 3, 7, 11], degrees: ['1', 'b3', '5', '7M'], hybridHint: 'Toque a tríade aumentada da b3 na direita sobre a tônica.' },
+      { id: '6', family: 'Tétrades', suffix: '6', name: 'Maior com 6ª', intervals: [0, 4, 7, 9], degrees: ['1', '3', '5', '6'], hybridHint: 'Mesmas notas do relativo menor com 7ª (vi7).' },
+      { id: 'm6', family: 'Tétrades', suffix: 'm6', name: 'Menor com 6ª', intervals: [0, 3, 7, 9], degrees: ['1', 'b3', '5', '6'], hybridHint: 'Clássico acorde de empréstimo modal (subdominante menor).' },
+
+      // Tensões & Voicings Modernos
+      { id: 'maj9', family: 'Tensões & Voicings Modernos', suffix: '7M(9)', name: '7ª Maior e 9ª', intervals: [0, 4, 7, 11, 14], degrees: ['1', '3', '5', '7M', '9'], hybridHint: 'Macete: Toque o acorde m7 da 3ª na mão direita sobre a tônica!' },
+      { id: 'm9', family: 'Tensões & Voicings Modernos', suffix: 'm7(9)', name: 'Menor com 7ª e 9ª', intervals: [0, 3, 7, 10, 14], degrees: ['1', 'b3', '5', 'b7', '9'], hybridHint: 'Macete: Toque o acorde 7M da b3 na mão direita sobre a tônica!' },
+      { id: 'm11', family: 'Tensões & Voicings Modernos', suffix: 'm7(9,11)', name: 'Menor com 9ª e 11ª', intervals: [0, 3, 7, 10, 14, 17], degrees: ['1', 'b3', '5', 'b7', '9', '11'], hybridHint: 'Macete: Toque o acorde 7M(9) da b3 (ou tríade maior da b7) sobre a tônica!' },
+      { id: '13', family: 'Tensões & Voicings Modernos', suffix: '7(9,13)', name: 'Dominante com 9ª e 13ª', intervals: [0, 4, 10, 14, 21], degrees: ['1', '3', 'b7', '9', '13'], hybridHint: 'Voicing gospel/jazz clássico: b7 + 9 + 3 + 13 na mão direita.' },
+      { id: '7sharp9', family: 'Tensões & Voicings Modernos', suffix: '7(#9)', name: 'Dominante Hendrix (#9)', intervals: [0, 4, 7, 10, 15], degrees: ['1', '3', '5', 'b7', '#9'], hybridHint: 'Combina a 3ª maior com a #9 (3ª menor na ponta).' },
+      { id: 'maj7sharp11', family: 'Tensões & Voicings Modernos', suffix: '7M(#11)', name: 'Lídio (7M e #11)', intervals: [0, 4, 7, 11, 14, 18], degrees: ['1', '3', '5', '7M', '9', '#11'], hybridHint: 'Macete: Toque a tríade maior um tom acima da tônica na mão direita!' },
+      { id: '9sus4', family: 'Tensões & Voicings Modernos', suffix: '7sus4(9)', name: 'Dominante Suspenso (9sus4)', intervals: [0, 5, 7, 10, 14], degrees: ['1', '4', '5', 'b7', '9'], hybridHint: 'Macete: Toque a tríade maior um tom abaixo da tônica na mão direita!' },
+
+      // Acordes Alterados & Dominantes Tensos (Escala Alterada / Super Lócria / Gospel & Neo-Soul)
+      {
+        id: '7alt',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7alt',
+        name: 'Dominante Alterado (Super Lócria)',
+        intervals: [0, 4, 8, 10, 13, 15, 18],
+        degrees: ['1', '3', '#5/b13', 'b7', 'b9', '#9', '#11'],
+        hybridHint: 'Macete Super Lócria: Sobre 1 + b7 na esquerda, toque a tríade maior da b3 ou a tétrade m7(b5) meio tom acima da tônica!',
+        resolutionTip: 'Resolução clássica de V7alt -> Imaj7(9) ou Im7(9) (ex: G7alt -> C7M9 ou Cm7(9)), conduzindo b9 -> 1, #9 -> 3/b3 e #11 -> 5.'
+      },
+      {
+        id: '7sharp5sharp9',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(#5,#9)',
+        name: 'Dominante Alterado (#5, #9)',
+        intervals: [0, 4, 8, 10, 15],
+        degrees: ['1', '3', '#5', 'b7', '#9'],
+        hybridHint: 'Macete Gospel/Neo-Soul: Toque a tríade maior da b6 (ex: Ab maior sobre C7) na mão direita sobre 1 + b7!',
+        resolutionTip: 'Excelente como V7/IV ou V7/vi no gospel e neo-soul: o #9 (D#) desce meio tom para a 3ª do alvo (D) e o #5 (G#) sobe para a 3ª de F7M (A).'
+      },
+      {
+        id: '7b9sharp9',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(b9,#9)',
+        name: 'Dominante com 9ª Menor e 9ª Aumentada',
+        intervals: [0, 4, 7, 10, 13, 15],
+        degrees: ['1', '3', '5', 'b7', 'b9', '#9'],
+        hybridHint: 'Macete: Una a 3ª maior e b7 na mão esquerda com b9 e #9 na mão direita (evite colocar b9 e #9 colados na mesma oitava grave; abra em oitavas).',
+        resolutionTip: 'Tensão dramática ideal para resolver em acorde menor (i7 ou vi7) ou em cadências de encerramento de música/louvor.'
+      },
+      {
+        id: '7b9b13',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(b9,b13)',
+        name: 'Dominante com b9 e b13',
+        intervals: [0, 4, 8, 10, 13],
+        degrees: ['1', '3', 'b13', 'b7', 'b9'],
+        hybridHint: 'Macete: Sobre 1 + b7, empilhe 3ª + b9 + b13 na mão direita para criar um dominante escuro e magnético.',
+        resolutionTip: 'Resolução clássica para acorde menor (ex: E7(b9,b13) -> Am7(9)) ou para o IV grau menor em rearmonizações de hinos e MPB.'
+      },
+      {
+        id: '7sharp9b13',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(#9,b13)',
+        name: 'Dominante com #9 e b13',
+        intervals: [0, 4, 8, 10, 15],
+        degrees: ['1', '3', 'b13', 'b7', '#9'],
+        hybridHint: 'Macete Neo-Soul/Gospel: Combina a cor agressiva do #9 com o b13; na mão direita, joga 3ª, b13 e #9 com clareza.',
+        resolutionTip: 'Muito usado em turnarounds (ex: A7(#9,b13) -> Dm7(9)) e passagens de alta energia antes do refrão.'
+      },
+      {
+        id: '7sharp5b9',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(#5,b9)',
+        name: 'Dominante Aumentado com b9',
+        intervals: [0, 4, 8, 10, 13],
+        degrees: ['1', '3', '#5', 'b7', 'b9'],
+        hybridHint: 'Macete: Mistura a simetria da tríade aumentada (1 - 3 - #5) com a b7 e a b9 de condução cromática.',
+        resolutionTip: 'Resolve com muita força para o I grau maior ou menor (ex: G7(#5,b9) -> C7M9 ou Cm7) com excelente condução de vozes.'
+      },
+      {
+        id: '7sharp11',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(#11)',
+        name: 'Lídio Dominante (7 e #11)',
+        intervals: [0, 4, 7, 10, 14, 18],
+        degrees: ['1', '3', '5', 'b7', '9', '#11'],
+        hybridHint: 'Macete Escala Acústica: Toque a tríade maior um tom acima na mão direita (ex: D maior sobre C7) para obter 9ª e #11 brilhantes!',
+        resolutionTip: 'Ideal para dominantes secundários, substituições de trítono (SubV7, como Db7(#11) -> C7M9) e passagens luminosas sem aspereza de b9/#9.'
+      },
+      {
+        id: '7b9sharp11b13',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(b9,#11,b13)',
+        name: 'Stack Alterado (b9, #11, b13)',
+        intervals: [0, 4, 8, 10, 13, 18],
+        degrees: ['1', '3', 'b13', 'b7', 'b9', '#11'],
+        hybridHint: 'Macete: Mão esquerda toca 1 + b7; mão direita distribui b9, 3ª, #11 e b13 para evitar choque de semitons.',
+        resolutionTip: 'Gera máxima tensão harmônica em cadências de jazz fusion, gospel moderno e preparações de clímax.'
+      },
+      {
+        id: '7sharp9sharp11b13',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7(#9,#11,b13)',
+        name: 'Stack Alterado Moderno (#9, #11, b13)',
+        intervals: [0, 4, 8, 10, 15, 18],
+        degrees: ['1', '3', 'b13', 'b7', '#9', '#11'],
+        hybridHint: 'Macete Gospel/Fusion: Combina o brilho do #11 com o punch do #9 e b13 sobre a base de dominante.',
+        resolutionTip: 'Ótimo para acordes de passagem dominantes antes do IV grau ou para encerrar frases com assinatura moderna.'
+      },
+      {
+        id: '7sus4b9',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7sus4(b9)',
+        name: 'Dominante Suspenso com b9',
+        intervals: [0, 5, 7, 10, 13],
+        degrees: ['1', '4', '5', 'b7', 'b9'],
+        hybridHint: 'Macete: Mantém a 4ª suspensa (sem 3ª) adicionando a b9 para puxar a resolução para o tom alvo.',
+        resolutionTip: 'Use em finalizações e transições de louvor/gospel: primeiro suspende no sus4 e depois resolve na 3ª ou no acorde alvo (I ou vi).'
+      },
+      {
+        id: '7sus4b9b13',
+        family: 'Acordes Alterados & Dominantes Tensos',
+        isAltered: true,
+        suffix: '7sus4(b9,b13)',
+        name: 'Dominante Suspenso com b9 e b13',
+        intervals: [0, 5, 8, 10, 13],
+        degrees: ['1', '4', 'b13', 'b7', 'b9'],
+        hybridHint: 'Macete Turnaround: Combina a 4ª justa com b13 e b9 sobre 1 + b7 para criar movimento suspenso antes de resolver.',
+        resolutionTip: 'Perfeito para turnarounds gospel/MPB e resoluções em acordes menores ou maiores com condução suave do baixo.'
+      }
+    ];
+
+    const DICT_VOICINGS = [
+      { id: 'root', label: 'Fundamental (Fechada)', desc: 'Baixo na tônica + notas empilhadas na mão direita' },
+      { id: 'inv1', label: '1ª Inversão', desc: 'Terça (ou segunda nota) no baixo e na base da mão direita' },
+      { id: 'inv2', label: '2ª Inversão', desc: 'Quinta no baixo com abertura equilibrada' },
+      { id: 'drop2', label: 'Voicing Aberto (Drop 2)', desc: 'Vozes espalhadas entre as duas mãos para clareza orquestral' },
+      { id: 'shell', label: 'Shell Voicing (Moderno)', desc: 'ME: Tônica + 7ª | MD: 3ª + Tensões (9ª, 11ª, 13ª)' }
+    ];
+
+    let dictState = {
+      rootIndex: 0,           // C
+      qualityId: '7alt',      // Dominante Alterado (Super Lócria)
+      voicingId: 'shell',     // Shell Voicing
+      familyFilter: 'Todas'   // 'Todas' ou nome exato de família
+    };
+
+    /**
+     * Computes exact MIDI notes for Left Hand and Right Hand for any root, quality, and voicing
+     */
+    function buildDictionaryChord() {
+      const rootObj = DICT_ROOTS[dictState.rootIndex];
+      const qualObj = DICT_QUALITIES.find(q => q.id === dictState.qualityId) || DICT_QUALITIES[0];
+      const baseRootMidi = 48 + rootObj.pc; // C3..B3 range
+      const lowBassMidi = baseRootMidi >= 53 ? baseRootMidi - 12 : baseRootMidi; // Keep bass in F2..E3
+
+      // Avoid minor-2nd cluster (1 semitone) inside the same hand for altered stacks like b9 + #9
+      const filteredIntervals = qualObj.intervals.filter((semi, idx, arr) => {
+        if (idx === 0) return true;
+        const prevSemi = arr[idx - 1];
+        return (semi - prevSemi) >= 2 || arr.length <= 5;
+      });
+
+      const notesFromIntervals = filteredIntervals.map(semi => 60 + rootObj.pc + semi);
+      // Normalize RH notes so they sit comfortably inside C4..E5 (60..76)
+      const rhNormalized = notesFromIntervals.map(m => (m > 76 ? m - 12 : m));
+
+      let lh = [lowBassMidi];
+      let rh = [...rhNormalized];
+      let symbol = `${rootObj.label.split(' ')[0]}${qualObj.suffix}`;
+
+      if (dictState.voicingId === 'root') {
+        const fifthSemi = qualObj.intervals.find(i => i === 6 || i === 7 || i === 8);
+        lh = fifthSemi !== undefined ? [lowBassMidi, lowBassMidi + fifthSemi <= 59 ? lowBassMidi + fifthSemi : lowBassMidi] : [lowBassMidi];
+        lh = [...new Set(lh)];
+        rh = [...new Set(rhNormalized)].sort((a, b) => a - b);
+      } else if (dictState.voicingId === 'inv1') {
+        const thirdInterval = qualObj.intervals[1] || 4;
+        const bass1st = lowBassMidi + thirdInterval;
+        const bassNoteName = midiToPitchName(bass1st, rootObj.flat);
+        symbol += `/${bassNoteName}`;
+        lh = [bass1st <= 55 ? bass1st : bass1st - 12];
+        const rotated = [...rhNormalized];
+        if (rotated.length > 1) {
+          const first = rotated.shift();
+          rotated.push(first + 12 <= 76 ? first + 12 : first);
+        }
+        rh = [...new Set(rotated)].sort((a, b) => a - b);
+      } else if (dictState.voicingId === 'inv2') {
+        const fifthInterval = qualObj.intervals.find(i => i === 6 || i === 7 || i === 8) ?? (qualObj.intervals[2] || 7);
+        const bass2nd = lowBassMidi + fifthInterval;
+        const bassNoteName = midiToPitchName(bass2nd, rootObj.flat);
+        symbol += `/${bassNoteName}`;
+        lh = [bass2nd <= 55 ? bass2nd : bass2nd - 12];
+        const rotated = [...rhNormalized];
+        if (rotated.length > 2) {
+          rotated.push(rotated.shift() + 12);
+          rotated.push(rotated.shift() + 12);
+        }
+        rh = [...new Set(rotated.map(m => (m > 76 ? m - 12 : m)))].sort((a, b) => a - b);
+      } else if (dictState.voicingId === 'drop2') {
+        const sorted = [...new Set(rhNormalized)].sort((a, b) => a - b);
+        if (sorted.length >= 4) {
+          const secondFromTop = sorted[sorted.length - 2];
+          const dropped = secondFromTop - 12;
+          lh = [...new Set([lowBassMidi, dropped >= 41 ? dropped : dropped + 12])].sort((a, b) => a - b);
+          rh = sorted.filter((_, idx) => idx !== sorted.length - 2);
+        } else {
+          lh = [lowBassMidi];
+          rh = sorted;
+        }
+      } else if (dictState.voicingId === 'shell') {
+        // Shell Voicing: LH = Root + 7th (or 5th if triad); RH = 3rd/4th + upper tensions (skipping root)
+        const seventhSemi = qualObj.intervals.find(i => i === 10 || i === 11 || i === 9);
+        if (seventhSemi !== undefined) {
+          const lhSeventh = lowBassMidi + seventhSemi;
+          lh = [lowBassMidi, lhSeventh <= 60 ? lhSeventh : lhSeventh - 12];
+        } else {
+          const triadFifth = qualObj.intervals.find(i => i === 6 || i === 7 || i === 8) ?? 7;
+          lh = [lowBassMidi, lowBassMidi + triadFifth];
+        }
+        const upperNotes = filteredIntervals
+          .filter(semi => semi !== 0)
+          .map(semi => {
+            let m = 60 + rootObj.pc + semi;
+            while (m > 76) m -= 12;
+            while (m < 58) m += 12;
+            return m;
+          });
+        rh = [...new Set(upperNotes)].sort((a, b) => a - b);
+      }
+
+      const degrees = qualObj.intervals.map((semi, idx) => {
+        const pitchMidi = 60 + rootObj.pc + semi;
+        const noteName = midiToPitchName(pitchMidi, rootObj.flat);
+        const degLabel = qualObj.degrees[idx] || '';
+        const isInLH = lh.some(m => (m % 12) === (pitchMidi % 12));
+        return {
+          note: noteName,
+          role: degLabel,
+          hand: isInLH && idx === 0 ? 'lh' : 'rh'
+        };
+      });
+
+      const isAltered = Boolean(qualObj.isAltered);
+      const defaultResolution = isAltered
+        ? 'Costuma resolver para o acorde alvo uma 4ª justa acima/5ª justa abaixo (ex: V7alt -> Imaj7(9) ou Im7(9)) ou preparar o IV/vi grau.'
+        : 'Use como base harmônica, passagem ou preparação conforme o contexto da tonalidade.';
+
+      return {
+        symbol,
+        subtitle: `${rootObj.label} ${qualObj.name} • ${DICT_VOICINGS.find(v => v.id === dictState.voicingId).label}`,
+        lh,
+        rh,
+        preferFlats: rootObj.flat,
+        degrees,
+        trick: qualObj.hybridHint,
+        resolutionTip: qualObj.resolutionTip || defaultResolution,
+        isAltered,
+        qualObj,
+        rootObj
+      };
+    }
+
+    /**
+     * Builds a practical resolution chord (typically a 4th above / 5th below, resolving to maj9 or m9)
+     */
+    function buildResolutionChordForActiveDict() {
+      const rootObj = DICT_ROOTS[dictState.rootIndex];
+      const qualObj = DICT_QUALITIES.find(q => q.id === dictState.qualityId) || DICT_QUALITIES[0];
+      const targetPc = (rootObj.pc + 5) % 12; // 4th up / 5th down resolution target
+      const targetName = NOTE_NAMES_SHARP[targetPc];
+      const preferFlats = [1, 3, 5, 8, 10].includes(targetPc);
+      const targetLabel = preferFlats ? NOTE_NAMES_FLAT[targetPc] : targetName;
+
+      // Resolve to minor 9th if quality specifically targets minor, else maj7(9)
+      const resolvesToMinor = /b13|b9,#9|sus4\(b9/i.test(qualObj.suffix);
+      const resIntervals = resolvesToMinor ? [0, 3, 7, 10, 14] : [0, 4, 7, 11, 14];
+      const resSuffix = resolvesToMinor ? 'm7(9)' : '7M(9)';
+
+      const baseBass = 48 + targetPc;
+      const lowBass = baseBass >= 53 ? baseBass - 12 : baseBass;
+      const rh = resIntervals.slice(1).map(semi => {
+        let m = 60 + targetPc + semi;
+        if (m > 76) m -= 12;
+        return m;
+      });
+
+      return makeChord(
+        `${targetLabel}${resSuffix}`,
+        `Resolução sugerida (IV/Alvo em ${targetLabel})`,
+        [lowBass, lowBass + 7 <= 59 ? lowBass + 7 : lowBass],
+        [...new Set(rh)].sort((a, b) => a - b),
+        `Resolução natural a partir de ${rootObj.label.split(' ')[0]}${qualObj.suffix}.`,
+        preferFlats
+      );
+    }
+
+    function playDictionaryResolutionChord() {
+      const resChord = buildResolutionChordForActiveDict();
+      setDockChord(resChord, null, true, false);
+    }
+
+    /**
+     * ============================================================================
+     * 4. WEB AUDIO API SYNTHESIZER (Multi-Timbre: Piano+Pad, Rhodes, Grand Piano)
+     * ============================================================================
+     */
+    let audioCtx = null;
+    let currentTimbre = 'pianopad';
+    let masterVolume = 0.8;
+    let progressionTimeouts = [];
+    let activeDockChord = LESSONS_CATALOG[0].progressions[0].chords[0];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function updateTimbre(val) {
+      currentTimbre = val;
+      setTimeout(replayDockChord, 60);
+    }
+
+    function triggerNoteSound(midi, duration = 1.6, baseVelocity = 0.22) {
+      if (window.Som && Som.ok) { Som.play(midi, 0, duration, 40 + baseVelocity * 300); return; }
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const freq = midiToFreq(midi);
+        const vel = baseVelocity * masterVolume;
+        if (vel <= 0.001) return;
+
+        const outGain = audioCtx.createGain();
+        outGain.connect(audioCtx.destination);
+
+        if (currentTimbre === 'rhodes') {
+          // Warm FM-like Electric Piano (Sine fundamental + Bell tine harmonic)
+          const carrier = audioCtx.createOscillator();
+          const tine = audioCtx.createOscillator();
+          const tineGain = audioCtx.createGain();
+          const env = audioCtx.createGain();
+
+          carrier.type = 'sine';
+          carrier.frequency.setValueAtTime(freq, now);
+
+          tine.type = 'sine';
+          tine.frequency.setValueAtTime(freq * 4, now);
+          tineGain.gain.setValueAtTime(vel * 0.22, now);
+          tineGain.gain.exponentialRampToValueAtTime(0.0005, now + 0.22);
+
+          env.gain.setValueAtTime(0.001, now);
+          env.gain.linearRampToValueAtTime(vel * 1.15, now + 0.012);
+          env.gain.exponentialRampToValueAtTime(vel * 0.5, now + 0.45);
+          env.gain.exponentialRampToValueAtTime(0.0005, now + duration + 0.5);
+
+          carrier.connect(env);
+          tine.connect(tineGain);
+          tineGain.connect(env);
+          env.connect(outGain);
+
+          carrier.start(now);
+          tine.start(now);
+          carrier.stop(now + duration + 0.55);
+          tine.stop(now + duration + 0.55);
+          return;
+        }
+
+        // Acoustic Piano Core (used in both Grand Piano and Piano+Pad)
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const osc2Gain = audioCtx.createGain();
+        osc2Gain.gain.setValueAtTime(currentTimbre === 'grand' ? 0.26 : 0.16, now);
+        osc2Gain.gain.exponentialRampToValueAtTime(0.005, now + 0.65);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(currentTimbre === 'grand' ? Math.min(4200, freq * 8) : Math.min(3000, freq * 5.5), now);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.7), now + duration);
+
+        env.gain.setValueAtTime(0.001, now);
+        env.gain.linearRampToValueAtTime(vel, now + 0.014);
+        env.gain.exponentialRampToValueAtTime(vel * 0.45, now + 0.35);
+        env.gain.exponentialRampToValueAtTime(0.0006, now + duration + 0.45);
+
+        osc1.connect(filter);
+        osc2.connect(osc2Gain);
+        osc2Gain.connect(filter);
+        filter.connect(env);
+        env.connect(outGain);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration + 0.5);
+        osc2.stop(now + duration + 0.5);
+
+        // Warm Pad layer when "pianopad" timbre is selected
+        if (currentTimbre === 'pianopad') {
+          const padOsc = audioCtx.createOscillator();
+          const padFilter = audioCtx.createBiquadFilter();
+          const padEnv = audioCtx.createGain();
+
+          padOsc.type = 'sawtooth';
+          padOsc.frequency.setValueAtTime(freq, now);
+
+          padFilter.type = 'lowpass';
+          padFilter.frequency.setValueAtTime(750, now);
+
+          padEnv.gain.setValueAtTime(0.001, now);
+          padEnv.gain.linearRampToValueAtTime(vel * 0.22, now + 0.25);
+          padEnv.gain.exponentialRampToValueAtTime(0.0005, now + duration + 0.85);
+
+          padOsc.connect(padFilter);
+          padFilter.connect(padEnv);
+          padEnv.connect(outGain);
+
+          padOsc.start(now);
+          padOsc.stop(now + duration + 0.9);
+        }
+      } catch (err) {
+        console.warn('Web Audio API playback error:', err);
+      }
+    }
+
+    function playChordAudio(chord, blockMode = false) {
+      if (!chord) return;
+      const allNotes = [...chord.lh, ...chord.rh].sort((a, b) => a - b);
+      allNotes.forEach((midi, idx) => {
+        const delayMs = blockMode ? 0 : idx * 38;
+        setTimeout(() => {
+          triggerNoteSound(midi, 1.65, idx === 0 ? 0.26 : 0.20);
+        }, delayMs);
+      });
+    }
+
+    function playSingleKeyNote(midi) {
+      triggerNoteSound(midi, 1.3, 0.28);
+    }
+
+    /**
+     * ============================================================================
+     * 5. MASTER KEYBOARD & MINI SVG DIAGRAM GENERATOR
+     * ============================================================================
+     */
+    function generatePianoSVG({ startMidi, endMidi, lhNotes = [], rhNotes = [], preferFlats = false, isMaster = false, heightOverride = null }) {
+      const lhSet = new Set(lhNotes);
+      const rhSet = new Set(rhNotes);
+
+      const whiteKeys = [];
+      for (let m = startMidi; m <= endMidi; m++) {
+        if (!isBlackKey(m)) whiteKeys.push(m);
+      }
+
+      const wWidth = isMaster ? 34 : 18;
+      const wHeight = heightOverride || (isMaster ? 116 : 64);
+      const bWidth = isMaster ? 21 : 11;
+      const bHeight = Math.round(wHeight * 0.62);
+      const totalWidth = whiteKeys.length * wWidth;
+
+      let whiteSvg = '';
+      let blackSvg = '';
+
+      whiteKeys.forEach((midi, idx) => {
+        const x = idx * wWidth;
+        const isLH = lhSet.has(midi);
+        const isRH = rhSet.has(midi);
+
+        let fill = '#f8fafc';
+        if (isLH && isRH) fill = '#10b981';
+        else if (isLH) fill = '#06b6d4';
+        else if (isRH) fill = '#f59e0b';
+
+        const label = midiToPitchName(midi, preferFlats);
+        const showLabel = isLH || isRH || (isMaster && midi % 12 === 0);
+        const textFill = (isLH || isRH) ? '#070a10' : '#64748b';
+        const fontSize = isMaster ? 10 : 7.5;
+        const clickAttr = isMaster ? `onclick="playSingleKeyNote(${midi})"` : '';
+
+        whiteSvg += `
+          <rect x="${x}" y="0" width="${wWidth - 1}" height="${wHeight}" rx="3"
+                fill="${fill}" stroke="#334155" stroke-width="1"
+                class="piano-white-key" ${clickAttr}></rect>
+          ${showLabel ? `
+            <text x="${x + wWidth / 2 - 0.5}" y="${wHeight - (isMaster ? 8 : 5)}"
+                  text-anchor="middle" fill="${textFill}"
+                  font-family="JetBrains Mono, monospace" font-size="${fontSize}" font-weight="700"
+                  pointer-events="none">${label}</text>
+          ` : ''}
+        `;
+
+        // Check if there is a black key immediately after this white key
+        const nextMidi = midi + 1;
+        if (nextMidi <= endMidi && isBlackKey(nextMidi)) {
+          const bx = x + wWidth - bWidth / 2 - 0.5;
+          const bLH = lhSet.has(nextMidi);
+          const bRH = rhSet.has(nextMidi);
+
+          let bFill = '#0f172a';
+          if (bLH && bRH) bFill = '#10b981';
+          else if (bLH) bFill = '#0891b2';
+          else if (bRH) bFill = '#d97706';
+
+          const bLabel = midiToPitchName(nextMidi, preferFlats);
+          const bClickAttr = isMaster ? `onclick="playSingleKeyNote(${nextMidi})"` : '';
+
+          blackSvg += `
+            <rect x="${bx}" y="0" width="${bWidth}" height="${bHeight}" rx="2.5"
+                  fill="${bFill}" stroke="#020617" stroke-width="1"
+                  class="piano-black-key" ${bClickAttr}></rect>
+            ${(bLH || bRH) ? `
+              <text x="${bx + bWidth / 2}" y="${bHeight - (isMaster ? 7 : 4)}"
+                    text-anchor="middle" fill="#ffffff"
+                    font-family="JetBrains Mono, monospace" font-size="${isMaster ? 8.5 : 6}" font-weight="700"
+                    pointer-events="none">${bLabel}</text>
+            ` : ''}
+          `;
+        }
+      });
+
+      return `
+        <svg viewBox="0 0 ${totalWidth} ${wHeight}" class="w-full h-auto select-none block">
+          ${whiteSvg}
+          ${blackSvg}
+        </svg>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 6. DOCK STATE & PROGRESSION PLAYER
+     * ============================================================================
+     */
+    function setDockChord(chord, activeCardId = null, playSound = true, blockMode = false) {
+      if (!chord) return;
+      activeDockChord = chord;
+
+      document.getElementById('dock-chord-name').textContent = chord.symbol;
+      document.getElementById('dock-chord-desc').textContent = chord.subtitle;
+
+      // Update degrees strip
+      const strip = document.getElementById('dock-degrees-strip');
+      strip.innerHTML = chord.degrees.map(d => {
+        const badgeCls = d.hand === 'lh'
+          ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+          : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+        return `
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border font-mono ${badgeCls}">
+            <strong>${d.note}</strong>
+            <span class="opacity-75">(${d.role})</span>
+          </span>
+        `;
+      }).join('');
+
+      // Update Master Piano SVG
+      document.getElementById('master-piano-container').innerHTML = generatePianoSVG({
+        startMidi: MASTER_START_MIDI,
+        endMidi: MASTER_END_MIDI,
+        lhNotes: chord.lh,
+        rhNotes: chord.rh,
+        preferFlats: chord.preferFlats,
+        isMaster: true
+      });
+
+      // Highlight active chord card
+      document.querySelectorAll('.chord-card').forEach(el => el.classList.remove('chord-card-active'));
+      if (activeCardId) {
+        const cardEl = document.getElementById(activeCardId);
+        if (cardEl) cardEl.classList.add('chord-card-active');
+      }
+
+      if (playSound) {
+        playChordAudio(chord, blockMode);
+      }
+    }
+
+    function replayDockChord() {
+      if (activeDockChord) {
+        playChordAudio(activeDockChord, false);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 7. PROGRESS TRACKING (localStorage) & CATALOG RENDERER
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'keys_academy_completed_lessons_v1';
+    let completedLessons = new Set();
+    let selectedCatalogCategory = 'Todas';
+    let currentLessonId = 1;
+    let currentLessonTargetPc = 2; // Tracks active transposed pitch class in Classroom
+
+    function loadProgress() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          completedLessons = new Set(saved);
+        }
+      } catch (e) {
+        completedLessons = new Set();
+      }
+      updateProgressUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...completedLessons]));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const total = LESSONS_CATALOG.length;
+      const done = completedLessons.size;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById('header-progress-text').textContent = `${done} / ${total} concluídas`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('card-progress-pct').textContent = `${pct}%`;
+      document.getElementById('card-progress-bar').style.width = `${pct}%`;
+      document.getElementById('card-progress-count').textContent = `${done} de ${total} lições estudadas`;
+    }
+
+    function toggleLessonComplete(lessonId, event = null) {
+      if (event) event.stopPropagation();
+      if (completedLessons.has(lessonId)) {
+        completedLessons.delete(lessonId);
+      } else {
+        completedLessons.add(lessonId);
+      }
+      saveProgress();
+      renderCatalog();
+      if (!document.getElementById('view-classroom').classList.contains('hidden')) {
+        updateClassroomCompleteButton();
+      }
+    }
+
+    function toggleCurrentLessonComplete() {
+      toggleLessonComplete(currentLessonId);
+    }
+
+    function selectCatalogCategory(cat) {
+      selectedCatalogCategory = cat;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const searchVal = (document.getElementById('catalog-search').value || '').toLowerCase().trim();
+      const levelVal = document.getElementById('catalog-level-filter').value;
+      const statusVal = document.getElementById('catalog-status-filter').value;
+
+      // Render category pills
+      const categories = ['Todas', ...new Set(LESSONS_CATALOG.map(l => l.category))];
+      const pillsEl = document.getElementById('catalog-category-pills');
+      pillsEl.innerHTML = categories.map(cat => {
+        const active = selectedCatalogCategory === cat;
+        const count = cat === 'Todas'
+          ? LESSONS_CATALOG.length
+          : LESSONS_CATALOG.filter(l => l.category === cat).length;
+        const cls = active
+          ? 'bg-amber-500 text-studio-950 font-bold shadow shadow-amber-500/20'
+          : 'bg-studio-950 hover:bg-studio-800 text-slate-300 border border-slate-800';
+        return `
+          <button onclick="selectCatalogCategory('${cat}')"
+                  class="px-3 py-1.5 rounded-xl text-xs transition flex items-center gap-1.5 ${cls}">
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[10px] font-mono ${active ? 'bg-studio-950/20 text-studio-950' : 'bg-studio-800 text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Filter lessons
+      const filtered = LESSONS_CATALOG.filter(lesson => {
+        if (selectedCatalogCategory !== 'Todas' && lesson.category !== selectedCatalogCategory) return false;
+        if (levelVal !== 'all' && lesson.level !== levelVal) return false;
+        const isDone = completedLessons.has(lesson.id);
+        if (statusVal === 'completed' && !isDone) return false;
+        if (statusVal === 'pending' && isDone) return false;
+        if (searchVal) {
+          const blob = `${lesson.number} ${lesson.title} ${lesson.category} ${lesson.summary} ${lesson.tip}`.toLowerCase();
+          if (!blob.includes(searchVal)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-studio-900/60 border border-slate-800 rounded-2xl p-10 text-center">
+            <p class="text-slate-300 font-semibold">Nenhuma lição encontrada com os filtros atuais.</p>
+            <button onclick="document.getElementById('catalog-search').value=''; document.getElementById('catalog-level-filter').value='all'; document.getElementById('catalog-status-filter').value='all'; selectCatalogCategory('Todas');"
+                    class="mt-3 px-4 py-2 rounded-xl bg-amber-500 text-studio-950 text-xs font-bold">
+              Limpar Filtros
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(lesson => {
+        const isDone = completedLessons.has(lesson.id);
+        const levelColor =
+          lesson.level === 'Iniciante' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' :
+          lesson.level === 'Intermediário' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
+          'bg-purple-500/15 text-purple-300 border-purple-500/30';
+
+        const previewChords = lesson.progressions[0].chords.slice(0, 4).map(c => c.symbol).join(' → ');
+
+        return `
+          <article onclick="openLesson(${lesson.id})"
+                   class="group bg-studio-900/80 hover:bg-studio-850 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800 hover:border-amber-500/50'} rounded-2xl p-5 cursor-pointer transition-all duration-200 flex flex-col justify-between shadow-lg hover:-translate-y-0.5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-studio-950 text-amber-400 border border-slate-800">
+                    #${lesson.number}
+                  </span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${levelColor}">
+                    ${lesson.level}
+                  </span>
+                </div>
+
+                <button onclick="toggleLessonComplete(${lesson.id}, event)"
+                        title="${isDone ? 'Marcar como pendente' : 'Marcar como estudada'}"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition flex items-center gap-1 ${
+                          isDone
+                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                            : 'bg-studio-950 text-slate-400 hover:text-slate-200 border-slate-800'
+                        }">
+                  <span>${isDone ? '✓ Estudada' : '○ Estudar'}</span>
+                </button>
+              </div>
+
+              <span class="text-[11px] uppercase tracking-wider font-bold text-cyan-400 block mb-1">
+                ${lesson.category} • ${lesson.duration}
+              </span>
+
+              <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition leading-snug mb-2">
+                ${lesson.title}
+              </h3>
+
+              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed mb-4">
+                ${lesson.summary}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
+              <div class="bg-studio-950/90 border border-slate-800/90 rounded-xl px-3 py-2 font-mono text-[11px] text-amber-200/90 truncate">
+                ${previewChords}
+              </div>
+
+              <div class="flex items-center justify-between text-xs font-semibold">
+                <span class="text-slate-500">${lesson.instructor}</span>
+                <span class="text-amber-400 group-hover:translate-x-0.5 transition inline-flex items-center gap-1">
+                  Abrir Aula
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 8. INTERACTIVE CLASSROOM VIEWER & PROGRESSION PLAYBACK
+     * ============================================================================
+     */
+    function populateLessonDropdown() {
+      const sel = document.getElementById('classroom-lesson-select');
+      sel.innerHTML = LESSONS_CATALOG.map(l =>
+        `<option value="${l.id}">Lição #${l.number}: ${l.title}</option>`
+      ).join('');
+    }
+
+    function updateClassroomCompleteButton() {
+      const btn = document.getElementById('classroom-complete-btn');
+      const isDone = completedLessons.has(currentLessonId);
+      if (isDone) {
+        btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition border bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+        btn.innerHTML = '✓ Lição Concluída';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition border bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border-amber-500/35';
+        btn.innerHTML = 'Marcar como Estudada';
+      }
+    }
+
+    function navigateLesson(delta) {
+      const idx = LESSONS_CATALOG.findIndex(l => l.id === currentLessonId);
+      const nextIdx = (idx + delta + LESSONS_CATALOG.length) % LESSONS_CATALOG.length;
+      openLesson(LESSONS_CATALOG[nextIdx].id);
+    }
+
+    function setLessonTargetKey(pc) {
+      currentLessonTargetPc = ((pc % 12) + 12) % 12;
+      renderClassroomContent(false);
+    }
+
+    function stepLessonKey(semitones) {
+      setLessonTargetKey(currentLessonTargetPc + semitones);
+    }
+
+    function openLesson(lessonId) {
+      stopProgression();
+      currentLessonId = lessonId;
+      const baseLesson = LESSONS_CATALOG.find(l => l.id === lessonId) || LESSONS_CATALOG[0];
+      currentLessonTargetPc = baseLesson.originalKeyPc !== undefined ? baseLesson.originalKeyPc : 0;
+
+      document.getElementById('classroom-lesson-select').value = String(baseLesson.id);
+      updateClassroomCompleteButton();
+      switchView('classroom');
+      renderClassroomContent(true);
+    }
+
+    function renderClassroomContent(autoPlayFirst = false) {
+      const baseLesson = LESSONS_CATALOG.find(l => l.id === currentLessonId) || LESSONS_CATALOG[0];
+      const lesson = getTransposedLesson(baseLesson, currentLessonTargetPc);
+      const origPc = baseLesson.originalKeyPc !== undefined ? baseLesson.originalKeyPc : 0;
+      const isTransposed = currentLessonTargetPc !== origPc;
+
+      const deltaSign = lesson.semitoneDelta > 0 ? `+${lesson.semitoneDelta}` : `${lesson.semitoneDelta}`;
+      const transposeStatusBadge = isTransposed
+        ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">Tom Transposto: ${lesson.activeKeyObj.label} (${deltaSign} st)</span>`
+        : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Tom Original (${lesson.originalKeyLabel})</span>`;
+
+      const transposeButtonsHTML = TRANSPOSE_KEYS.map(k => {
+        const isSelected = k.pc === currentLessonTargetPc;
+        const isOrig = k.pc === origPc;
+        const btnCls = isSelected
+          ? 'bg-amber-500 text-studio-950 font-extrabold border-amber-400 shadow-md shadow-amber-500/25'
+          : isOrig
+            ? 'bg-cyan-950/60 hover:bg-studio-800 text-cyan-300 border-cyan-500/40 font-mono font-bold'
+            : 'bg-studio-950 hover:bg-studio-800 text-slate-300 border-slate-800 font-mono font-semibold';
+        return `
+          <button onclick="setLessonTargetKey(${k.pc})"
+                  title="${isOrig ? 'Tom Original da Aula' : 'Transpor para ' + k.label}"
+                  class="py-1.5 px-2 rounded-xl text-xs border transition text-center relative ${btnCls}">
+            ${k.label}
+            ${isOrig ? '<span class="block text-[8px] leading-none uppercase opacity-80 mt-0.5">orig</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const progressionsHTML = lesson.progressions.map((prog, pIdx) => {
+        const cardsHTML = prog.chords.map((chord, cIdx) => {
+          const cardId = `l-${lesson.id}-p-${pIdx}-c-${cIdx}`;
+          const allMidi = [...chord.lh, ...chord.rh];
+          const minNote = Math.min(...allMidi);
+          const maxNote = Math.max(...allMidi);
+          const miniStart = minNote < 48 ? 41 : 48;
+          const miniEnd = Math.max(miniStart + 28, maxNote + 1);
+
+          const miniSVG = generatePianoSVG({
+            startMidi: miniStart,
+            endMidi: miniEnd,
+            lhNotes: chord.lh,
+            rhNotes: chord.rh,
+            preferFlats: chord.preferFlats,
+            isMaster: false
+          });
+
+          const lhNames = chord.lh.map(m => midiToNoteLabel(m, chord.preferFlats)).join(' + ');
+          const rhNames = chord.rh.map(m => midiToNoteLabel(m, chord.preferFlats)).join(' - ');
+
+          return `
+            <div id="${cardId}"
+                 onclick="playLessonSingleChord(${lesson.id}, ${pIdx}, ${cIdx}, '${cardId}')"
+                 class="chord-card group bg-studio-900/95 hover:bg-studio-800/95 border border-slate-800 rounded-2xl p-4 cursor-pointer transition-all duration-150 flex flex-col justify-between shadow-lg">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <div>
+                    <span class="font-mono text-[10px] font-bold text-slate-500 block">
+                      ACORDE ${String(cIdx + 1).padStart(2, '0')}
+                    </span>
+                    <h4 class="font-mono text-lg sm:text-xl font-extrabold text-white group-hover:text-amber-400 transition">
+                      ${chord.symbol}
+                    </h4>
+                  </div>
+                  <span class="p-1.5 rounded-lg bg-studio-950 border border-slate-800 text-slate-400 group-hover:text-amber-400 transition">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+
+                <p class="text-xs text-slate-400 mb-3 min-h-[32px]">
+                  ${chord.subtitle}
+                </p>
+
+                <div class="bg-studio-950 p-1.5 rounded-xl border border-slate-800 mb-3">
+                  ${miniSVG}
+                </div>
+
+                <div class="space-y-1.5 text-xs font-mono">
+                  <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-500/20 px-2.5 py-1 rounded-lg">
+                    <span class="text-cyan-400 font-semibold text-[11px]">M. Esq:</span>
+                    <span class="text-cyan-200 font-bold">${lhNames}</span>
+                  </div>
+                  <div class="flex items-center justify-between bg-amber-950/35 border border-amber-500/20 px-2.5 py-1 rounded-lg">
+                    <span class="text-amber-400 font-semibold text-[11px]">M. Dir:</span>
+                    <span class="text-amber-200 font-bold">${rhNames}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
+                ${chord.trick}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-studio-900/60 border border-slate-800/90 rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400 block">
+                  Exercício Prático ${pIdx + 1} • Tom: ${lesson.activeKeyObj.label}
+                </span>
+                <h3 class="text-base sm:text-lg font-bold text-white mt-0.5">
+                  ${prog.label}
+                </h3>
+              </div>
+
+              <button onclick="playLessonProgression(${lesson.id}, ${pIdx})"
+                      class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-studio-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Tocar Progressão
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              ${cardsHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const videoButtonHTML = lesson.videoUrl
+        ? `<a href="${lesson.videoUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-600/90 hover:bg-red-500 text-white text-xs font-bold shadow transition shrink-0">
+             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+             Assistir Aula no YouTube
+           </a>`
+        : '';
+
+      const levelColor =
+        lesson.level === 'Iniciante' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' :
+        lesson.level === 'Intermediário' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
+        'bg-purple-500/15 text-purple-300 border-purple-500/30';
+
+      document.getElementById('classroom-content').innerHTML = `
+        <!-- Lesson Header & Real-Time Transposer -->
+        <div class="bg-studio-900/85 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+            <div class="space-y-2 max-w-4xl">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs font-extrabold px-2.5 py-1 rounded-lg bg-studio-950 text-amber-400 border border-slate-800">
+                  LIÇÃO #${lesson.number}
+                </span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${levelColor}">
+                  ${lesson.level}
+                </span>
+                <span class="text-xs font-semibold text-cyan-400">
+                  ${lesson.category} • ${lesson.duration} • ${lesson.instructor}
+                </span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
+                ${lesson.title}
+              </h2>
+
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${lesson.summary}
+              </p>
+            </div>
+
+            ${videoButtonHTML}
+          </div>
+
+          <!-- Theory & Practical Tip Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div class="bg-studio-950/90 border border-slate-800 rounded-2xl p-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400 block mb-1">
+                Conceito Harmônico
+              </span>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${lesson.theoryNote}
+              </p>
+            </div>
+
+            <div class="bg-amber-950/20 border border-amber-500/30 rounded-2xl p-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400 block mb-1">
+                Dica Prática de Execução
+              </span>
+              <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+                ${lesson.tip}
+              </p>
+            </div>
+          </div>
+
+          <!-- 12-Key Transposer Box -->
+          <div class="bg-studio-950/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">
+                  Transpor Lição (12 Tons):
+                </span>
+                ${transposeStatusBadge}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="stepLessonKey(-1)"
+                        class="px-2.5 py-1.5 rounded-xl bg-studio-900 hover:bg-studio-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
+                  -1 Semitom
+                </button>
+                <button onclick="stepLessonKey(1)"
+                        class="px-2.5 py-1.5 rounded-xl bg-studio-900 hover:bg-studio-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
+                  +1 Semitom
+                </button>
+                <button onclick="stepLessonKey(5)"
+                        class="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-xs font-bold text-cyan-300 transition">
+                  Ciclo de 4ªs (+4ª)
+                </button>
+                ${isTransposed ? `
+                  <button onclick="setLessonTargetKey(${origPc})"
+                          class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-bold text-amber-300 transition">
+                    Tom Original (${lesson.originalKeyLabel})
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
+              ${transposeButtonsHTML}
+            </div>
+          </div>
+        </div>
+
+        <!-- Progressions List -->
+        <div class="space-y-6">
+          ${progressionsHTML}
+        </div>
+      `;
+
+      if (autoPlayFirst && lesson.progressions[0] && lesson.progressions[0].chords[0]) {
+        const firstCardId = `l-${lesson.id}-p-0-c-0`;
+        setDockChord(lesson.progressions[0].chords[0], firstCardId, false);
+      }
+    }
+
+    function playLessonSingleChord(lessonId, pIdx, cIdx, cardId) {
+      stopProgression();
+      const baseLesson = LESSONS_CATALOG.find(l => l.id === lessonId);
+      if (!baseLesson) return;
+      const lesson = getTransposedLesson(baseLesson, currentLessonTargetPc);
+      const chord = lesson.progressions[pIdx] && lesson.progressions[pIdx].chords[cIdx];
+      if (chord) {
+        setDockChord(chord, cardId, true);
+      }
+    }
+
+    function playLessonProgression(lessonId, pIdx) {
+      stopProgression();
+      const baseLesson = LESSONS_CATALOG.find(l => l.id === lessonId);
+      if (!baseLesson) return;
+      const lesson = getTransposedLesson(baseLesson, currentLessonTargetPc);
+      const prog = lesson.progressions[pIdx];
+      if (!prog || !prog.chords || prog.chords.length === 0) return;
+
+      const chords = prog.chords;
+      document.getElementById('dock-stop-btn').classList.remove('hidden');
+      const bpm = parseInt(document.getElementById('bpm-slider').value, 10) || 76;
+      const stepMs = (60 / bpm) * 1000 * 1.55;
+
+      chords.forEach((chord, cIdx) => {
+        const tid = setTimeout(() => {
+          const cardId = `l-${lessonId}-p-${pIdx}-c-${cIdx}`;
+          setDockChord(chord, cardId, true);
+          const el = document.getElementById(cardId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+          if (cIdx === chords.length - 1) {
+            const endTid = setTimeout(() => stopProgression(), stepMs + 600);
+            progressionTimeouts.push(endTid);
+          }
+        }, cIdx * stepMs);
+        progressionTimeouts.push(tid);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 9. NAVIGATION SWITCHER, STOP PROGRESSION & CLICHÉS GOSPEL / WALK-UPS DATA
+     * ============================================================================
+     */
+    function stopProgression() {
+      progressionTimeouts.forEach(tid => clearTimeout(tid));
+      progressionTimeouts = [];
+      const stopBtn = document.getElementById('dock-stop-btn');
+      if (stopBtn) stopBtn.classList.add('hidden');
+    }
+
+    function switchView(viewName) {
+      stopProgression();
+
+      const views = ['catalog', 'classroom', 'cliches', 'dictionary'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (el) {
+          if (v === viewName) {
+            el.classList.remove('hidden');
+          } else {
+            el.classList.add('hidden');
+          }
+        }
+        if (tab) {
+          if (v === viewName) {
+            tab.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-studio-950 shadow';
+          } else {
+            tab.className = 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-studio-800';
+          }
+        }
+      });
+
+      if (viewName === 'catalog') {
+        renderCatalog();
+      } else if (viewName === 'classroom') {
+        const classroomContent = document.getElementById('classroom-content');
+        if (classroomContent && !classroomContent.innerHTML.trim()) {
+          renderClassroomContent(false);
+        }
+      } else if (viewName === 'cliches') {
+        renderClichesView();
+      } else if (viewName === 'dictionary') {
+        renderDictionary();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Add Lesson #23 (Movimento 1-2 & Walk-Ups - Thiago Rosário) if not yet in catalog
+    if (!LESSONS_CATALOG.some(l => l.id === 23)) {
+      LESSONS_CATALOG.push({
+        id: 23,
+        number: '23',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Gospel Americano: Movimento 1-2 & Walk-Ups (Thiago Rosário)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Intermediário',
+        duration: '16 min',
+        instructor: 'Thiago Rosário Style',
+        videoUrl: 'https://www.youtube.com/watch?v=vVfuvpT8D7o',
+        summary: 'Aprenda o segredo oculto dos pianistas americanos: o Movimento 1-2 usando tríades vizinhas de qualidade oposta em Drop 2 e os Walk-Ups clássicos e de Shout.',
+        theoryNote: 'Antes de cair em um acorde menor (ex: Am ou Dm), toque a tríade maior vizinha (G ou C) em 2ª inversão Drop 2. Antes de cair em um acorde maior (ex: G ou F), toque a tríade menor vizinha (Am ou Em).',
+        tip: 'Para montar o Drop 2 na 2ª inversão: pegue a tríade na 2ª inversão (5ª - 1ª - 3ª na direita) e caia a tônica (2ª nota mais aguda) uma oitava abaixo para a mão esquerda!',
+        progressions: [
+          {
+            label: 'Movimento 1-2 Clássico em Dó Maior (C -> G [Drop 2] -> Am7 -> C [Drop 2] -> Dm7)',
+            chords: [
+              makeChord('C (Drop 2)', 'I Grau: Base em 2ª inversão Drop 2', [48, 60], [55, 64], 'ME: C2+C3 | MD: G3+E4.', false),
+              makeChord('G (Passagem 1-2)', 'Tríade maior vizinha antes do Am7', [43, 55], [50, 59], 'Prepara o vi grau menor (Am7).', false),
+              makeChord('Am7', 'Alvo 1: vi Grau com movimento', [45, 57], [55, 60, 64], 'Pouso expresso no Lá menor.', false),
+              makeChord('C (Passagem 1-2)', 'Tríade maior vizinha antes do Dm7', [48, 60], [55, 64], 'Prepara o ii grau menor (Dm7).', false),
+              makeChord('Dm7', 'Alvo 2: ii Grau', [50, 62], [57, 60, 65], 'Encadeamento fluido estilo gospel americano.', false)
+            ]
+          },
+          {
+            label: 'Walk-Up Gospel & Shout para o 4º Grau (C -> C/E -> F -> F#° -> G4 -> C)',
+            chords: [
+              makeChord('C7M(9)', 'I Grau (Baixo C)', [48], [55, 59, 62, 64], 'Início do Walk-Up.', false),
+              makeChord('Dm7/D', '2º Grau de passagem (Baixo D)', [50], [57, 60, 65], 'Caminhada ascendente.', false),
+              makeChord('C/E', '3º Grau no baixo (Baixo E)', [52], [55, 60, 64], 'Tensão preparando o IV.', false),
+              makeChord('F7M(9)', 'IV Grau: Alvo do Walk-Up', [41, 53], [57, 60, 64, 67], 'Chegada com peso no Fá.', false),
+              makeChord('F#°7', '#IV°: Walk-Up cromático para o V', [42, 54], [57, 60, 63, 66], 'Clichê clássico de culto/Shout.', false),
+              makeChord('F/G', 'G9sus4: V grau suspenso', [43, 55], [57, 60, 65], 'Prepara o retorno ao I.', false)
+            ]
+          }
+        ]
+      });
+    }
+
+    // Add Lesson #24 (Como Usar o Acorde Diminuto - Thiago Rosário) if not yet in catalog
+    if (!LESSONS_CATALOG.some(l => l.id === 24)) {
+      LESSONS_CATALOG.push({
+        id: 24,
+        number: '24',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        title: 'Como Usar o Acorde Diminuto (Thiago Rosário)',
+        category: 'Finalizações',
+        level: 'Intermediário',
+        duration: '13 min',
+        instructor: 'Thiago Rosário Style',
+        videoUrl: 'https://www.youtube.com/watch?v=M7Gb_vitTgw',
+        summary: 'Domine as aplicações práticas do acorde diminuto no teclado: aproximação cromática ascendente e descendente, função de dominante com b9 sem fundamental e inversões simétricas.',
+        theoryNote: 'O acorde diminuto (°7) é formado por terças menores empilhadas (intervalos simétricos de 1 tom e meio). Por isso, um mesmo formato de tétrade diminuta pode ser invertido ou interpretado como dominante alterada (7b9) resolvendo meio tom acima ou abaixo.',
+        tip: 'Macete de Thiago Rosário: Para chegar em um acorde alvo (maior ou menor), use o diminuto meio tom abaixo (aproximação ascendente, ex: C#°7 -> Dm7) ou meio tom acima (aproximação descendente, ex: Eb°7 -> Dm7) com as vozes andando por semitom até o alvo.',
+        progressions: [
+          {
+            label: 'Aproximação Cromática Ascendente & Descendente em Dó Maior',
+            chords: [
+              makeChord('C7M(9)', 'I Grau: Ponto de partida', [48, 55], [59, 62, 64, 67], 'Base limpa antes do movimento diminuto.', false),
+              makeChord('C#°7', '#i°7: Aproximação ascendente para Dm7', [49], [58, 61, 64, 67], 'Baixo sobe meio tom (C -> C#) puxando para D.', false),
+              makeChord('Dm7(9)', 'ii Grau: Resolução ascendente', [50, 60], [64, 65, 69], 'F7M na direita sobre Ré.', false),
+              makeChord('Eb°7', 'bIII°7: Aproximação descendente para Dm7', [51], [57, 60, 63, 66], 'Eb Gb A C (escrito A em vez de Bbb): tétrade vizinha da anterior, baixo Eb desce para D.', true),
+              makeChord('Dm7(9)', 'ii Grau: Resolução descendente', [50, 60], [64, 65, 69], 'Condução de baixo cromática Eb -> D.', false)
+            ]
+          },
+          {
+            label: 'Diminuto como Dominante 7(b9) & Simetria para o vi Grau (Am7)',
+            chords: [
+              makeChord('F7M(9)', 'IV Grau antes da preparação', [41, 53], [57, 60, 64, 67], 'Abertura no quarto grau.', false),
+              makeChord('G#°7', '#V°7 (= E7b9 sem fundamental)', [44, 56], [59, 62, 65, 68], 'Notas: G# - B - D - F. Funciona como E7(b9) indo para Am.', false),
+              makeChord('Am7(9)', 'vi Grau: Alvo menor', [45, 57], [55, 59, 60, 64], 'Resolução suave no relativo menor.', false),
+              makeChord('F#°7', '#IV°7: Passagem rumo ao V (G)', [42, 54], [57, 60, 63, 66], 'Notas: F# - A - C - Eb preparando o Sol.', false),
+              makeChord('G9sus4', 'V Grau suspenso (F/G)', [43, 55], [57, 60, 65], 'Prepara o retorno ao C7M(9).', false),
+              makeChord('C7M(9)', 'I Grau: Encerramento', [48, 55], [59, 62, 64, 67], 'Resolução completa do ciclo.', false)
+            ]
+          }
+        ]
+      });
+    }
+
+    const CLICHES_CATEGORIES = [
+      'Todos',
+      'Movimento 1-2 (Tríades Opostas)',
+      'Walk-Ups Clássicos & Shout',
+      'Clichês Gospel Americano'
+    ];
+
+    let clichesState = {
+      targetPc: 0, // C
+      category: 'Todos'
+    };
+
+    const CLICHES_CATALOG = [
+      {
+        id: 'mov-1-2-am-dm',
+        category: 'Movimento 1-2 (Tríades Opostas)',
+        badge: 'Thiago Rosário • Drop 2',
+        title: 'Movimento 1-2 Básico: Preparando Acordes Menores (G → Am e C → Dm)',
+        description: 'Antes de cair em qualquer acorde menor do campo harmônico (vi ou ii), antecipe o movimento tocando a tríade maior diatônica vizinha em 2ª inversão Drop 2.',
+        beginnerVersion: 'C  →  Am  →  Dm  →  G',
+        gospelVersion: 'C (Drop 2)  →  [G → Am7]  →  [C → Dm7]  →  G9sus4',
+        voicingTip: 'Na 2ª inversão Drop 2, a mão esquerda toca a Tônica dobrada ou Tônica + 5ª, enquanto a mão direita toca a 5ª embaixo e a 3ª na ponta.',
+        chords: [
+          makeChord('C (Drop 2)', 'I Grau: Base', [48, 60], [55, 64], 'ME: C2+C3 | MD: G3+E4.', false),
+          makeChord('G (Mov. 1)', 'Tríade Maior vizinha (preparação)', [43, 55], [50, 59], 'Cria antecipação rítmica antes do Am.', false),
+          makeChord('Am7 (Mov. 2)', 'vi Grau: Alvo menor', [45, 57], [55, 60, 64], 'Pouso natural do movimento 1-2.', false),
+          makeChord('C (Mov. 1)', 'Tríade Maior vizinha (preparação)', [48, 60], [55, 64], 'Prepara o ii grau menor.', false),
+          makeChord('Dm7 (Mov. 2)', 'ii Grau: Alvo menor', [50, 62], [57, 60, 65], 'Finaliza a sequência com feeling americano.', false)
+        ]
+      },
+      {
+        id: 'mov-1-2-renova',
+        category: 'Movimento 1-2 (Tríades Opostas)',
+        badge: 'Aplicação em Música',
+        title: 'Movimento 1-2 Completo em Progressão (Am → G → Am → Em → F)',
+        description: 'Aplicação prática inspirada na música "Renova": para ir ao Sol (maior), passe pelo Lá menor (menor); para voltar ao Lá menor, passe pelo Sol; para ir ao Fá (maior), passe pelo Mi menor!',
+        beginnerVersion: 'C  →  G  →  Am  →  F',
+        gospelVersion: 'C  →  [Am → G]  →  [G → Am]  →  [Em → F7M(9)]',
+        voicingTip: 'Observe a regra das qualidades opostas: alvo Maior (G, F) pede passagem Menor (Am, Em); alvo Menor (Am) pede passagem Maior (G).',
+        chords: [
+          makeChord('C7M(9)', 'I Grau inicial', [48, 55], [59, 62, 64, 67], 'Base em Dó.', false),
+          makeChord('Am (Passagem)', 'Menor preparando G', [45, 57], [52, 60], 'Antecipa o V grau.', false),
+          makeChord('G (Alvo)', 'V Grau Maior', [43, 55], [50, 59, 62], 'Chegada no Sol.', false),
+          makeChord('Am7 (Alvo)', 'vi Grau Menor', [45, 57], [55, 60, 64], 'Retorno ao Lá menor.', false),
+          makeChord('Em (Passagem)', 'Menor preparando F', [52], [59, 64, 67], 'Tríade de Em em Drop 2.', false),
+          makeChord('F7M(9)', 'IV Grau Maior', [41, 53], [57, 60, 64, 67], 'Pouso aberto e emocionante no Fá.', false)
+        ]
+      },
+      {
+        id: 'mov-1-2-menor',
+        category: 'Movimento 1-2 (Tríades Opostas)',
+        badge: 'Tonalidade Menor',
+        title: 'Movimento 1-2 em Tom Menor ("Jesus Meu Guia É" / "A Ele a Glória")',
+        description: 'Como aplicar o mesmo raciocínio de tríades vizinhas em músicas no tom menor (Am), movimentando Dm, G e Am sem deixar o acorde parado.',
+        beginnerVersion: 'Am  →  Dm  →  G  →  C',
+        gospelVersion: '[G → Am7]  →  [C → Dm7]  →  [Am → G]  →  [Dm → C7M]',
+        voicingTip: 'Como Am é relativo de C maior, todas as tríades vizinhas do campo harmônico de Dó funcionam perfeitamente!',
+        chords: [
+          makeChord('G (Mov. 1)', 'Preparação maior', [43, 55], [50, 59], 'Antecipa o Am.', false),
+          makeChord('Am7 (Mov. 2)', 'i Grau Menor', [45, 57], [55, 60, 64], 'Tônica menor.', false),
+          makeChord('C (Mov. 1)', 'Preparação maior', [48, 60], [55, 64], 'Antecipa o Dm.', false),
+          makeChord('Dm7 (Mov. 2)', 'iv Grau Menor', [50, 62], [57, 60, 65], 'Subdominante menor.', false),
+          makeChord('G9sus4', 'V/bIII Suspenso', [43, 55], [57, 60, 65], 'Prepara o relativo maior.', false),
+          makeChord('C7M(9)', 'bIII7M: Resolução', [48, 55], [59, 62, 64, 67], 'Pouso brilhante.', false)
+        ]
+      },
+      {
+        id: 'walkup-diatonic-4',
+        category: 'Walk-Ups Clássicos & Shout',
+        badge: 'Walk-Up #01',
+        title: 'Walk-Up Diatônico para o 4º Grau (1 → 2 → 3 → 4)',
+        description: 'O walk-up mais tradicional da igreja americana para sair do 1º grau e subir até o 4º grau (IV7M), caminhando o baixo por grau conjunto.',
+        beginnerVersion: 'C  →  F',
+        gospelVersion: 'C7M(9)  →  Dm7  →  C/E  →  F7M(9)',
+        voicingTip: 'Toque com firmeza rítmica na mão esquerda (C -> D -> E -> F) enquanto a mão direita mantém notas guias agudas.',
+        chords: [
+          makeChord('C7M(9)', 'Grau 1 (Baixo C)', [48], [55, 59, 62, 64], 'Início da subida.', false),
+          makeChord('Dm7(9)', 'Grau 2 (Baixo D)', [50], [57, 60, 64, 65], 'Segundo degrau.', false),
+          makeChord('C/E', 'Grau 3 (Baixo E)', [52], [55, 60, 64, 67], 'Terça no baixo puxando para F.', false),
+          makeChord('F7M(9)', 'Grau 4: Alvo!', [41, 53], [57, 60, 64, 67], 'Chegada triunfante no IV grau.', false)
+        ]
+      },
+      {
+        id: 'walkup-chromatic-6',
+        category: 'Walk-Ups Clássicos & Shout',
+        badge: 'Walk-Up #02',
+        title: 'Walk-Up Cromático para o 6º Grau Menor (4 → #4° → 5 → #5° → 6m)',
+        description: 'Subida cromática de altíssimo impacto para chegar no relativo menor (Am7) no clímax do louvor.',
+        beginnerVersion: 'F  →  G  →  Am',
+        gospelVersion: 'F7M  →  F#°7  →  C/G  →  G#°7  →  Am7(9)',
+        voicingTip: 'Cada acorde diminuto (#IV° e #V°) funciona como um dominante com b9 sem fundamental preparando o próximo degrau!',
+        chords: [
+          makeChord('F7M', 'IV Grau (Baixo F)', [41, 53], [57, 60, 64], 'Degrau 4.', false),
+          makeChord('F#°7', '#IV° (Baixo F#)', [42, 54], [57, 60, 63, 66], 'Passagem cromática.', false),
+          makeChord('C/G', 'I/5ª (Baixo G)', [43, 55], [55, 60, 64], 'Degrau 5.', false),
+          makeChord('G#°7', '#V° (Baixo G#)', [44, 56], [59, 62, 65, 68], 'Passagem cromática para Am.', false),
+          makeChord('Am7(9)', 'vi Grau: Alvo!', [45, 57], [55, 59, 60, 64], 'Explosão no relativo menor.', false)
+        ]
+      },
+      {
+        id: 'walkup-shout',
+        category: 'Walk-Ups Clássicos & Shout',
+        badge: 'Gospel Shout / Jubileu',
+        title: 'Walk-Up Gospel Shout (Momento de Júbilo & Celebração)',
+        description: 'Movimento sincopado usado em momentos rápidos de celebração ("Shout"), combinando quartas, dominantes #9 e baixo caminhando.',
+        beginnerVersion: 'C7  →  F7  →  G7  →  C7',
+        gospelVersion: 'C13  →  Eb13  →  E7(#9)  →  F13  →  F#°7  →  G9sus4',
+        voicingTip: 'Use staccato percussivo e aumente o BPM no rodapé para 105-120 para sentir o groove de Shout!',
+        chords: [
+          makeChord('C7(9,13)', 'I7 Groove', [48], [58, 62, 64, 69], 'Ataque curto e percussivo.', true),
+          makeChord('Eb7(9,13)', 'bIII7 de passagem', [51], [61, 65, 67, 72], 'Sobe em bloco paralelo.', true),
+          makeChord('E7(#9)', 'III7(#9) puxando para IV', [52], [56, 62, 67], 'Tensão Hendrix rápida.', false),
+          makeChord('F7(9,13)', 'IV7: Apoio', [41, 53], [57, 63, 67, 74], 'Chegada no 4º grau.', true),
+          makeChord('F#°7', '#IV° de passagem', [42, 54], [57, 60, 63, 66], 'Sobe meio tom para o V.', false),
+          makeChord('F/G', 'G9sus4: Retorno', [43, 55], [57, 60, 65], 'Prepara o próximo ciclo de Shout.', false)
+        ]
+      },
+      {
+        id: 'cliche-7-3-6',
+        category: 'Clichês Gospel Americano',
+        badge: 'Clichê #01 • 7-3-6',
+        title: 'Cadência 7 - 3 - 6 com Dominante Alterado (Bm7b5 → E7#5#9 → Am9)',
+        description: 'O movimento 7-3-6 é a espinha dorsal da música gospel americana para preparar o relativo menor (vi) com riqueza harmônica.',
+        beginnerVersion: 'Bm  →  E7  →  Am',
+        gospelVersion: 'Bm7(b5)  →  E7(#5,#9)  →  E7(#5,b9)  →  Am7(9)',
+        voicingTip: 'No Bm7(b5), toque tríade de Dm na mão direita sobre Si. No E7(#5,#9), toque tríade de C maior na direita sobre E + D!',
+        chords: [
+          makeChord('Bm7(b5)', 'viiø: Dm/B', [47], [57, 62, 65], 'Tríade de Ré menor sobre Si.', false),
+          makeChord('E7(#5,#9)', 'V7/vi Alterado', [52, 56], [62, 67, 72], 'ME: E+G# | MD: D+G+C (b7, #9 e #5).', false),
+          makeChord('E7(#5,b9)', 'V7/vi: Voz interna desce G -> F', [52, 56], [62, 65, 72], 'ME: E+G# | MD: D+F+C. A #9 (G) desce para b9 (F).', false),
+          makeChord('Am7(9)', 'vi Grau: Resolução', [45, 52], [59, 60, 64, 67], 'C7M na direita sobre Lá.', false)
+        ]
+      },
+      {
+        id: 'cliche-plagal-amen',
+        category: 'Clichês Gospel Americano',
+        badge: 'Clichê #02 • Finalização',
+        title: 'Clichê Plagal Gospel ("Amém" Turbinado com ivm6 e bVII9#11)',
+        description: 'Clichê indispensável para encerrar louvores lentos ou refrões emocionantes antes de repousar na tônica.',
+        beginnerVersion: 'F  →  G  →  C',
+        gospelVersion: 'F7M(9)  →  Fm6(9)  →  C/G  →  G7sus4(b9)  →  C7M(9)',
+        voicingTip: 'Ao passar de F7M(9) para Fm6(9), basta descer a nota Lá (3ª maior) meio tom para Láb (3ª menor)!',
+        chords: [
+          makeChord('F7M(9)', 'IV7M Luminoso', [41, 53], [57, 60, 64, 67], 'Am7 na direita sobre Fá.', false),
+          makeChord('Fm6(9)', 'ivm6(9): Empréstimo Modal', [41, 53], [56, 60, 62, 67], 'Apenas desça A3 para Ab3!', true),
+          makeChord('C/G', 'I/5ª: Baixo Pedal em G', [43, 55], [55, 60, 64, 67], 'Prepara o dominante.', false),
+          makeChord('G7sus4(b9)', 'V7sus4(b9): Tensão suave', [43, 53], [56, 60, 62, 67], 'Fm6 sobre baixo Sol!', true),
+          makeChord('C7M(9)', 'I Grau Final', [48, 55], [59, 62, 64, 67], 'Pouso definitivo.', false)
+        ]
+      }
+    ];
+
+    function setClichesTargetKey(pc) {
+      clichesState.targetPc = ((pc % 12) + 12) % 12;
+      renderClichesView();
+    }
+
+    function stepClichesKey(semitones) {
+      setClichesTargetKey(clichesState.targetPc + semitones);
+    }
+
+    function setClichesCategory(cat) {
+      clichesState.category = cat;
+      renderClichesView();
+    }
+
+    function getTransposedClicheItem(baseItem, targetPc) {
+      const targetKeyObj = TRANSPOSE_KEYS.find(k => k.pc === targetPc) || TRANSPOSE_KEYS[0];
+      let delta = ((targetPc - 0) % 12 + 12) % 12;
+      if (delta > 6) delta -= 12;
+
+      if (delta === 0) {
+        return { ...baseItem, activeKeyObj: targetKeyObj };
+      }
+
+      const preferFlats = targetKeyObj.flat;
+      const transposedChords = baseItem.chords.map(chord => {
+        let newLh = chord.lh.map(m => m + delta);
+        let newRh = chord.rh.map(m => m + delta);
+        if (Math.min(...newLh) < 41) newLh = newLh.map(m => m + 12);
+        if (Math.max(...newRh) > 76) newRh = newRh.map(m => m - 12);
+        if (Math.min(...newRh) < 53) newRh = newRh.map(m => m + 12);
+
+        return {
+          ...chord,
+          symbol: transposeChordText(chord.symbol, delta, preferFlats),
+          subtitle: transposeChordText(chord.subtitle, delta, preferFlats),
+          trick: transposeChordText(chord.trick, delta, preferFlats),
+          lh: newLh,
+          rh: newRh,
+          preferFlats,
+          degrees: chord.degrees.map(d => ({
+            ...d,
+            note: transposeNoteToken(d.note, delta, preferFlats)
+          }))
+        };
+      });
+
+      return {
+        ...baseItem,
+        activeKeyObj: targetKeyObj,
+        beginnerVersion: transposeChordText(baseItem.beginnerVersion, delta, preferFlats),
+        gospelVersion: transposeChordText(baseItem.gospelVersion, delta, preferFlats),
+        chords: transposedChords
+      };
+    }
+
+    function playClicheSingleChord(itemId, cIdx, cardId) {
+      stopProgression();
+      const baseItem = CLICHES_CATALOG.find(i => i.id === itemId);
+      if (!baseItem) return;
+      const item = getTransposedClicheItem(baseItem, clichesState.targetPc);
+      setDockChord(item.chords[cIdx], cardId, true);
+    }
+
+    function playClicheSequence(itemId) {
+      stopProgression();
+      const baseItem = CLICHES_CATALOG.find(i => i.id === itemId);
+      if (!baseItem) return;
+      const item = getTransposedClicheItem(baseItem, clichesState.targetPc);
+      const chords = item.chords;
+
+      document.getElementById('dock-stop-btn').classList.remove('hidden');
+      const bpm = parseInt(document.getElementById('bpm-slider').value, 10) || 76;
+      const stepMs = (60 / bpm) * 1000 * 1.55;
+
+      chords.forEach((chord, cIdx) => {
+        const tid = setTimeout(() => {
+          const cardId = `cliche-${item.id}-c-${cIdx}`;
+          setDockChord(chord, cardId, true);
+          const el = document.getElementById(cardId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+          if (cIdx === chords.length - 1) {
+            const endTid = setTimeout(() => stopProgression(), stepMs + 600);
+            progressionTimeouts.push(endTid);
+          }
+        }, cIdx * stepMs);
+        progressionTimeouts.push(tid);
+      });
+    }
+
+    function renderClichesView() {
+      const activeKeyObj = TRANSPOSE_KEYS.find(k => k.pc === clichesState.targetPc) || TRANSPOSE_KEYS[0];
+
+      // 1. Controls Panel (12-Key Transposer + Category Filters)
+      const keyButtonsHTML = TRANSPOSE_KEYS.map(k => {
+        const isSelected = k.pc === clichesState.targetPc;
+        const isOrig = k.pc === 0;
+        const btnCls = isSelected
+          ? 'bg-amber-500 text-studio-950 font-extrabold border-amber-400 shadow-md shadow-amber-500/25'
+          : isOrig
+            ? 'bg-cyan-950/60 hover:bg-studio-800 text-cyan-300 border-cyan-500/40 font-mono font-bold'
+            : 'bg-studio-950 hover:bg-studio-800 text-slate-300 border-slate-800 font-mono font-semibold';
+        return `
+          <button onclick="setClichesTargetKey(${k.pc})"
+                  class="py-1.5 px-2 rounded-xl text-xs border transition text-center ${btnCls}">
+            ${k.label}
+            ${isOrig ? '<span class="block text-[8px] leading-none uppercase opacity-80 mt-0.5">orig</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      const categoryPillsHTML = CLICHES_CATEGORIES.map(cat => {
+        const isActive = clichesState.category === cat;
+        const count = cat === 'Todos'
+          ? CLICHES_CATALOG.length
+          : CLICHES_CATALOG.filter(c => c.category === cat).length;
+        const cls = isActive
+          ? 'bg-amber-500 text-studio-950 font-extrabold shadow shadow-amber-500/25 border-amber-400'
+          : 'bg-studio-950 hover:bg-studio-800 text-slate-300 border-slate-800 font-semibold';
+        return `
+          <button onclick="setClichesCategory('${cat}')"
+                  class="px-3.5 py-2 rounded-xl text-xs border transition flex items-center gap-1.5 ${cls}">
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.2 rounded-md text-[10px] font-mono ${isActive ? 'bg-studio-950/20 text-studio-950' : 'bg-studio-800 text-slate-400'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('cliches-controls-panel').innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+              Transpor Clichês &amp; Walk-Ups:
+            </span>
+            <span class="px-2.5 py-0.5 rounded-lg text-xs font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+              Tom Ativo: ${activeKeyObj.label}
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="stepClichesKey(-1)"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-950 hover:bg-studio-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
+              -1 Semitom
+            </button>
+            <button onclick="stepClichesKey(1)"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-950 hover:bg-studio-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
+              +1 Semitom
+            </button>
+            <button onclick="stepClichesKey(5)"
+                    class="px-2.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-xs font-bold text-cyan-300 transition">
+              Ciclo de 4ªs (+4ª)
+            </button>
+            ${clichesState.targetPc !== 0 ? `
+              <button onclick="setClichesTargetKey(0)"
+                      class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-xs font-bold text-amber-300 transition">
+                Tom Original (C)
+              </button>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
+          ${keyButtonsHTML}
+        </div>
+
+        <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">Filtrar Categoria:</span>
+          ${categoryPillsHTML}
+        </div>
+      `;
+
+      // 2. Concept Banner explaining Movimento 1-2 & Drop 2
+      const showConcept = clichesState.category === 'Todos' || clichesState.category === 'Movimento 1-2 (Tríades Opostas)';
+      document.getElementById('cliches-concept-banner').innerHTML = showConcept ? `
+        <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            </div>
+            <div class="space-y-1 text-xs sm:text-sm text-amber-100/90 leading-relaxed">
+              <strong class="text-amber-300 uppercase tracking-wider text-xs block">Regra de Ouro do Movimento 1-2 (Thiago Rosário):</strong>
+              <p>
+                Antes de cair no acorde alvo, toque a <strong>tríade diatônica vizinha de qualidade oposta</strong>:
+                se o alvo é <span class="text-cyan-300 font-bold">Menor</span> (ex: Am ou Dm), o preparatório é <span class="text-amber-300 font-bold">Maior</span> (G ou C);
+                se o alvo é <span class="text-amber-300 font-bold">Maior</span> (ex: G ou F), o preparatório é <span class="text-cyan-300 font-bold">Menor</span> (Am ou Em).
+                Monte ambas em <strong>2ª inversão Drop 2</strong> (descendo a 2ª nota mais aguda uma oitava para a mão esquerda)!
+              </p>
+            </div>
+          </div>
+        </div>
+      ` : '';
+
+      // 3. Render Filtered Clichés & Walk-Ups Cards
+      const filteredItems = CLICHES_CATALOG.filter(item =>
+        clichesState.category === 'Todos' || item.category === clichesState.category
+      );
+
+      document.getElementById('cliches-list-container').innerHTML = filteredItems.map(baseItem => {
+        const item = getTransposedClicheItem(baseItem, clichesState.targetPc);
+        const catBadgeCls =
+          item.category === 'Movimento 1-2 (Tríades Opostas)' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
+          item.category === 'Walk-Ups Clássicos & Shout' ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' :
+          'bg-purple-500/15 text-purple-300 border-purple-500/30';
+
+        const chordCardsHTML = item.chords.map((chord, cIdx) => {
+          const cardId = `cliche-${item.id}-c-${cIdx}`;
+          const allMidi = [...chord.lh, ...chord.rh];
+          const minNote = Math.min(...allMidi);
+          const maxNote = Math.max(...allMidi);
+          const miniStart = minNote < 48 ? 41 : 48;
+          const miniEnd = Math.max(miniStart + 28, maxNote + 1);
+
+          const miniSVG = generatePianoSVG({
+            startMidi: miniStart,
+            endMidi: miniEnd,
+            lhNotes: chord.lh,
+            rhNotes: chord.rh,
+            preferFlats: chord.preferFlats,
+            isMaster: false
+          });
+
+          const lhNames = chord.lh.map(m => midiToNoteLabel(m, chord.preferFlats)).join(' + ');
+          const rhNames = chord.rh.map(m => midiToNoteLabel(m, chord.preferFlats)).join(' - ');
+
+          return `
+            <div id="${cardId}"
+                 onclick="playClicheSingleChord('${item.id}', ${cIdx}, '${cardId}')"
+                 class="chord-card group bg-studio-900/95 hover:bg-studio-800/95 border border-slate-800 rounded-2xl p-4 cursor-pointer transition-all duration-150 flex flex-col justify-between shadow-lg">
+              <div>
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <div>
+                    <span class="font-mono text-[10px] font-bold text-slate-500 block">
+                      PASSO ${String(cIdx + 1).padStart(2, '0')}
+                    </span>
+                    <h4 class="font-mono text-lg sm:text-xl font-extrabold text-white group-hover:text-amber-400 transition">
+                      ${chord.symbol}
+                    </h4>
+                  </div>
+                  <span class="p-1.5 rounded-lg bg-studio-950 border border-slate-800 text-slate-400 group-hover:text-amber-400 transition">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </div>
+
+                <p class="text-xs text-slate-400 mb-3 min-h-[32px]">
+                  ${chord.subtitle}
+                </p>
+
+                <div class="bg-studio-950 p-1.5 rounded-xl border border-slate-800 mb-3">
+                  ${miniSVG}
+                </div>
+
+                <div class="space-y-1.5 text-xs font-mono">
+                  <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-500/20 px-2.5 py-1 rounded-lg">
+                    <span class="text-cyan-400 font-semibold text-[11px]">M. Esq:</span>
+                    <span class="text-cyan-200 font-bold">${lhNames}</span>
+                  </div>
+                  <div class="flex items-center justify-between bg-amber-950/35 border border-amber-500/20 px-2.5 py-1 rounded-lg">
+                    <span class="text-amber-400 font-semibold text-[11px]">M. Dir:</span>
+                    <span class="text-amber-200 font-bold">${rhNames}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400 leading-relaxed">
+                ${chord.trick}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="bg-studio-900/75 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+            <!-- Header Row -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800/90">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold border ${catBadgeCls}">
+                    ${item.category}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-semibold bg-studio-950 text-slate-400 border border-slate-800">
+                    ${item.badge}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-mono font-bold bg-amber-500/10 text-amber-300 border border-amber-500/25">
+                    Tom: ${item.activeKeyObj.label}
+                  </span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white">
+                  ${item.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-4xl">
+                  ${item.description}
+                </p>
+              </div>
+
+              <button onclick="playClicheSequence('${item.id}')"
+                      class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-studio-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition shrink-0">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Ouvir Movimento
+              </button>
+            </div>
+
+            <!-- Beginner vs Gospel Comparison & Practical Voicing Tip -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="bg-studio-950/90 border border-slate-800 rounded-2xl p-3.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-1">
+                  Como o Iniciante Toca
+                </span>
+                <p class="font-mono text-xs sm:text-sm font-semibold text-slate-400">
+                  ${item.beginnerVersion}
+                </p>
+              </div>
+
+              <div class="bg-emerald-950/25 border border-emerald-500/30 rounded-2xl p-3.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block mb-1">
+                  Com o Clichê Gospel / Movimento
+                </span>
+                <p class="font-mono text-xs sm:text-sm font-extrabold text-emerald-200">
+                  ${item.gospelVersion}
+                </p>
+              </div>
+
+              <div class="bg-cyan-950/25 border border-cyan-500/25 rounded-2xl p-3.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 block mb-1">
+                  Dica de Voicing &amp; Aplicação
+                </span>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  ${item.voicingTip}
+                </p>
+              </div>
+            </div>
+
+            <!-- Individual Chord Mini-Diagrams Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              ${chordCardsHTML}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 10. RENDER CHORD DICTIONARY VIEW
+     * ============================================================================
+     */
+    function selectDictRoot(idx) {
+      dictState.rootIndex = idx;
+      renderDictionary();
+      playDictionaryChord(false);
+    }
+
+    function selectDictQuality(qId) {
+      dictState.qualityId = qId;
+      renderDictionary();
+      playDictionaryChord(false);
+    }
+
+    function selectDictVoicing(vId) {
+      dictState.voicingId = vId;
+      renderDictionary();
+      playDictionaryChord(false);
+    }
+
+    function setDictFamilyFilter(famName) {
+      dictState.familyFilter = famName;
+      renderDictionary();
+    }
+
+    function playDictionaryChord(blockMode = false) {
+      const chord = buildDictionaryChord();
+      setDockChord(chord, null, true, blockMode);
+    }
+
+    function renderDictionary() {
+      // 1. Render 12 Root Notes
+      const rootsGrid = document.getElementById('dict-roots-grid');
+      rootsGrid.innerHTML = DICT_ROOTS.map((r, idx) => {
+        const isSelected = idx === dictState.rootIndex;
+        const cls = isSelected
+          ? 'bg-amber-500 text-studio-950 font-extrabold shadow-lg shadow-amber-500/20 border-amber-400'
+          : 'bg-studio-950 hover:bg-studio-800 text-slate-200 border-slate-800 font-mono font-semibold';
+        return `
+          <button onclick="selectDictRoot(${idx})"
+                  class="py-2.5 px-2 rounded-xl text-xs sm:text-sm border transition text-center ${cls}">
+            ${r.label}
+          </button>
+        `;
+      }).join('');
+
+      // 2. Render Family Filter Chips & Qualities grouped by Family
+      const families = [
+        'Tríades & Básicos',
+        'Tétrades',
+        'Tensões & Voicings Modernos',
+        'Acordes Alterados & Dominantes Tensos'
+      ];
+
+      const familyFilterEl = document.getElementById('dict-family-filters');
+      const filterOptions = ['Todas', ...families];
+      familyFilterEl.innerHTML = filterOptions.map(f => {
+        const active = dictState.familyFilter === f;
+        const isAltChip = f === 'Acordes Alterados & Dominantes Tensos';
+        const cls = active
+          ? 'bg-amber-500 text-studio-950 font-extrabold border-amber-400 shadow'
+          : isAltChip
+            ? 'bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border-rose-500/40 font-semibold'
+            : 'bg-studio-950 hover:bg-studio-800 text-slate-300 border-slate-800 font-medium';
+        const shortLabel = f === 'Acordes Alterados & Dominantes Tensos' ? '★ Acordes Alterados (11)' : f;
+        return `
+          <button onclick="setDictFamilyFilter('${f}')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] border transition ${cls}">
+            ${shortLabel}
+          </button>
+        `;
+      }).join('');
+
+      const visibleFamilies = dictState.familyFilter === 'Todas'
+        ? families
+        : families.filter(f => f === dictState.familyFilter);
+
+      const qualContainer = document.getElementById('dict-qualities-container');
+      qualContainer.innerHTML = visibleFamilies.map(fam => {
+        const items = DICT_QUALITIES.filter(q => q.family === fam);
+        const isAltFamily = fam === 'Acordes Alterados & Dominantes Tensos';
+        const pills = items.map(q => {
+          const isSelected = q.id === dictState.qualityId;
+          const cls = isSelected
+            ? 'bg-cyan-500 text-studio-950 font-extrabold border-cyan-400 shadow-md shadow-cyan-500/20'
+            : q.isAltered
+              ? 'bg-rose-950/35 hover:bg-rose-900/45 text-rose-200 border-rose-500/30 font-mono'
+              : 'bg-studio-950 hover:bg-studio-800 text-slate-300 border-slate-800 font-mono';
+          const rootShort = DICT_ROOTS[dictState.rootIndex].label.split(' ')[0];
+          return `
+            <button onclick="selectDictQuality('${q.id}')"
+                    class="px-3 py-1.5 rounded-xl text-xs border transition ${cls}">
+              ${rootShort}${q.suffix} <span class="opacity-75 font-sans text-[11px]">(${q.name})</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-studio-950/60 border ${isAltFamily ? 'border-rose-500/30' : 'border-slate-800/80'} rounded-2xl p-3">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider ${isAltFamily ? 'text-rose-300' : 'text-slate-400'}">${fam}</span>
+              ${isAltFamily ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Super Lócria • b9 • #9 • #11 • b13 • sus4</span>' : ''}
+            </div>
+            <div class="flex flex-wrap gap-2">${pills}</div>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Render 5 Voicing Options
+      const voicingsGrid = document.getElementById('dict-voicings-grid');
+      voicingsGrid.innerHTML = DICT_VOICINGS.map(v => {
+        const isSelected = v.id === dictState.voicingId;
+        const cls = isSelected
+          ? 'bg-amber-500/15 border-amber-500 text-amber-300 shadow-lg shadow-amber-500/10'
+          : 'bg-studio-950 hover:bg-studio-800 border-slate-800 text-slate-300';
+        return `
+          <button onclick="selectDictVoicing('${v.id}')"
+                  class="p-3 rounded-2xl border text-left transition ${cls}">
+            <span class="text-xs font-extrabold block mb-0.5">${v.label}</span>
+            <span class="text-[11px] opacity-75 leading-snug block">${v.desc}</span>
+          </button>
+        `;
+      }).join('');
+
+      // 4. Build Active Chord & Render Detailed Diagram Card
+      const chord = buildDictionaryChord();
+      setDockChord(chord, null, false);
+
+      const bigSVG = generatePianoSVG({
+        startMidi: MASTER_START_MIDI,
+        endMidi: MASTER_END_MIDI,
+        lhNotes: chord.lh,
+        rhNotes: chord.rh,
+        preferFlats: chord.preferFlats,
+        isMaster: true,
+        heightOverride: 136
+      });
+
+      const lhNotesStr = chord.lh.map(m => midiToNoteLabel(m, chord.preferFlats)).join(' + ');
+      const rhNotesStr = chord.rh.map(m => midiToNoteLabel(m, chord.preferFlats)).join(' - ');
+
+      const degreeBadges = chord.degrees.map(d => `
+        <div class="bg-studio-950 border border-slate-800 px-3 py-2 rounded-xl text-center min-w-[64px]">
+          <span class="font-mono text-sm font-extrabold text-white block">${d.note}</span>
+          <span class="font-mono text-[11px] text-amber-400 font-semibold">${d.role}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('dict-result-panel').innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Resultado da Consulta</span>
+              ${chord.isAltered ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">★ Acorde Alterado</span>' : ''}
+            </div>
+            <h3 class="font-mono text-3xl sm:text-4xl font-extrabold text-white mt-1">
+              ${chord.symbol}
+            </h3>
+            <p class="text-sm text-slate-400 mt-1">${chord.subtitle}</p>
+            ${chord.isAltered ? `
+              <button onclick="playDictionaryResolutionChord()"
+                      class="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 text-xs font-bold transition">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                Ouvir Resolução Sugerida (${buildResolutionChordForActiveDict().symbol})
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${degreeBadges}
+          </div>
+        </div>
+
+        <!-- Large Interactive Piano Diagram -->
+        <div class="bg-studio-950 p-3 rounded-2xl border border-slate-800 mb-5 overflow-x-auto">
+          <div class="min-w-[680px]">
+            ${bigSVG}
+          </div>
+        </div>
+
+        <!-- Hands Breakdown, Hybrid Trick & Resolution Tip -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-cyan-950/30 border border-cyan-500/25 rounded-2xl p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400 block mb-1">Mão Esquerda (Baixo / Apoio)</span>
+            <span class="font-mono text-lg font-extrabold text-cyan-200">${lhNotesStr}</span>
+          </div>
+
+          <div class="bg-amber-950/25 border border-amber-500/25 rounded-2xl p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-1">Mão Direita (Voicing / Tensões)</span>
+            <span class="font-mono text-lg font-extrabold text-amber-200">${rhNotesStr}</span>
+          </div>
+
+          <div class="bg-studio-950 border border-slate-800 rounded-2xl p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400 block mb-1">Macete de Montagem</span>
+            <p class="text-xs text-slate-300 leading-relaxed">${chord.trick}</p>
+          </div>
+
+          <div class="bg-rose-950/25 border border-rose-500/25 rounded-2xl p-4">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-300 block mb-1">Dica de Resolução</span>
+            <p class="text-xs text-rose-100/90 leading-relaxed">${chord.resolutionTip}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 11. EVENT LISTENERS & INITIALIZATION
+     * ============================================================================
+     */
+    document.getElementById('bpm-slider').addEventListener('input', (e) => {
+      document.getElementById('bpm-value').textContent = e.target.value;
+    });
+
+    document.getElementById('volume-slider').addEventListener('input', (e) => {
+      masterVolume = parseInt(e.target.value, 10) / 100;
+      if (window.Som) Som.setInstVolume(parseInt(e.target.value, 10));
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      populateLessonDropdown();
+      renderCatalog();
+      setDockChord(LESSONS_CATALOG[0].progressions[0].chords[0], null, false);
+    });
+  </script>
+
+<style>.embedded body > header{display:none!important}</style>
+<script>
+{
+  const embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  const toView = { aulas: 'catalog', sala: 'classroom', cliches: 'cliches', acordes: 'dictionary' };
+  const toHash = { catalog: 'aulas', classroom: 'sala', cliches: 'cliches', dictionary: 'acordes' };
+  const original = window.switchView;
+  window.switchView = function (v) { original(v); if (embedded) { try { parent.postMessage({ app: 'harmonia', view: toHash[v] }, '*'); } catch (e) {} } };
+  const go = () => { const v = toView[location.hash.slice(1)]; if (v) window.switchView(v); };
+  addEventListener('hashchange', go);
+  addEventListener('message', (e) => { const d = e.data; if (d && d.app === 'harmonia' && toView[d.go]) window.switchView(toView[d.go]); });
+  addEventListener('DOMContentLoaded', go);
+}
+</script>
+<script src="som.js"></script>
+<script>{ const sel = document.getElementById('timbre-select'); const slot = document.createElement('span'); sel.parentElement.after(slot); Som.mountUI(sel, slot); }</script>
+<script src="drums.js"></script>
+<script>
+// modo Praticar (midi.js): percorre os cartões da mesma progressão
+window.MidiSeq = {
+  montar() {
+    const vis = [...document.querySelectorAll('.chord-card')].filter(c => c.offsetParent), at = vis.find(c => c.classList.contains('chord-card-active'));
+    if (!at) return { itens: [{ sym: activeDockChord.symbol }], ini: 0 };
+    const g = at.id.replace(/-?\d+$/, ''), L = vis.filter(c => c.id.replace(/-?\d+$/, '') === g);
+    return { itens: L.map(c => ({ id: c.id, sym: '' })), ini: L.indexOf(at) };
+  },
+  mostrar(it) { const c = it.id && document.getElementById(it.id); if (!c) return; const som = window.playChordAudio; window.playChordAudio = () => {}; try { c.click(); } finally { window.playChordAudio = som; } it.sym = activeDockChord.symbol; }
+};
+</script>
+<script src="midi.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+import { SoundBankLoader, BasicSoundBank } from 'spessasynth_core';
+await BasicSoundBank.ready;
+import fs from 'fs';
+const buf = fs.readFileSync('/tmp/sf/GeneralUserGS.sf3');
+const sb = SoundBankLoader.fromArrayBuffer(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
+console.log('presets', sb.presets.length);
+const keepMel = new Set([0,1,4,5,7,16,17,19,49,89,94]);
+const p = sb.presets;
+const list = p.map(x => `${x.bankMSB}:${x.bankLSB}:${x.program} ${x.name} drum=${x.isAnyDrums}`);
+fs.writeFileSync('presets.txt', list.join('\n'));
+const isDr = x => x.isGMGSDrum || x.bankMSB >= 120;
+const keep = x => (isDr(x) ? [0,8,16,25,32,40].includes(x.program) : (x.bankMSB === 0 && keepMel.has(x.program)));
+for (const x of [...p]) if (!keep(x)) sb.deletePreset(x);
+sb.removeUnusedElements();
+console.log('kept', sb.presets.map(x => `${x.bankMSB}/${x.program} ${x.name}${x.isAnyDrums?' (drum)':''}`).join(' | '));
+const outBuf = sb.writeSF2();
+fs.writeFileSync('/tmp/sf/estudio-timbres.sf2', Buffer.from(outBuf));
+console.log('size', outBuf.byteLength);

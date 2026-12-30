@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caminhos Harmônicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<style>
+/* Layout: painel de escolhas no topo, depois cartões de caminho; cada acorde é uma linha com teclado em largura total */
+:root{
+  --bg:#070a10; --surface:#0d121c; --surface2:#111827; --fg:#f1f5f9; --muted:#94a3b8; --line:#1e293b;
+  --lh:#22d3ee; --lh-soft:rgba(6,182,212,.14); --rh:#f59e0b; --rh-soft:rgba(245,158,11,.15); --target:#34d399; --target-soft:rgba(16,185,129,.12);
+  --kw:#f8fafc; --kb:#0f172a; --kline:#334155; --chip:#161f30; --amber:#f59e0b; --amber-hi:#fbbf24;
+  --f-display:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono:'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:15px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:20px 48px}
+.wrap{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; gap:18px}
+h1{font-family:var(--f-display); font-weight:800; font-size:clamp(28px,5vw,44px); line-height:1.05; margin:0; letter-spacing:-0.02em; text-wrap:balance}
+.lede{color:var(--muted); margin:6px 0 0; max-width:62ch}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); align-items:end}
+.field{display:flex; flex-direction:column; gap:5px; min-width:0}
+.field label{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600}
+select{font:inherit; font-size:16px; padding:9px 10px; border-radius:9px; border:1px solid var(--line); background:var(--surface2); color:var(--fg); width:100%}
+select:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--lh); outline-offset:2px}
+.check{display:flex; gap:8px; align-items:center; font-size:14px; padding-bottom:10px}
+.check input{width:18px; height:18px; accent-color:var(--target)}
+.summary{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; background:var(--target-soft); border-radius:14px; padding:14px 16px}
+.summary .big{font-family:var(--f-display); font-weight:800; font-size:34px; color:var(--target); line-height:1}
+.summary .meta{display:flex; flex-direction:column; gap:3px; min-width:0}
+.summary .tones{font-family:var(--f-mono); font-size:14px}
+.legend{display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); align-items:center}
+.dot{display:inline-block; width:12px; height:12px; border-radius:50%; vertical-align:-1px; margin-right:5px}
+.dot.lh{background:var(--lh)} .dot.rh{background:var(--rh)}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{font:inherit; font-size:13px; font-weight:500; border:1px solid var(--line); background:var(--surface); color:var(--fg); border-radius:999px; padding:6px 12px; cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.paths{display:flex; flex-direction:column; gap:18px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.card-head{display:flex; gap:10px 16px; flex-wrap:wrap; align-items:flex-start; justify-content:space-between}
+.card-head h2{font-family:var(--f-display); font-weight:600; font-size:22px; margin:0; line-height:1.15}
+.tagrow{display:flex; gap:6px; flex-wrap:wrap; margin-top:5px}
+.tag{font-size:11px; letter-spacing:.06em; text-transform:uppercase; font-weight:600; background:var(--chip); color:var(--muted); border-radius:6px; padding:3px 7px}
+.prog{font-family:var(--f-mono); font-size:15px; font-weight:600; display:flex; flex-wrap:wrap; gap:4px 8px; align-items:center}
+.prog .arr{color:var(--muted); font-weight:400}
+.prog .t{color:var(--target)}
+.why{margin:0; color:var(--muted); max-width:75ch; font-size:14px}
+.btn{font:inherit; font-size:14px; font-weight:600; border:none; border-radius:10px; padding:8px 14px; cursor:pointer; background:var(--fg); color:var(--bg); display:inline-flex; gap:6px; align-items:center; white-space:nowrap}
+.btn.ghost{background:var(--chip); color:var(--fg); padding:6px 10px; font-size:13px}
+.chords{display:grid; gap:12px; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.chord{border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:8px; background:var(--surface2); min-width:0; transition:box-shadow .15s}
+.chord.target{border-color:var(--target); background:var(--target-soft)}
+.chord.playing{box-shadow:0 0 0 3px var(--rh)}
+.chord-top{display:flex; justify-content:space-between; gap:8px; align-items:flex-start}
+.sym{font-family:var(--f-mono); font-weight:600; font-size:18px; line-height:1.2; word-break:break-word}
+.fn{font-size:12.5px; color:var(--muted)}
+.fn b{color:var(--fg); font-weight:600}
+.badge{font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.05em; border-radius:5px; padding:1px 6px; margin-left:4px}
+.badge.dia{background:var(--lh-soft); color:var(--lh)} .badge.cro{background:var(--rh-soft); color:var(--rh)}
+svg.kb{width:100%; height:auto; display:block}
+.kb .w{fill:var(--kw); stroke:var(--kline); stroke-width:1}
+.kb .b{fill:var(--kb)}
+.kb .lhd{fill:var(--lh)} .kb .rhd{fill:var(--rh)}
+.kb .dl{fill:#fff; font-family:var(--f-mono); font-weight:600; text-anchor:middle; dominant-baseline:central}
+.kb .oct{fill:var(--muted); font-family:var(--f-mono); font-size:9px; text-anchor:middle}
+.kb .c4{fill:var(--fg); font-weight:600}
+.notes{display:grid; grid-template-columns:auto 1fr; gap:4px 8px; font-size:13px; align-items:baseline}
+.hand{font-size:11px; font-weight:700; letter-spacing:.06em; padding:1px 6px; border-radius:5px}
+.hand.lh{background:var(--lh-soft); color:var(--lh)} .hand.rh{background:var(--rh-soft); color:var(--rh)}
+.nl{font-family:var(--f-mono); font-size:13px; display:flex; flex-wrap:wrap; gap:3px 10px}
+.nl span small{color:var(--muted); font-family:var(--f-body); margin-left:3px}
+.fing{font-size:12px; color:var(--muted)}
+.vl{font-size:12.5px; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px}
+.vl b{color:var(--fg); font-weight:600}
+details{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px}
+summary{cursor:pointer; font-weight:600}
+details ul{margin:8px 0 0; padding-left:20px; color:var(--muted); font-size:14px}
+.empty{color:var(--muted)}
+.view{display:flex; flex-direction:column; gap:18px} .view[hidden]{display:none}
+.tabs{display:flex; gap:6px; border-bottom:1px solid var(--line); overflow-x:auto}
+.tabs a{padding:10px 14px; text-decoration:none; color:var(--muted); font-weight:600; border-bottom:3px solid transparent; white-space:nowrap}
+.tabs a[aria-current="true"]{color:var(--fg); border-bottom-color:var(--rh)}
+.sec{font-family:var(--f-display); font-weight:600; font-size:22px; margin:4px 0 0}
+.lpanel{grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); align-items:center}
+.lindex{display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.lcard{font:inherit; text-align:left; cursor:pointer; background:var(--surface); color:var(--fg); border:1px solid var(--line); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:auto 1fr; gap:2px 10px; align-items:start}
+.lcard[aria-pressed="true"]{border-color:var(--rh); box-shadow:0 0 0 2px var(--rh) inset}
+.lcard .lnum{grid-row:span 3; font-family:var(--f-mono); font-weight:600; color:var(--rh); font-size:15px; padding-top:2px}
+.lcard .ltitle{font-weight:600; font-size:16px}
+.lcard .lmeta{font-size:12.5px; color:var(--muted)}
+.lcard .tag{justify-self:start; margin-top:4px}
+.lhead h2{font-family:var(--f-display); font-weight:800; font-size:clamp(26px,4vw,34px); margin:0}
+.lgrid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.lbox{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-width:0}
+.lbox h4{margin:0 0 4px; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted)}
+.lbox p{margin:0 0 12px; max-width:65ch}
+.lbox ul,.lbox ol{margin:0 0 12px; padding-left:20px} .lbox li{margin-bottom:4px}
+.card h3{font-family:var(--f-display); font-weight:600; font-size:20px; margin:0; line-height:1.2}
+.eyebrow{font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--rh); font-weight:700}
+.track{display:flex; flex-wrap:wrap; gap:6px; align-items:center; border-top:1px solid var(--line); padding-top:10px}
+.kchip{font:inherit; font-family:var(--f-mono); font-size:12.5px; min-width:38px; padding:5px 6px; border-radius:7px; border:1px solid var(--line); background:var(--surface2); color:var(--fg); cursor:pointer}
+.kchip[aria-pressed="true"]{background:var(--target); border-color:var(--target); color:var(--surface)}
+@media (max-width:520px){ .panel{grid-template-columns:1fr 1fr} .panel .check{grid-column:1/-1} .summary .big{font-size:28px} .card{padding:12px} .chord{padding:9px} }
+@media (prefers-reduced-motion: reduce){ .chord{transition:none} }
+@media (max-width:520px){ .panel.lpanel{grid-template-columns:1fr} }
+.dindex{display:flex; flex-direction:column; gap:12px}
+.dfam{display:flex; flex-direction:column; gap:6px}
+.chip.mono{font-family:var(--f-mono)}
+.dform{display:flex; flex-wrap:wrap; gap:4px 14px}
+.dform small{color:var(--muted); margin-left:4px}
+.btns{display:flex; flex-direction:column; gap:6px; align-items:flex-end}
+.tw{overflow-x:auto; background:var(--surface); border:1px solid var(--line); border-radius:12px}
+table{border-collapse:collapse; width:100%; font-size:13.5px; min-width:560px}
+th,td{text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted)}
+tr:last-child td{border-bottom:none}
+td.mono{font-family:var(--f-mono); font-size:13px} td small{color:var(--muted); font-family:var(--f-body)}
+</style>
+<style>
+/* Padrão visual Keys Academy Studio */
+::-webkit-scrollbar{width:7px;height:7px}::-webkit-scrollbar-track{background:#070a10}::-webkit-scrollbar-thumb{background:#212e45;border-radius:9999px}::-webkit-scrollbar-thumb:hover{background:#334155}
+body{-webkit-font-smoothing:antialiased;font-size:15px}
+::selection{background:rgba(245,158,11,.3);color:#fde68a}
+.wrap{max-width:1280px;gap:22px}
+.wrap>header{position:relative;overflow:hidden;background:linear-gradient(90deg,#0d121c,#111827,#0d121c);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
+.wrap>header::before,.wrap>header::after{content:"";position:absolute;width:256px;height:256px;border-radius:50%;filter:blur(64px);pointer-events:none}
+.wrap>header::before{right:-64px;top:-64px;background:rgba(245,158,11,.10)}
+.wrap>header::after{left:-64px;bottom:-64px;background:rgba(6,182,212,.10)}
+.wrap>header>*{position:relative}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.pill{padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+.pill.cy{font-weight:500;background:rgba(6,182,212,.10);color:#67e8f9;border-color:rgba(6,182,212,.25)}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.025em;color:#fff}
+h1 span{color:var(--amber-hi)}
+.lede{color:var(--muted);font-size:15px;line-height:1.6;max-width:70ch;margin-top:8px}
+.panel,.lbox,details,.tw,.card{background:rgba(13,18,28,.95);border-color:var(--line);border-radius:16px;box-shadow:0 10px 15px -3px rgba(0,0,0,.35)}
+.panel{padding:18px}
+.field label,.lbox h4,.tag,.eyebrow,.badge,.hand{letter-spacing:.06em}
+.field label{color:var(--muted);font-weight:700}
+select{background:#070a10;border:1px solid #334155;border-radius:12px;color:var(--fg);font-weight:600}
+select:hover{border-color:#475569}
+select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.check input{accent-color:var(--amber)}
+.summary{background:linear-gradient(90deg,rgba(16,185,129,.10),rgba(13,18,28,.95));border:1px solid rgba(16,185,129,.30);border-radius:16px}
+.summary .big{font-family:var(--f-mono);font-weight:800;color:var(--target)}
+.chip{background:#0d121c;border:1px solid #334155;color:#cbd5e1;font-weight:600;font-size:12.5px;padding:7px 14px;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{background:#161f30;color:#fff}
+.chip[aria-pressed="true"]{background:var(--amber);color:#070a10;border-color:var(--amber);box-shadow:0 4px 14px rgba(245,158,11,.25)}
+.card{padding:18px;gap:14px}
+.card-head h2,.card h3,.sec{font-family:var(--f-display);font-weight:800;letter-spacing:-.015em;color:#fff}
+.lhead h2{font-family:var(--f-display);font-weight:800;color:#fff;letter-spacing:-.02em}
+.tag{background:#070a10;color:var(--muted);border:1px solid var(--line);border-radius:8px;font-weight:700}
+.prog{font-family:var(--f-mono);font-weight:700}
+.prog .t{color:var(--target)}
+.btn{background:var(--amber);color:#070a10;border-radius:12px;font-weight:700;padding:9px 16px;box-shadow:0 6px 18px rgba(245,158,11,.22);transition:background .15s}
+.btn:hover{background:var(--amber-hi)}
+.btn.ghost{background:#070a10;color:#e2e8f0;border:1px solid #334155;box-shadow:none;font-weight:700}
+.btn.ghost:hover{background:#161f30;color:var(--amber-hi)}
+.chord{background:rgba(17,24,39,.95);border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.chord:hover{border-color:#334155}
+.chord.target{border-color:rgba(16,185,129,.55);background:linear-gradient(180deg,rgba(16,185,129,.10),rgba(17,24,39,.95))}
+.chord.playing{border-color:var(--amber)!important;box-shadow:0 0 24px rgba(245,158,11,.25);transform:translateY(-2px)}
+.sym{font-family:var(--f-mono);font-weight:800;color:#fff}
+.fn b{color:#e2e8f0}
+.badge.dia{background:var(--lh-soft);color:#67e8f9;border:1px solid rgba(6,182,212,.3)}
+.badge.cro{background:var(--rh-soft);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+.kb .w{fill:var(--kw);stroke:var(--kline)}
+.kb .b{fill:var(--kb)}
+.kb .dl{fill:#070a10;font-weight:700}
+.kb .c4{fill:var(--amber-hi)}
+.hand{border-radius:8px;font-weight:800}
+.hand.lh{background:var(--lh-soft);color:#67e8f9;border:1px solid rgba(6,182,212,.35)}
+.hand.rh{background:var(--rh-soft);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.nl{font-family:var(--f-mono)}
+.vl{border-top:1px dashed #334155}
+.vl b{color:#e2e8f0}
+.lcard{background:rgba(13,18,28,.95);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:background .15s,border-color .15s}
+.lcard:hover{background:#161f30;border-color:#334155}
+.lcard[aria-pressed="true"]{border-color:var(--amber);box-shadow:0 0 24px rgba(245,158,11,.18)}
+.lcard .lnum{font-family:var(--f-mono);font-weight:800;color:var(--amber-hi)}
+.lcard .ltitle{color:#fff;font-weight:700}
+.eyebrow{color:var(--amber-hi)}
+.kchip{background:#070a10;border:1px solid #334155;border-radius:8px;color:#cbd5e1;font-weight:700}
+.kchip[aria-pressed="true"]{background:var(--target);border-color:var(--target);color:#070a10}
+.tw table{color:var(--fg)} .tw th{color:var(--muted)}
+summary{color:#fff}
+@media (max-width:520px){.wrap>header{padding:20px;border-radius:20px}}
+
+/* Teclado mestre */
+body{padding-bottom:350px}
+html.dock-min body{padding-bottom:140px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(13,18,28,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(30,41,59,.9);box-shadow:0 -20px 40px rgba(0,0,0,.45)}
+.dk-in{max-width:1280px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-left,0px)) 10px;display:flex;flex-direction:column;gap:8px}
+.dk-row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.dk-act,.dk-leg,.dk-box{display:flex;align-items:center;gap:8px;background:#070a10;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:12px;color:var(--muted);min-height:38px}
+.dk-lab{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+#dk-sym{font-family:var(--f-mono);font-weight:800;font-size:17px;color:var(--amber-hi)}
+.dk-fn{border-left:1px solid #334155;padding-left:8px;max-width:28ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-leg span{display:flex;align-items:center;gap:6px;font-weight:700;color:#e2e8f0}
+.sq{width:12px;height:12px;border-radius:3px;display:inline-block}.sq.lh{background:#06b6d4}.sq.rh{background:#f59e0b}
+.dk-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.dk-box select{font:inherit;font-size:13px;font-weight:700;color:#67e8f9;background:transparent;border:0;padding:2px 4px;width:auto}
+.dk-box select option{background:#0d121c;color:#f1f5f9}
+.dk-box input[type=range]{width:90px;accent-color:var(--amber)}
+.dk-box input.vol{accent-color:#22d3ee}
+.dk-box .mono{font-family:var(--f-mono);color:#fff;min-width:3ch;text-align:right}
+.dk-btn{font:inherit;font-size:13px;font-weight:700;min-height:38px;padding:6px 14px;border-radius:12px;border:1px solid #334155;background:#070a10;color:#e2e8f0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dk-btn:hover{background:#161f30}
+.dk-btn.amber{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.4);color:#fcd34d}
+.dk-btn.amber:hover{background:rgba(245,158,11,.25)}
+#dk-min svg{transition:transform .2s}
+html.dock-min #dk-min svg{transform:rotate(180deg)}
+.dk-deg{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.dg{font-family:var(--f-mono);font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:7px}
+.dg.lh{background:rgba(6,182,212,.12);color:#67e8f9;border:1px solid rgba(6,182,212,.35)}
+.dg.rh{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.35)}
+.dk-kb{background:#070a10;border:1px solid var(--line);border-radius:14px;padding:6px;overflow-x:auto}
+.mkb{display:block;width:100%;min-width:760px;height:auto}
+.mkb .k{cursor:pointer;transition:fill .1s}
+.mkb .w{fill:#f8fafc;stroke:#334155}.mkb .w:hover{fill:#e2e8f0}
+.mkb .b{fill:#0f172a;stroke:#020617}.mkb .b:hover{fill:#334155}
+.mkb .w.lh,.mkb .b.lh{fill:#06b6d4}.mkb .w.rh,.mkb .b.rh{fill:#f59e0b}
+.mkb .k.hit{fill:#fbbf24}
+.mkb text{font-family:var(--f-mono);text-anchor:middle;pointer-events:none;font-weight:700;font-size:15px;fill:#64748b}
+.mkb .kn.on{fill:#070a10;font-size:16px}.mkb .kd.on{fill:#070a10;font-size:12px;font-weight:600}
+.mkb .bk{font-size:12px}.mkb .kd.bk{font-size:10px}
+.chord{cursor:pointer}
+html.dock-min .dk-deg,html.dock-min .dk-kb{display:none}
+@media (max-width:700px){.dk-fn,.dk-leg{display:none}.dk-ctl{margin-left:0}.dk-box input[type=range]{width:70px}body{padding-bottom:410px}}
+@media (prefers-reduced-motion:reduce){.mkb .k,#dk-min svg{transition:none}}
+</style>
+
+
+<div class="wrap">
+  <header>
+    <div class="pills"><span class="pill">Aproximação ao acorde alvo</span><span class="pill cy">Jazz, gospel, neo-soul e MPB</span></div>
+    <h1>Caminhos <span>Harmônicos</span></h1>
+    <p class="lede">Caminhos de aproximação para qualquer acorde alvo, lições de técnica com exercícios em 12 tons e um dicionário de voicings. Mão esquerda em ciano, direita em âmbar. Toque para ouvir.</p>
+  </header>
+  <nav class="tabs" aria-label="Seções"><a href="#caminhos">Caminhos até o alvo</a><a href="#licoes">Lições de técnica</a><a href="#dicionario">Dicionário de acordes</a></nav>
+  <div id="view-caminhos" class="view">
+
+  <form class="panel" id="f" onsubmit="return false">
+    <div class="field"><label for="key">Tom</label><select id="key"></select></div>
+    <div class="field"><label for="mode">Modo</label><select id="mode"><option value="maj">maior</option><option value="min">menor</option></select></div>
+    <div class="field"><label for="target">Alvo: fundamental</label><select id="target"></select></div>
+    <div class="field"><label for="q">Alvo: tipo</label><select id="q"><option value="min">menor (m7)</option><option value="maj">maior (maj7)</option><option value="dom">dominante (7)</option></select></div>
+    <div class="field"><label for="style">Aberturas</label><select id="style">
+      <option value="auto">Estilo de cada caminho</option><option value="basic">Básica (tudo junto)</option><option value="jazz">Jazz (rootless)</option>
+      <option value="gospel">Gospel / soul</option><option value="neo">Neo-soul</option><option value="mpb">MPB / bossa</option></select></div>
+    <label class="check" for="start"><input type="checkbox" id="start" checked> Começar no I do tom</label>
+  </form>
+
+  <section class="summary" id="sum" aria-live="polite"></section>
+
+  <div class="legend">
+    <span><i class="dot lh"></i>Mão esquerda (ME)</span><span><i class="dot rh"></i>Mão direita (MD)</span>
+    <span>Número no círculo = grau da nota no acorde. C4 = dó central.</span>
+  </div>
+
+  <div class="chips" id="cats" role="group" aria-label="Filtrar caminhos"></div>
+
+  <div class="paths" id="paths"></div>
+
+  <details>
+    <summary>Como estudar estes caminhos</summary>
+    <ul>
+      <li>Toque cada caminho em 12 tons subindo por quartas (C, F, Bb, Eb...). Troque só o alvo e veja o desenho se repetir.</li>
+      <li>Olhe a linha "condução" entre os acordes: notas que ficam paradas e as que andam 1 ou 2 semitons. Esse é o segredo dos bons voicings.</li>
+      <li>Aprenda um caminho por semana. Primeiro só ME, depois só MD, depois junto, com metrônomo.</li>
+      <li>Compare o mesmo caminho em estilos diferentes no seletor "Aberturas" e ouça a cor de cada tensão (9, 11, 13, b9, b13).</li>
+      <li>Os voicings são gerados por regras: a ME fica entre C2 e A3, a MD escolhe a inversão que menos se move em relação ao acorde anterior.</li>
+    </ul>
+  </details>
+  </div>
+  <div id="view-licoes" class="view" hidden>
+    <form class="panel lpanel" onsubmit="return false">
+      <div class="field"><label for="lkey">Tom da lição</label><select id="lkey"></select></div>
+      <button type="button" class="btn" id="lnext">Próximo tom no ciclo de 4ªs →</button>
+      <p class="fn" style="margin:0">Os exercícios são gerados por regra em qualquer tom. Marque cada tom que você já tocou sem errar.</p>
+    </form>
+    <h2 class="sec">Lista de técnicas</h2>
+    <div class="lindex" id="lindex"></div>
+    <section id="lesson" class="paths"></section>
+  </div>
+  <div id="view-dicionario" class="view" hidden>
+    <form class="panel lpanel" onsubmit="return false">
+      <div class="field"><label for="dkey">Fundamental</label><select id="dkey"></select></div>
+      <p class="fn" style="margin:0">Cada acorde traz várias aberturas para as duas mãos, com o grau de cada nota. Os dominantes têm um botão para ouvir a resolução.</p>
+    </form>
+    <div class="dindex" id="dindex"></div>
+    <section id="dentry" class="view"></section>
+  </div>
+</div>
+
+<script>
+/* ===== Motor de teoria: soletração, graus, caminhos e voicings por regra ===== */
+const LET = ['C','D','E','F','G','A','B'];
+const NAT = [0,2,4,5,7,9,11];
+const SHARPS = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLATS  = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const mod = (a,m)=>((a%m)+m)%m;
+
+function parseName(s){ const L = LET.indexOf(s[0]); let acc=0; for(const ch of s.slice(1)){ if(ch==='#') acc++; else if(ch==='b') acc--; } return {L,acc}; }
+function pcOf(n){ return mod(NAT[n.L]+n.acc,12); }
+function tr(n, semis, steps){ const L = mod(n.L+steps,7); let acc = mod(pcOf(n)+semis-NAT[L],12); if(acc>6) acc-=12; return {L,acc}; }
+function disp(n){ return LET[n.L] + (n.acc>0 ? '#'.repeat(n.acc) : 'b'.repeat(-n.acc)); }
+function simple(n){ if(Math.abs(n.acc)<2) return n; return parseName((n.acc>0?SHARPS:FLATS)[pcOf(n)]); }
+function same(a,b){ return a.L===b.L && a.acc===b.acc; }
+
+/* grau -> [passos de letra, semitons] */
+const DEG = { R:[0,0], R8:[0,0], b9:[1,1], '9':[1,2], '#9':[1,3], b3:[2,3], '3':[2,4], '4':[3,5], '11':[3,5], '#11':[3,6],
+  b5:[4,6], '5':[4,7], b13:[5,8], '#5':[4,8], '6':[5,9], '13':[5,9], bb7:[6,9], b7:[6,10], '7':[6,11] };
+const TENS = ['b9','9','#9','11','#11','b13','13'];
+function degNote(root, d){ const [st,se] = DEG[d]; return tr(root, se, st); }
+
+/* tipos de acorde */
+const KIND = {
+  'maj7':   {q:'maj', base:['R','3','5','7'], sym:'maj7'},
+  'six9':   {q:'maj', base:['R','3','5','6','9'], sym:'6'},
+  'tri':    {q:'maj', base:['R','3','5'], sym:''},
+  'm7':     {q:'min', base:['R','b3','5','b7'], sym:'m7'},
+  'm69':    {q:'min', base:['R','b3','5','6','9'], sym:'m6'},
+  'mtri':   {q:'min', base:['R','b3','5'], sym:'m'},
+  'dom-nat':{q:'dom', base:['R','3','5','b7'], sym:'7'},
+  'dom-alt':{q:'dom', base:['R','3','5','b7'], sym:'7'},
+  'dom-lyd':{q:'dom', base:['R','3','5','b7'], sym:'7'},
+  'dom-sus':{q:'dom', base:['R','4','5','b7'], sym:'7sus4'},
+  'm7b5':   {q:'hd',  base:['R','b3','b5','b7'], sym:'m7(b5)'},
+  'dim7':   {q:'dim', base:['R','b3','b5','bb7'], sym:'°7'},
+  'majlyd': {q:'maj', base:['R','3','5','7'], sym:'maj7'}
+};
+
+/* aberturas por estilo: lh = mão esquerda (empilhada a partir do baixo), rh = mão direita; rot = pode inverter */
+const S = (lh, rh, rot=true)=>({lh, rh, rot});
+const STY = {
+  basic: {
+    'maj7':S(['R'],['R','3','5','7']), 'six9':S(['R'],['R','3','5','6']), 'tri':S(['R'],['R','3','5']),
+    'm7':S(['R'],['R','b3','5','b7']), 'm69':S(['R'],['R','b3','5','6']), 'mtri':S(['R'],['R','b3','5']),
+    'dom-nat':S(['R'],['R','3','5','b7']), 'dom-alt':S(['R'],['R','3','5','b7']), 'dom-lyd':S(['R'],['R','3','5','b7']),
+    'dom-sus':S(['R'],['R','4','5','b7']), 'm7b5':S(['R'],['R','b3','b5','b7']), 'dim7':S(['R'],['R','b3','b5','bb7']),
+    'majlyd':S(['R'],['R','3','5','7'])
+  },
+  jazz: {
+    'maj7':S(['R','7'],['3','5','9']), 'six9':S(['R','5'],['3','6','9'],false), 'tri':S(['R','5'],['9','3','5']),
+    'm7':S(['R','b7'],['b3','5','9']), 'm69':S(['R','5'],['b3','6','9'],false), 'mtri':S(['R','5'],['9','b3','5']),
+    'dom-nat':S(['R','b7'],['3','13','9'],false), 'dom-alt':S(['R','b7'],['3','b13','b9']), 'dom-lyd':S(['R','b7'],['3','#11','13','9']),
+    'dom-sus':S(['R','b7'],['4','9','13']), 'm7b5':S(['R','b7'],['b3','b5','11']), 'dim7':S(['R'],['b3','b5','bb7','R']),
+    'majlyd':S(['R','7'],['9','3','#11'])
+  },
+  gospel: {
+    'maj7':S(['R','R8'],['3','5','7','9']), 'six9':S(['R','R8'],['3','5','6','9']), 'tri':S(['R','R8'],['3','5','R','9']),
+    'm7':S(['R','R8'],['b7','9','b3','5']), 'm69':S(['R','R8'],['b3','5','6','9']), 'mtri':S(['R','R8'],['b3','5','R','9']),
+    'dom-nat':S(['R','b7'],['3','13','9'],false), 'dom-alt':S(['R','b7'],['3','b13','R','#9'],false), 'dom-lyd':S(['R','b7'],['3','#11','13','9'],false),
+    'dom-sus':S(['R','R8'],['b7','9','4']), 'm7b5':S(['R','R8'],['b3','b5','b7','11']), 'dim7':S(['R','R8'],['b3','b5','bb7','R']),
+    'majlyd':S(['R','R8'],['3','5','7','#11'])
+  },
+  neo: {
+    'maj7':S(['R','5'],['7','9','3','13']), 'six9':S(['R','5'],['3','6','9']), 'tri':S(['R','5'],['9','3','5']),
+    'm7':S(['R','b7'],['b3','11','5','9']), 'm69':S(['R','b7'],['b3','11','5','9']), 'mtri':S(['R','5'],['9','b3','5']),
+    'dom-nat':S(['R','b7'],['3','13','9'],false), 'dom-alt':S(['R','b7'],['3','#9','b13']), 'dom-lyd':S(['R','b7'],['3','#11','13','9'],false),
+    'dom-sus':S(['R','b7'],['4','9','13']), 'm7b5':S(['R','b7'],['b3','b5','11']), 'dim7':S(['R'],['b3','b5','bb7']),
+    'majlyd':S(['R','7'],['9','3','#11'])
+  },
+  mpb: {
+    'maj7':S(['R','7'],['3','5','9']), 'six9':S(['R','5'],['3','6','9'],false), 'tri':S(['R','5'],['3','5','9']),
+    'm7':S(['R','b7'],['b3','5','9']), 'm69':S(['R','5'],['b3','6','9'],false), 'mtri':S(['R','5'],['b3','5','9']),
+    'dom-nat':S(['R','b7'],['3','13','9'],false), 'dom-alt':S(['R','b7'],['3','b13','b9']), 'dom-lyd':S(['R','b7'],['9','3','#11']),
+    'dom-sus':S(['R','b7'],['4','9','13']), 'm7b5':S(['R','b7'],['b3','b5','11']), 'dim7':S(['R'],['b3','b5','b13','bb7']),
+    'majlyd':S(['R','7'],['9','3','#11'])
+  }
+};
+const STYLE_NAME = {basic:'Básico', jazz:'Jazz', gospel:'Gospel', neo:'Neo-soul', mpb:'MPB / bossa'};
+
+/* escolhe a grafia da fundamental com menos dobrados sustenidos/bemóis */
+function bestRoot(root, kind){
+  const doubles = r => (Math.abs(r.acc)>=2?1:0) + KIND[kind].base.filter(d=>Math.abs(degNote(r,d).acc)>=2).length;
+  if(doubles(root)===0) return root;
+  if(Math.abs(root.acc)<2) return root;
+  let best=root, bs=doubles(root)*10+Math.abs(root.acc)-0.5;
+  for(const d of [-1,1]){ const L=mod(root.L+d,7); let acc=mod(pcOf(root)-NAT[L],12); if(acc>6) acc-=12; if(Math.abs(acc)>2) continue;
+    const c={L,acc}; const sc=doubles(c)*10+Math.abs(acc); if(sc<bs){bs=sc;best=c;} }
+  return best;
+}
+
+/* ===== tonalidade ===== */
+const MAJ = [0,2,4,5,7,9,11];
+const MIN = [0,2,3,5,7,8,10];
+const DIA_MAJ = ['maj7','m7','m7','maj7','dom-nat','m7','m7b5'];
+const DIA_MIN = ['m7','m7b5','maj7','m7','dom-nat','maj7','dom-nat'];
+const ROM = ['I','II','III','IV','V','VI','VII'];
+function keyScale(key){ const sc = key.mode==='min' ? [0,2,3,5,7,8,10,11] : MAJ; return sc.map(s=>mod(pcOf(key.tonic)+s,12)); }
+function roman(key, root, q){
+  const steps = mod(root.L-key.tonic.L,7);
+  let acc = mod(pcOf(root)-pcOf(key.tonic)-MAJ[steps],12); if(acc>6) acc-=12;
+  let r = ROM[steps]; if(q==='min'||q==='hd'||q==='dim') r=r.toLowerCase();
+  return (acc>0?'#'.repeat(acc):'b'.repeat(-acc)) + r;
+}
+function romanFull(key, root, kind){
+  const q = KIND[kind].q; let r = roman(key, root, q);
+  const suf = {'maj7':'maj7','six9':'6','tri':'','m7':'7','m69':'6','mtri':'','dom-nat':'7','dom-alt':'7','dom-lyd':'7','dom-sus':'7sus4','m7b5':'ø7','dim7':'°7','majlyd':'maj7'}[kind];
+  return r+suf;
+}
+function diatonicKind(key, root){
+  const steps = mod(root.L-key.tonic.L,7);
+  const sc = key.mode==='min'?MIN:MAJ;
+  if(mod(pcOf(root)-pcOf(key.tonic),12)!==sc[steps]) return null;
+  return (key.mode==='min'?DIA_MIN:DIA_MAJ)[steps];
+}
+function isDiatonic(key, root, kind){ const sc=keyScale(key); return KIND[kind].base.every(d=>sc.includes(pcOf(degNote(root,d)))); }
+
+/* ===== caminhos ===== */
+const domTo = q => q==='min' ? 'dom-alt' : 'dom-nat';
+const iiOf  = q => q==='min' ? 'm7b5' : 'm7';
+function tKind(style, q){ if(q==='dom') return 'dom-nat'; if(style==='mpb') return q==='min'?'m69':'six9'; return q==='min'?'m7':'maj7'; }
+function semiNeighbor(T, dir){ const a=tr(T,dir,0), b=tr(T,dir,dir); return Math.abs(b.acc)<Math.abs(a.acc)?b:a; }
+
+const CATS = [
+  ['dom','Dominante secundária'],['iiv','ii–V secundário'],['subv','Substituto tritonal'],['dim','Diminuto de passagem'],
+  ['bass','Baixo cromático'],['gospel','Gospel'],['neo','Neo-soul'],['mpb','MPB / bossa']
+];
+
+const PATHS = [
+ {id:'A1', cat:'dom', title:'V7 direto', style:'jazz', build(c){
+   const V=c.r(7,4), k=domTo(c.q);
+   return {chords:[{root:V,kind:k,fn:'V7'+c.s}],
+   why:`${N(V)}7 é o quinto grau de ${c.tn}. O trítono entre a 3ª (${N(degNote(V,'3'))}) e a 7ª (${N(degNote(V,'b7'))}) resolve por semitom: a 3ª sobe para a fundamental e a 7ª desce para a 3ª do alvo. `+
+   (c.q==='min'?'Como o alvo é menor, as tensões b9 e b13 vêm da escala menor harmônica do alvo.':'Como o alvo é maior, 9ª e 13ª naturais soam dentro do tom do alvo.')};}},
+ {id:'A2', cat:'dom', title:'V7sus4 → V7', style:'jazz', build(c){
+   const V=c.r(7,4);
+   return {chords:[{root:V,kind:'dom-sus',fn:'V7sus4'+c.s},{root:V,kind:domTo(c.q),fn:'V7'+c.s}],
+   why:`A 4ª suspensa (${N(degNote(V,'4'))}) é a própria fundamental do alvo, então o ouvido já antecipa ${c.tn}. Depois ela cai meio tom para a 3ª (${N(degNote(V,'3'))}) e o dominante resolve.`};}},
+ {id:'A3', cat:'dom', title:'Cadeia de dominantes', style:'jazz', build(c){
+   const a=c.r(9,5), b=c.r(2,1), V=c.r(7,4);
+   return {chords:[{root:a,kind:'dom-nat',fn:`V7 de ${N(b)}7`},{root:b,kind:"dom-nat",fn:`V7 de ${N(V)}7`},{root:V,kind:domTo(c.q),fn:'V7'+c.s}],
+   why:`Cada dominante resolve uma 5ª abaixo no seguinte: ${N(a)}7 → ${N(b)}7 → ${N(V)}7 → ${c.tn}. É o ciclo das quintas (VI7, II7, V7 contados a partir do alvo), que o jazz e o samba usam para puxar o alvo de longe.`};}},
+
+ {id:'B1', cat:'iiv', title:'ii–V do alvo', style:'jazz', build(c){
+   const ii=c.r(2,1), V=c.r(7,4);
+   return {chords:[{root:ii,kind:iiOf(c.q),fn:(c.q==='min'?'iiø':'ii')+c.s},{root:V,kind:domTo(c.q),fn:'V7'+c.s}],
+   why:`O ii–V trata ${c.tn} como uma tônica momentânea. `+(c.q==='min'?`Para alvo menor o ii é meio-diminuto (${N(ii)}m7(b5)) e o V leva b9 e b13.`:`Para alvo maior o ii é menor com 7ª (${N(ii)}m7) e o V leva 9ª e 13ª.`)};}},
+ {id:'B2', cat:'iiv', title:'ii–V com cor trocada', style:'jazz', build(c){
+   const ii=c.r(2,1), V=c.r(7,4);
+   return {chords:[{root:ii,kind:c.q==='min'?'m7':'m7b5',fn:(c.q==='min'?'ii':'iiø')+c.s},{root:V,kind:'dom-alt',fn:'V7alt'+c.s}],
+   why: c.q==='min' ? `O ii menor (${N(ii)}m7, som dórico) clareia antes do V alterado, que escurece de novo antes de chegar em ${c.tn}.`
+                    : `O ii meio-diminuto (${N(ii)}m7(b5)) vem do tom menor homônimo. Com o V alterado, a chegada no maior fica mais luminosa. Efeito comum em Jobim e no jazz.`};}},
+
+ {id:'C1', cat:'subv', title:'SubV7 direto', style:'jazz', build(c){
+   const sub=c.r(1,1), V=c.r(7,4);
+   return {chords:[{root:sub,kind:'dom-lyd',fn:'subV7'+c.s}],
+   why:`${N(sub)}7 está a um trítono de ${N(V)}7 e divide com ele as mesmas 3ª e 7ª (${N(degNote(sub,'3'))} e ${N(degNote(sub,'b7'))} ↔ ${N(degNote(V,'b7'))} e ${N(degNote(V,'3'))}). O baixo desce meio tom até ${N(c.T)}. A #11 (${N(degNote(sub,'#11'))}) é a fundamental do V original.`};}},
+ {id:'C2', cat:'subv', title:'ii–subV', style:'jazz', build(c){
+   const ii=c.r(2,1), sub=c.r(1,1);
+   return {chords:[{root:ii,kind:iiOf(c.q),fn:(c.q==='min'?'iiø':'ii')+c.s},{root:sub,kind:'dom-lyd',fn:'subV7'+c.s}],
+   why:`O ii prepara o substituto tritonal e o baixo desce em semitons: ${N(ii)} → ${N(sub)} → ${N(c.T)}.`};}},
+ {id:'C3', cat:'subv', title:'ii–V do subV', style:'jazz', build(c){
+   const ii2=c.r(8,5), sub=c.r(1,1);
+   return {chords:[{root:ii2,kind:'m7',fn:'ii do subV'},{root:sub,kind:'dom-lyd',fn:'subV7'+c.s}],
+   why:`${N(ii2)}m7 é o ii de ${N(sub)}7. É um ii–V inteiro a um trítono do ii–V original (${N(c.r(2,1))}–${N(c.r(7,4))}7), muito usado no bebop e na bossa.`};}},
+
+ {id:'D1', cat:'dim', title:'Diminuto ascendente', style:'jazz', build(c){
+   const d=c.r(-1,-1), V=c.r(7,4), p=c.r(-2,-1), pk=diatonicKind(c.key,p);
+   const ch=[]; if(pk) ch.push({root:p,kind:pk,fn:romanFull(c.key,p,pk)+' do tom'});
+   ch.push({root:d,kind:'dim7',fn:'vii°7'+c.s});
+   return {chords:ch, why:`${N(d)}°7 é o vii°7 de ${c.tn}: equivale a ${N(V)}7(b9) sem a fundamental. O baixo sobe por semitom${pk?` (${N(p)} → ${N(d)} → ${N(c.T)})`:` até ${N(c.T)}`}.`};}},
+ {id:'D2', cat:'dim', title:'Diminuto descendente', style:'jazz', build(c){
+   const d=c.r(1,1);
+   return {chords:[{root:d,kind:'dim7',fn:'°7 de passagem (desce)'}],
+   why:`Diminuto meio tom acima do alvo, descendo para ${c.tn}. As vozes descem por semitom ou ficam paradas. Muito usado em samba, choro e standards.`};}},
+ {id:'D3', cat:'dim', title:'Diminuto de nota comum', style:'jazz', only:q=>q!=='min', build(c){
+   return {chords:[{root:c.T,kind:'dim7',fn:'°7 de nota comum'}],
+   why:`${N(c.T)}°7 mantém a fundamental e cerca a 3ª e a 5ª do alvo por semitom. Funciona só para alvo maior ou dominante.`};}},
+
+ {id:'E1', cat:'bass', title:'Baixo sobe pela sensível', style:'gospel', build(c){
+   const p=c.r(-2,-1), pk=diatonicKind(c.key,p)||'maj7', V=c.r(7,4), lt=degNote(V,'3');
+   return {chords:[{root:p,kind:pk,fn:romanFull(c.key,p,pk)+' do tom'},{root:V,kind:domTo(c.q),bassDeg:'3',fn:'V7'+c.s+' com 3ª no baixo'}],
+   why:`Linha de baixo ${N(p)} → ${N(lt)} → ${N(c.T)}. ${N(V)}7 em primeira inversão põe a 3ª, que é a sensível de ${c.tn}, no baixo. Clássico do pop, do soul e do gospel.`};}},
+ {id:'E2', cat:'bass', title:'Clichê descendente', style:'mpb', build(c){
+   const X=c.r(3,2), dk=diatonicKind(c.key,X), xk=(dk&&KIND[dk].q==='min')?'mtri':'tri', b=tr(X,11,6), sub=c.r(1,1);
+   return {chords:[{root:X,kind:xk,fn:(dk?romanFull(c.key,X,dk).replace(/7|maj7|ø7|°7/,''):'acorde de partida')},{root:X,kind:xk,bass:b,fn:'mesmo acorde, baixo desce'},{root:sub,kind:'dom-lyd',fn:'subV7'+c.s}],
+   why:`O baixo desce em semitons: ${N(X)} → ${N(b)} → ${N(sub)} → ${N(c.T)}. A mão direita quase não se mexe e o substituto tritonal entra no último passo. Recurso de Jobim, dos Beatles e de muita balada.`};}},
+
+ {id:'F1', cat:'gospel', title:'IV/V → V7(#9,b13)', style:'gospel', build(c){
+   const V=c.r(7,4), iv=tr(V,10,6), up=degNote(V,'b13');
+   return {chords:[{root:V,kind:'dom-sus',fn:'IV/V'+c.s, alias:`${N(iv)}/${N(V)}`},{root:V,kind:'dom-alt',fn:'V7'+c.s}],
+   why:`${N(iv)}/${N(V)} é o "IV sobre V" do gospel e soa como ${N(V)}9sus4. Depois a mão esquerda segura fundamental e 7ª e a direita põe a 3ª com uma tríade de ${N(up)} maior por cima (b13, fundamental e #9).`};}},
+ {id:'F2', cat:'gospel', title:'Cerco cromático', style:'gospel', build(c){
+   const up=semiNeighbor(c.T,1), dn=semiNeighbor(c.T,-1);
+   return {chords:[{root:up,kind:'@T',fn:'meio tom acima'},{root:dn,kind:'@T',fn:'meio tom abaixo'}],
+   why:`A mesma forma do alvo aparece meio tom acima e meio tom abaixo antes de pousar em ${c.tn}. A mão inteira desliza sem mudar o desenho, por isso é ótimo para fills.`};}},
+ {id:'F3', cat:'gospel', title:'Walk-up 4 → #4° → alvo/5', style:'gospel', targetBass:'5', build(c){
+   const iv=c.r(5,3), sh=c.r(6,3), ik=c.q==='min'?'m7':'maj7';
+   return {chords:[{root:iv,kind:ik,fn:(c.q==='min'?'iv':'IV')+c.s},{root:sh,kind:'dim7',fn:'#iv°7'+c.s}],
+   why:`Baixo ${N(iv)} → ${N(c.r(6,3))} → ${N(degNote(c.T,'5'))}. O #iv°7 é o vii°7 do V do alvo e chega no alvo com a 5ª no baixo, a "subida" clássica de igreja.`};}},
+
+ {id:'G1', cat:'neo', title:'ii11 → V13sus4', style:'neo', build(c){
+   const ii=c.r(2,1), V=c.r(7,4);
+   return {chords:[{root:ii,kind:iiOf(c.q),fn:(c.q==='min'?'iiø':'ii')+c.s},{root:V,kind:'dom-sus',fn:'V13sus4'+c.s}],
+   why:`O ii com 11ª e o V sus4 sem 3ª deixam as vozes quase paradas. A 4ª suspensa não resolve: o alvo já chega com 9ª e 11ª. Som típico de neo-soul.`};}},
+ {id:'G2', cat:'neo', title:'Cadência sem sensível', style:'neo', build(c){
+   if(c.q==='min'){ const a=c.r(8,5), b=c.r(10,6);
+     return {chords:[{root:a,kind:'maj7',fn:'bVI'+c.s},{root:b,kind:'dom-sus',fn:'bVII'+c.s}],
+     why:`Cadência eólia: ${N(a)}maj7 → ${N(b)}sus → ${c.tn}. Sem sensível, a chegada é mais solta e moderna, marca do neo-soul e do pop atual.`}; }
+   const a=c.r(5,3), b=c.r(10,6);
+   return {chords:[{root:a,kind:'m7',fn:'iv'+c.s+' (menor)'},{root:b,kind:'dom-nat',fn:'bVII7'+c.s+' (backdoor)'}],
+   why:`Backdoor: ${N(a)}m7 → ${N(b)}7 → ${c.tn}. O dominante fica um tom abaixo do alvo, emprestado do menor, e soa mais suave que o V7.`};}},
+ {id:'G3', cat:'neo', title:'Descida paralela', style:'neo', build(c){
+   const a=c.r(2,1), b=c.r(1,1);
+   return {chords:[{root:a,kind:'@T',fn:'um tom acima'},{root:b,kind:'@T',fn:'meio tom acima'}],
+   why:`O mesmo desenho do alvo desce de ${N(a)} para ${N(b)} e pousa em ${N(c.T)}. Planing: a mão plana sobre o teclado em movimento paralelo.`};}},
+
+ {id:'H1', cat:'mpb', title:'ii–V bossa', style:'mpb', build(c){
+   const ii=c.r(2,1), V=c.r(7,4);
+   return {chords:[{root:ii,kind:iiOf(c.q),fn:(c.q==='min'?'iiø':'ii')+c.s},{root:V,kind:domTo(c.q),fn:'V7'+c.s}],
+   why:`Mão esquerda espaçada (fundamental com 5ª ou 7ª), mão direita só com as notas de cor. O alvo chega como ${c.q==='min'?'m6(9)':c.q==='dom'?'7(9,13)':'6(9)'}, som de bossa nova.`};}},
+ {id:'H2', cat:'mpb', title:'bIImaj7(#11)', style:'mpb', build(c){
+   const ii=c.r(2,1), n=c.r(1,1);
+   return {chords:[{root:ii,kind:iiOf(c.q),fn:(c.q==='min'?'iiø':'ii')+c.s},{root:n,kind:'majlyd',fn:'bIImaj7'+c.s}],
+   why:`${N(n)}maj7(#11) é um maior com 7ª meio tom acima do alvo. Contém ${N(degNote(n,'7'))}, que é a fundamental do alvo, e todas as outras vozes descem meio tom ou ficam. Cor de Jobim.`};}},
+ {id:'H3', cat:'mpb', title:'ii → bII°7 → alvo', style:'mpb', build(c){
+   const ii=c.r(2,1), d=c.r(1,1);
+   return {chords:[{root:ii,kind:iiOf(c.q),fn:(c.q==='min'?'iiø':'ii')+c.s},{root:d,kind:'dim7',fn:'bII°7'+c.s}],
+   why:`Baixo cromático ${N(ii)} → ${N(d)} → ${N(c.T)}, com o diminuto ligando o ii ao alvo. Fórmula de samba-canção e seresta.`};}}
+];
+
+function N(n){ return disp(n); }
+
+/* ===== voicing ===== */
+function specFor(kind, style){ return STY[style][kind] || STY.basic[kind]; }
+
+function voiceChord(ch, style, prev){
+  const sp = specFor(ch.kind, style);
+  const base = KIND[ch.kind].base;
+  let lhD, rhD = sp.rh.slice(), bassName=null, rot=sp.rot, bassLbl=ch.bassDeg;
+  if(ch.bassDeg || ch.bass){
+    bassName = ch.bass || degNote(ch.root, ch.bassDeg);
+    lhD = style==='gospel' ? ['B','B8'] : ['B'];
+    const bpc = pcOf(bassName);
+    rhD = rhD.map(d=>{
+      if(pcOf(degNote(ch.root,d))!==bpc) return d;
+      const fb = ['b7','7','R','5'].find(x=>base.includes(x) && !rhD.includes(x) && pcOf(degNote(ch.root,x))!==bpc);
+      return fb || d;
+    });
+    rot = true;
+    if(ch.bass){ const bd=['R','b3','3','4','5','6','b7','7'].find(x=>pcOf(degNote(ch.root,x))===bpc); bassLbl = bd||'baixo'; }
+  } else lhD = sp.lh;
+  const nameOf = d => (d==='B'||d==='B8') ? bassName : degNote(ch.root, d==='R8'?'R':d);
+  const degLbl = d => (d==='B'||d==='B8') ? bassLbl : (d==='R8'?'R':d);
+  // baixo
+  const pcs = lhD.map(d=>pcOf(nameOf(d)));
+  let bestB=null, bc=1e9;
+  for(let m=36;m<=52;m++){ if(mod(m,12)!==pcs[0]) continue;
+    let top=m; for(let i=1;i<pcs.length;i++){ let x=top+1; while(mod(x,12)!==pcs[i]) x++; top=x; }
+    const c = (prev? Math.abs(m-prev.bass) : Math.abs(m-43)) + Math.max(0,top-58)*2;
+    if(c<bc){bc=c;bestB=m;} }
+  const lh=[]; { let cur=bestB; lh.push(cur); for(let i=1;i<pcs.length;i++){ let x=cur+1; while(mod(x,12)!==pcs[i]) x++; cur=x; lh.push(cur);} }
+  const lhTop = lh[lh.length-1];
+  // mão direita: testa inversões e oitavas, escolhe a menor movimentação
+  let orders = [rhD];
+  if(rot){ const srt = rhD.slice().sort((a,b)=>DEG[a][1]%12-DEG[b][1]%12); orders = srt.map((_,i)=>srt.slice(i).concat(srt.slice(0,i))); }
+  let best=null, bcost=1e9;
+  for(const ord of orders){
+    const p = ord.map(d=>pcOf(nameOf(d)));
+    for(let start=48; start<=79; start++){
+      if(mod(start,12)!==p[0]) continue;
+      const st=[start]; for(let i=1;i<p.length;i++){ let x=st[i-1]+1; while(mod(x,12)!==p[i]) x++; st.push(x); }
+      const top=st[st.length-1], bot=st[0], span=top-bot;
+      if(top>86) continue;
+      let c = 0;
+      if(bot<=lhTop) c+=1000;
+      if(bot<53) c+=(53-bot)*4;
+      if(span>12) c+=(span-12)*6;
+      const mean = st.reduce((a,b)=>a+b,0)/st.length;
+      if(prev && prev.rh.length){ c += moveCost(prev.rh, st) + Math.abs(mean-66)*0.4 + Math.max(0,top-79)*3; }
+      else c += Math.abs(mean-66) + Math.max(0,57-bot)*1.5;
+      if(c<bcost){bcost=c;best={ord,st};}
+    }
+  }
+  const mk = (midi,d,isLH)=>{ let n=nameOf(d); const tension = TENS.includes(degLbl(d)); if(Math.abs(n.acc)>=2 && (tension || ch.kind==='dim7')) n=simple(n); return {midi, deg:degLbl(d), name:n, label:disp(n)+octOf(n,midi)}; };
+  const L = lh.map((m,i)=>mk(m,lhD[i])), R = best.st.map((m,i)=>mk(m,best.ord[i]));
+  return {lh:L, rh:R, bass:lh[0], sym:symbolOf(ch, L.concat(R), bassName)};
+}
+function octOf(n,midi){ return Math.round((midi-NAT[n.L]-n.acc)/12)-1; }
+function moveCost(a,b){
+  if(a.length===b.length){ let s=0; for(let i=0;i<a.length;i++) s+=Math.abs(a[i]-b[i]); return s; }
+  let s=0; for(const x of b) s+=Math.min(...a.map(y=>Math.abs(x-y))); for(const y of a) s+=Math.min(...b.map(x=>Math.abs(x-y))); return s/2*1.2;
+}
+const TORD = {'b9':1,'9':2,'#9':3,'11':4,'#11':5,'b13':6,'13':7};
+function symbolOf(ch, notes, bassName){
+  const k=KIND[ch.kind]; const degs=new Set(notes.map(n=>n.deg));
+  let t=[...degs].filter(d=>TORD[d]).sort((a,b)=>TORD[a]-TORD[b]);
+  if(ch.kind==='six9'||ch.kind==='m69') t=t.filter(x=>x!=='9');
+  let s=N(ch.root);
+  if(ch.kind==='tri'||ch.kind==='mtri'){ s+=k.sym+(t.includes('9')?'(add9)':''); }
+  else if(ch.kind==='six9'){ s+= degs.has('9')?'6(9)':'6'; }
+  else if(ch.kind==='m69'){ s+= degs.has('9')?'m6(9)':'m6'; }
+  else if(k.sym.endsWith(')')){ s+= t.length? k.sym.slice(0,-1)+','+t.join(',')+')' : k.sym; }
+  else s+=k.sym+(t.length?'('+t.join(',')+')':'');
+  if(bassName) s+='/'+N(bassName);
+  return s;
+}
+
+/* ===== montagem ===== */
+function buildAll(opts){
+  const key={tonic:parseName(opts.key), mode:opts.mode};
+  const q=opts.q; let T=bestRoot(parseName(opts.target), q==='min'?'m7':q==='dom'?'dom-nat':'maj7');
+  const TR = roman(key,T,q==='dom'?'maj':q);
+  const isTonic = mod(pcOf(T)-pcOf(key.tonic),12)===0 && ((key.mode==='min')===(q==='min'));
+  const s = isTonic ? '' : '/'+TR;
+  const tn = N(T)+(q==='min'?'m':q==='dom'?'7':'');
+  const c = {T,q,key,s,TR,tn, r:(se,st)=>tr(T,se,st)};
+  const out=[];
+  for(const P of PATHS){
+    if(P.only && !P.only(q)) continue;
+    const style = opts.style==='auto' ? P.style : opts.style;
+    const b = P.build(c);
+    let chords = b.chords.map(x=>Object.assign({},x,{kind: x.kind==='@T'?tKind(style,q):x.kind}));
+    if(opts.start && !isTonic){
+      const k0 = tKind(style, key.mode==='min'?'min':'maj');
+      const first = chords[0];
+      if(!(same(first.root,key.tonic))) chords.unshift({root:key.tonic, kind:k0, fn:(key.mode==='min'?'i':'I')+' do tom', start:true});
+    }
+    chords.push({root:T, kind:tKind(style,q), fn:(TR)+' (alvo)', target:true, bassDeg:P.targetBass});
+    chords = chords.map(x=>Object.assign(x,{root:bestRoot(x.root,x.kind)}));
+    let prev=null; const voiced=[];
+    for(const ch of chords){ const v=voiceChord(ch,style,prev); prev={bass:v.bass, rh:v.rh.map(n=>n.midi)};
+      voiced.push(Object.assign(v,{fn:ch.fn, alias:ch.alias, target:!!ch.target, start:!!ch.start,
+        keyRoman: romanFull(key,ch.root,ch.kind), diatonic:isDiatonic(key,ch.root,ch.kind), kind:ch.kind})); }
+    out.push({id:P.id, cat:P.cat, title:P.title, style, why:b.why, chords:voiced});
+  }
+  const tk=q==='min'?'m7':q==='dom'?'dom-nat':'maj7';
+  return {paths:out, T, TR, tn, key, tones:KIND[tk].base.map(d=>({deg:d,name:N(degNote(T,d))}))};
+}
+
+
+/* ===== Lições: voicings definidos por graus, transpostos e conduzidos por regra ===== */
+const DOR = ['R','9','b3','11','5','13','b7'];
+/* c(semis, passos, símbolo, ME, MD, opções)  -> semis/passos a partir da tônica do tom da lição */
+const c = (se, st, sym, lh, rh, o={}) => Object.assign({se, st, sym, lh, rh}, o);
+const ROOT = '{R}';
+
+const LESSONS = [
+{ id:'quartais', title:'Acordes quartais', tags:['Jazz modal','Gospel','Neo-soul'], level:'Modelo completo',
+  what:`Acorde quartal é uma pilha de 4ªs justas (5 semitons) no lugar das 3ªs. Sem a 3ª no grave, o som fica aberto, suspenso e moderno. É a assinatura de McCoy Tyner e Herbie Hancock no jazz modal, e virou "pad" padrão no gospel e no neo-soul.`,
+  rules:[
+    'Use notas da escala do acorde: dórico em m7, mixolídio em 7, jônio ou lídio em maj7.',
+    'Quem define a função é o baixo. A mesma pilha muda de nome conforme a nota da ME (exercício 2).',
+    '3 notas = 4ª + 4ª. 4 notas = três 4ªs. Voicing "So What" = três 4ªs e uma 3ª maior em cima.',
+    'Em cada escala de 7 notas, uma das pilhas tem 4ª aumentada (trítono). Use de passagem ou evite quando quiser o som puro.',
+    'Na ME, fundamental sozinha, fundamental + 5ª ou fundamental + 7ª. Nada de 3ª grave embaixo da pilha.'
+  ],
+  ear:'Ouça a diferença entre Dm7 em 3ªs (D F A C) e Dm11 em 4ªs (D + G C F). O segundo não "pesa" para nenhum lado: é isso que dá a sensação de espaço.',
+  plan:['Semana 1: exercícios 1 e 2 em C, F, Bb e Eb.','Semana 2: exercício 3 (So What) e 4 (escada dórica) em 6 tons.','Semana 3: exercício 5 (ii–V–I quartal) nos 12 tons pelo ciclo de 4ªs.','Semana 4: exercício 6 aplicado numa música que você toca, trocando os voicings dos ii–V.'],
+  ex:[
+    { t:'As três pilhas básicas de cada função', how:'Toque cada acorde em bloco, segurando 4 tempos. Diga em voz alta os graus da MD antes de tocar.',
+      bpm:'60 bpm, 4 tempos por acorde', ch:[
+      c(2,1,'{R}m11',['R'],['11','b7','b3']),
+      c(7,4,'{R}13',['R'],['3','13','9']),
+      c(0,0,'{R}6(9)',['R'],['3','6','9'])]},
+    { t:'Uma pilha, quatro acordes', how:'A MD fica parada nas mesmas três notas. Só a ME muda. Repare como o nome e a cor do acorde mudam com o baixo.',
+      bpm:'livre, ouça cada baixo', ch:[
+      c(2,1,'{R}m11',['R'],['11','b7','b3']),
+      c(3,2,'{R}6(9)',['R'],['3','6','9']),
+      c(0,0,'{R}7sus4',['R','b7'],['5','R','4']),
+      c(10,6,'{R}6(9)',['R'],['6','9','5'])]},
+    { t:'Voicing "So What" e deslize de meio tom', how:'ME: fundamental grave e duas 4ªs (9 e 5). MD: mais uma 4ª e a 3ª maior no topo. Suba a forma inteira meio tom e volte, sem mudar o desenho.',
+      bpm:'70 bpm, 4 tempos cada', ch:[
+      c(2,1,'{R}m7 (So What)',['R','9+','5'],['R','11','13']),
+      c(3,2,'{R}m7 (So What)',['R','9+','5'],['R','11','13']),
+      c(2,1,'{R}m7 (So What)',['R','9+','5'],['R','11','13'])]},
+    { t:'Escada quartal dórica (planing)', how:'ME segura fundamental e 5ª. A MD sobe pela escala dórica, sempre empilhando 4ªs da própria escala. A 3ª pilha tem trítono: escute a tensão.',
+      bpm:'80 bpm, 2 tempos por pilha', gen:'dorian'},
+    { t:'ii–V–I quartal com condução mínima', how:'Cada voz anda no máximo 2 semitons. Toque devagar e cante a voz de cima.',
+      bpm:'60 bpm, 4 tempos cada; depois nos 12 tons', ch:[
+      c(2,1,'{R}m11',['R'],['11','b7','b3']),
+      c(7,4,'{R}13',['R'],['b7','3','13']),
+      c(0,0,'{R}6(9)',['R','R+'],['3','6','9'])]},
+    { t:'Gospel / neo-soul: deslize + sus quartal', how:'A MD entra meio tom acima e escorrega para o m11. O V vira sus em 4ªs puras (5, R, 4) e resolve no 6/9.',
+      bpm:'72 bpm, 2 tempos no deslize', ch:[
+      c(3,2,'deslize ½ tom',['7'],['11','b7','b3']),
+      c(2,1,'{R}m11',['R'],['11','b7','b3']),
+      c(7,4,'{R}7sus4',['R','b7'],['5','R','4']),
+      c(0,0,'{R}6(9)',['R','R+'],['3','6','9'])]}
+  ]},
+{ id:'rootless', title:'Rootless A/B (Bill Evans)', tags:['Jazz'], level:'Essencial',
+  what:'Voicings de 4 notas sem fundamental na MD. A forma A começa na 3ª, a forma B começa na 7ª. O baixo (ou a sua ME) cuida da fundamental.',
+  rules:['No ii–V–I alterne A–B–A ou B–A–B: a mão quase não se mexe.','A 7ª do ii desce meio tom e vira a 3ª do V. A 7ª do V desce meio tom e vira a 3ª do I.','Mantenha a MD entre C4 e C5 para não embolar.'],
+  ear:'Compare a forma A e a B do mesmo acorde: a B tem a 7ª embaixo e soa mais escura.',
+  ex:[
+    { t:'ii–V–I começando na forma A', how:'A–B–A. Siga a condução: só duas vozes mudam em cada troca.', bpm:'60 bpm', ch:[
+      c(2,1,'{R}m7(9)',['R'],['b3','5','b7','9']),c(7,4,'{R}7(9,13)',['R'],['b7','9','3','13']),c(0,0,'{R}maj7(9)',['R'],['3','5','7','9'])]},
+    { t:'ii–V–I começando na forma B', how:'B–A–B, uma região mais aguda.', bpm:'60 bpm', ch:[
+      c(2,1,'{R}m7(9)',['R'],['b7','9','b3','5']),c(7,4,'{R}7(9,13)',['R'],['3','13','b7','9']),c(0,0,'{R}maj7(9)',['R'],['7','9','3','5'])]},
+    { t:'ii–V–i menor', how:'Meio-diminuto, dominante alterado e menor com 6ª e 9ª.', bpm:'60 bpm', ch:[
+      c(11,6,'{R}m7(b5)',['R'],['b3','b5','b7','R']),c(4,2,'{R}7(b9,b13)',['R'],['b7','b9','3','b13']),c(9,5,'{R}m6(9)',['R'],['b3','5','6','9'])]},
+    { t:'Ciclo de dominantes alternando A e B', how:'Cada dominante resolve uma 5ª abaixo. Alterne A e B e a mão desce em degraus pequenos.', bpm:'80 bpm, 2 tempos cada', ch:[
+      c(0,0,'{R}7(9,13)',['R'],['3','13','b7','9']),c(5,3,'{R}7(9,13)',['R'],['b7','9','3','13']),c(10,6,'{R}7(9,13)',['R'],['3','13','b7','9']),c(3,2,'{R}7(9,13)',['R'],['b7','9','3','13'])]}
+  ]},
+{ id:'shells', title:'Shells e notas-guia', tags:['Jazz','Gospel','MPB'], level:'Base',
+  what:'Shell é o acorde reduzido a fundamental + 3ª ou fundamental + 7ª. As notas-guia (3ª e 7ª) definem a função; o resto é cor.',
+  rules:['Alterne shell 1–7 e 1–3 entre acordes vizinhos para a ME andar pouco.','A linha de notas-guia anda por semitom ou fica parada.','Primeiro toque só a ME e cante a melodia por cima.'],
+  ear:'Toque só 3ª e 7ª de G7 (B e F): o ouvido já sabe que é dominante.',
+  ex:[
+    { t:'Shells na ME (ii–V–I–VI7)', how:'Só a ME. Repare que 1–7 e 1–3 se alternam.', bpm:'70 bpm', ch:[
+      c(2,1,'{R}m7',['R','b7'],[]),c(7,4,'{R}7',['R','3+'],[]),c(0,0,'{R}maj7',['R','7'],[]),c(9,5,'{R}7',['R','3+'],[])]},
+    { t:'Linha de notas-guia na MD', how:'ME só fundamental. MD toca 3ª e 7ª escolhendo a posição mais próxima.', bpm:'70 bpm', ch:[
+      c(2,1,'{R}m7',['R'],['b3','b7'],{rot:1}),c(7,4,'{R}7',['R'],['3','b7'],{rot:1}),c(0,0,'{R}maj7',['R'],['3','7'],{rot:1}),c(9,5,'{R}7',['R'],['3','b7'],{rot:1})]},
+    { t:'Guias + uma tensão', how:'Some uma tensão a cada acorde: 9 no ii, 13 no V, 9 no I.', bpm:'70 bpm', ch:[
+      c(2,1,'{R}m7(9)',['R'],['b3','b7','9'],{rot:1}),c(7,4,'{R}7(13)',['R'],['3','b7','13'],{rot:1}),c(0,0,'{R}maj7(9)',['R'],['3','7','9'],{rot:1})]}
+  ]},
+{ id:'ust', title:'Tríades de estrutura superior', tags:['Jazz','Gospel'], level:'Intermediário',
+  what:'Uma tríade maior tocada na MD sobre o trítono (ou fundamental e 7ª) do dominante. Cada tríade gera um conjunto de tensões com nome próprio.',
+  rules:['II maior sobre V7 = 9, #11, 13 (lídio dominante).','bVI maior sobre V7 = b13, fundamental, #9 (alterado).','VI maior sobre V7 = 13, b9, 3.','bV maior sobre V7 = #11, b7, b9.','A ME segura fundamental e 7ª; a 3ª vai na MD logo abaixo da tríade quando couber.'],
+  ear:'Toque o mesmo V7 com as quatro tríades e ordene da mais clara (II) para a mais tensa (bV).',
+  ex:[
+    { t:'II sobre V7 (lídio)', how:'MD: 3ª e a tríade um tom acima da fundamental do V.', bpm:'60 bpm', ch:[
+      c(2,1,'{R}m7(9)',['R','b7'],['b3','5','9'],{rot:1}),c(7,4,'{R}7(9,#11,13)',['R','b7'],['3','#11','13','9']),c(0,0,'{R}maj7(9)',['R','7'],['3','5','9'],{rot:1})]},
+    { t:'bVI sobre V7 (alterado)', how:'MD: 3ª e a tríade maior na b13. Resolve no maior com 6ª e 9ª.', bpm:'60 bpm', ch:[
+      c(2,1,'{R}m7(9)',['R','b7'],['b3','5','9'],{rot:1}),c(7,4,'{R}7(#9,b13)',['R','b7'],['3','b13','R','#9']),c(0,0,'{R}6(9)',['R','5'],['3','6','9'])]},
+    { t:'VI sobre V7 (13, b9)', how:'MD: tríade maior na 13ª, em posição fundamental.', bpm:'60 bpm', ch:[
+      c(2,1,'{R}m7(9)',['R','b7'],['b3','5','9'],{rot:1}),c(7,4,'{R}7(b9,13)',['R','b7'],['13','b9','3']),c(0,0,'{R}maj7(9)',['R','7'],['3','5','9'],{rot:1})]},
+    { t:'bV sobre V7 (#11, b9)', how:'MD: tríade maior no trítono da fundamental. Som bem tenso, ótimo antes de um menor.', bpm:'60 bpm', ch:[
+      c(7,4,'{R}7(b9,#11)',['R','3+'],['#11','b7','b9']),c(0,0,'{R}m7(9)',['R','b7'],['b3','5','9'],{rot:1})]}
+  ]},
+{ id:'slash', title:'Tríades sobre baixo (gospel)', tags:['Gospel','Soul','Pop'], level:'Intermediário',
+  what:'Tríades na MD sobre um baixo diferente da fundamental. É a forma mais rápida de soar "gospel": IV/V, bVII/I e baixo caminhando por inversões.',
+  rules:['IV/V (F/G em C) = V9sus4: 7ª, 9ª e 11ª sobre o baixo.','bVII/I (Bb/C) = I9sus4, ótimo para backdoor.','Baixo andando 1–3–4–#4–5 com tríades na MD é o walk-up clássico de igreja.','ME em oitavas dá peso; mantenha a MD em tríades fechadas.'],
+  ear:'Compare G7 com F/G: o F/G não tem trítono, por isso soa "flutuando".',
+  ex:[
+    { t:'IV/V → I', how:'ME em oitava. MD: tríade do IV sobre o baixo do V, depois o I com 9ª.', bpm:'66 bpm', ch:[
+      c(7,4,'{b7}/{R}',['R','R+'],['b7','9','4'],{rot:1}),c(0,0,'{R}(add9)',['R','R+'],['3','5','R','9'],{rot:1})]},
+    { t:'Walk-up 1–3–4–#4–5', how:'O baixo sobe passo a passo. A MD faz tríades no ponto mais próximo.', bpm:'76 bpm, 2 tempos cada', ch:[
+      c(0,0,'{R}',['R'],['R','3','5'],{rot:1}),c(0,0,'{R}/{3}',['3'],['R','3','5'],{rot:1}),c(5,3,'{R}',['R'],['R','3','5'],{rot:1}),
+      c(6,3,'{R}°7',['R'],['b3','b5','bb7'],{rot:1}),c(0,0,'{R}/{5}',['5'],['R','3','5'],{rot:1}),c(7,4,'{b7}/{R}',['R'],['b7','9','4'],{rot:1}),c(0,0,'{R}',['R','R+'],['R','3','5'],{rot:1})]},
+    { t:'Backdoor com tríades: bVII/I → bVI/bVII → I', how:'Duas tríades descendo um tom sobre baixos que sobem: som de final de louvor.', bpm:'66 bpm', ch:[
+      c(0,0,'{b7}/{R}',['R','R+'],['b7','9','11'],{rot:1}),c(10,6,'{b7}/{R}',['R','R+'],['b7','9','11'],{rot:1}),c(0,0,'{R}(add9)',['R','R+'],['3','5','R','9'],{rot:1})]}
+  ]},
+{ id:'clusters', title:'Clusters e 2ªs (neo-soul)', tags:['Neo-soul','R&B'], level:'Intermediário',
+  what:'Voicings com notas vizinhas (2ªs) na MD: m11 com 9ª encostada na 3ª, maj9 com 2ª no meio. É o som "molhado" do neo-soul.',
+  rules:['Encoste a 9ª na b3 (2ª menor) ou na 3ª (2ª maior). Funciona melhor entre C4 e C5.','ME com fundamental e 7ª dá base sem embolar.','Desça a forma inteira por semitom para criar passagens (planing).'],
+  ear:'Toque Dm7 normal e depois Dm11 em cluster. A segunda tem um brilho de atrito: é a 9ª roçando na 3ª.',
+  ex:[
+    { t:'ii–V–I em clusters', how:'MD bem junta. A ME segura fundamental e 7ª.', bpm:'70 bpm', ch:[
+      c(2,1,'{R}m11',['R','b7'],['9','b3','11','5']),c(7,4,'{R}13sus4',['R','b7'],['9','4','5','13']),c(0,0,'{R}maj9',['R','7'],['7','9','3','5'])]},
+    { t:'Descida cromática de clusters', how:'A mesma forma desce meio tom até o I. Desenho fixo, só desliza.', bpm:'72 bpm, 2 tempos cada', ch:[
+      c(3,2,'{R}m11',['R','b7'],['9','b3','11','5']),c(2,1,'{R}m11',['R','b7'],['9','b3','11','5']),c(1,1,'{R}maj7(9,#11)',['R','7'],['9','3','#11','5']),c(0,0,'{R}maj9',['R','7'],['7','9','3','5'])]}
+  ]},
+{ id:'drop2', title:'Drop 2', tags:['Jazz','Pop','Big band'], level:'Intermediário',
+  what:'Pegue um acorde de 4 notas fechado e desça a segunda voz de cima uma oitava. O acorde abre, ganha espaço e divide bem entre as mãos.',
+  rules:['Faça primeiro o fechado, depois baixe a 2ª voz de cima.','A voz baixada vai para a ME (polegar). O baixo fica com o baixista; se tocar sozinho, ponha a fundamental antes, no tempo 1.','As quatro inversões em drop 2 cobrem o teclado inteiro para harmonizar melodias.'],
+  ear:'Compare fechado e drop 2 da mesma inversão: o drop 2 soa como um naipe de metais.',
+  ex:[
+    { t:'Quatro inversões de maj7 em drop 2', how:'Suba pelas inversões. A melodia (voz de cima) vai 7, R, 3, 5.', bpm:'60 bpm', ch:[
+      c(0,0,'{R}maj7 (fund.)',[],['R','3','5','7'],{drop2:1,up:1}),c(0,0,'{R}maj7 (1ª inv.)',[],['3','5','7','R'],{drop2:1,up:1}),
+      c(0,0,'{R}maj7 (2ª inv.)',[],['5','7','R','3'],{drop2:1,up:1}),c(0,0,'{R}maj7 (3ª inv.)',[],['7','R','3','5'],{drop2:1,up:1})]},
+    { t:'ii–V–I em drop 2', how:'O motor escolhe a inversão que menos se move.', bpm:'60 bpm', ch:[
+      c(2,1,'{R}m7(9)',[],['b3','5','b7','9'],{drop2:1,rot:1}),c(7,4,'{R}7(13)',[],['3','13','b7','9'],{drop2:1,rot:1}),c(0,0,'{R}maj7(9)',[],['3','5','7','9'],{drop2:1,rot:1})]}
+  ]},
+{ id:'bossa', title:'Voicings de bossa nova', tags:['MPB','Bossa','Samba-canção'], level:'Intermediário',
+  what:'ME espaçada (fundamental com 5ª ou 7ª) e MD com 3 notas de cor: 9ª no menor, 13ª ou b13 no dominante, 6/9 no maior. É o piano de Jobim e João Donato.',
+  rules:['ME no registro grave, aberta em 5ª ou 7ª.','MD sem fundamental, com a tensão característica sempre presente.','Dominante para maior: 9 e 13. Dominante para menor: b9 e b13.','I–bIII°–ii–V é uma fórmula clássica de samba-canção.'],
+  ear:'Toque C6/9 em 4ªs (E A D): é o acorde final de mil bossas.',
+  ex:[
+    { t:'ii–V–I bossa', how:'ME espaçada, MD em 3 notas.', bpm:'Bossa 120 bpm, 2 compassos cada', ch:[
+      c(2,1,'{R}m7(9)',['R','b7'],['b3','5','9'],{rot:1}),c(7,4,'{R}7(9,13)',['R','b7'],['3','13','9']),c(0,0,'{R}6(9)',['R','5'],['3','6','9'])]},
+    { t:'ii–V–i menor bossa', how:'b9 e b13 no dominante; o menor chega com 6ª e 9ª.', bpm:'Bossa 120 bpm', ch:[
+      c(11,6,'{R}m7(b5,11)',['R','b7'],['b3','b5','11'],{rot:1}),c(4,2,'{R}7(b9,b13)',['R','b7'],['3','b13','b9'],{rot:1}),c(9,5,'{R}m6(9)',['R','5'],['b3','6','9'])]},
+    { t:'I–bIII°–ii–V–I (samba-canção)', how:'O diminuto liga o I ao ii por baixo cromático.', bpm:'Samba-canção 80 bpm', ch:[
+      c(0,0,'{R}maj7(9)',['R','7'],['3','5','9'],{rot:1}),c(3,2,'{R}°7',['R'],['b3','b5','bb7'],{rot:1}),c(2,1,'{R}m7(9)',['R','b7'],['b3','5','9'],{rot:1}),
+      c(7,4,'{R}7(9,13)',['R','b7'],['3','13','9']),c(0,0,'{R}6(9)',['R','5'],['3','6','9'])]}
+  ]}
+];
+
+function lessonChords(ex, tonic){
+  if(ex.gen==='dorian'){
+    const out=[]; for(let i=0;i<=7;i++){ const k=i%7; out.push(c(2,1,`{R}m7 · pilha ${k+1}`,['R','5'],[DOR[k],DOR[(k+3)%7],DOR[(k+6)%7]],{up:i>0?1:0})); }
+    return out;
+  }
+  return ex.ch;
+}
+function voiceLesson(ex, tonicName){
+  const tonic=parseName(tonicName); const specs=lessonChords(ex,tonic); const res=[]; let prev=null;
+  for(const sp of specs){
+    const root=tr(tonic,sp.se,sp.st);
+    const clean=d=>d.replace('+','');
+    const nameOf=d=>degNote(root,clean(d));
+    // ME
+    const lp=sp.lh.map(d=>pcOf(nameOf(d)));
+    const stackL=b=>{ const a=[b]; for(let i=1;i<lp.length;i++){ let x=a[i-1]+(sp.lh[i].endsWith('+')?12:1); while(mod(x,12)!==lp[i]) x++; a.push(x);} return a; };
+    let lh=[];
+    if(lp.length){ let best=null,bc=1e9; for(let m=36;m<=52;m++){ if(mod(m,12)!==lp[0]) continue; const a=stackL(m);
+      const top=a[a.length-1]; const cost=(prev&&prev.bass?Math.abs(m-prev.bass):Math.abs(m-43))+Math.max(0,top-55)*2+Math.max(0,top-m-12)*1; if(cost<bc){bc=cost;best=a;} }
+      lh=best.map((m,i)=>({m,d:clean(sp.lh[i])})); }
+    // MD
+    let rh=[];
+    if(sp.rh.length){
+      let orders=[sp.rh];
+      if(sp.rot){ const s=sp.rh.slice().sort((a,b)=>DEG[a][1]%12-DEG[b][1]%12); orders=s.map((_,i)=>s.slice(i).concat(s.slice(0,i))); }
+      let bb=null,bcost=1e9; const lhTop0=lh.length?lh[lh.length-1].m:0;
+      for(const ord of orders){ const p=ord.map(d=>pcOf(nameOf(d)));
+        for(let s0=50;s0<=79;s0++){ if(mod(s0,12)!==p[0]) continue;
+          let a=[s0]; for(let i=1;i<p.length;i++){ let x=a[i-1]+1; while(mod(x,12)!==p[i]) x++; a.push(x); }
+          let notes=a.map((m,i)=>({m,d:ord[i]})), extra=[];
+          if(sp.drop2 && notes.length>=4){ const k=notes.length-2; extra=[{m:notes[k].m-12,d:notes[k].d}]; notes=notes.filter((_,i)=>i!==k); }
+          const ms=notes.map(n=>n.m), top=Math.max(...ms), bot=Math.min(...ms), mean=ms.reduce((x,y)=>x+y,0)/ms.length;
+          const lhTop=Math.max(lhTop0,...extra.map(e=>e.m));
+          let cost=0; if(bot<=lhTop) cost+=1000; if(extra.length&&lh.length&&extra[0].m<=lh[0].m) cost+=1000; if(extra.length&&extra[0].m<48) cost+=(48-extra[0].m)*4;
+          if(top-bot>12) cost+=(top-bot-12)*6; if(bot<53) cost+=(53-bot)*4;
+          if(prev&&prev.rh.length){
+            if(sp.up){ if(a[0]<=prev.first) cost+=500; cost+=Math.abs(a[0]-prev.first)*2; }
+            else cost+=moveCost(prev.rh,ms)+Math.abs(mean-66)*0.4;
+            cost+=Math.max(0,top-81)*3;
+          } else cost+=Math.abs(mean-66);
+          if(cost<bcost){bcost=cost;bb={notes,extra,first:a[0]};}
+        } }
+      rh=bb.notes; if(bb.extra.length) lh=lh.concat(bb.extra).sort((x,y)=>x.m-y.m);
+      prev={bass:lh.length?lh[0].m:0, rh:rh.map(n=>n.m), first:bb.first};
+    } else prev={bass:lh.length?lh[0].m:0, rh:[], first:0};
+    const mk=n=>{ let nm=nameOf(n.d); if(Math.abs(nm.acc)>=2) nm=simple(nm); return {midi:n.m, deg:n.d, label:disp(nm)+octOf(nm,n.m)}; };
+    const sym=sp.sym.replace(/\{([^}]+)\}/g,(_,d)=>disp(simple(degNote(root,d))));
+    res.push({sym, fn:'', lh:lh.map(mk), rh:rh.map(mk)});
+  }
+  return res;
+}
+
+/* ===== Dicionário de acordes: cada voicing é definido por graus e transposto por regra ===== */
+const v = (name, style, sym, lh, rh, use, o={}) => ({name, style, sym, lh, rh, use, o});
+const DICT = [
+/* ---------- MAIORES ---------- */
+{ id:'maj7', fam:'Maior', name:'maj7(9)', title:'Maior com 7ª maior', formula:['R','3','5','7','9'], scale:'Jônio (ou lídio com #11)',
+  use:'Tônica (I) e IV. Repouso, cor clara.', can:'9, 13 (6) e #11. Evite a 11 natural (4ª) junto da 3ª.',
+  vs:[
+  v('Básica fechada','Básica','{R}maj7',['R'],['R','3','5','7'],'Estudo, pop simples, quando a melodia está acima.',{rot:1}),
+  v('Rootless A (da 3ª)','Jazz','{R}maj7(9)',['R'],['3','5','7','9'],'Comping de jazz. Forma A: começa na 3ª.'),
+  v('Rootless B (da 7ª)','Jazz','{R}maj7(9)',['R'],['7','9','3','5'],'Alterna com a forma A no ii–V–I.'),
+  v('Quartal (7, 3, 13)','Jazz modal / Gospel','{R}maj7(13)',['R','5'],['7','3','13'],'Som aberto e moderno; 4ªs puras na MD.'),
+  v('Cluster neo-soul','Neo-soul','{R}maj7(9,13)',['R','5'],['7','9','3','13'],'Baladas R&B; 2ª entre 7 e 9 dá o brilho.',{rot:1}),
+  v('Bossa (ME com 7ª)','MPB / bossa','{R}maj7(9)',['R','7'],['3','5','9'],'Bossa e samba-canção; ME aberta.',{rot:1})]},
+{ id:'69', fam:'Maior', name:'6(9)', title:'Maior com 6ª e 9ª', formula:['R','3','5','6','9'], scale:'Pentatônica maior / jônio',
+  use:'Acorde final, tônica de bossa e de gospel. Mais estável que o maj7.', can:'Pode somar 7 ou #11. Sem trítono, por isso não pede resolução.',
+  vs:[
+  v('Quartal clássico (3, 6, 9)','MPB / Jazz','{R}6(9)',['R','5'],['3','6','9'],'O final de bossa por excelência.'),
+  v('Quartal invertido (6, 9, 5)','Jazz / Gospel','{R}6(9)',['R'],['6','9','5'],'Voz de cima na 5ª; soa como pilha de 4ªs.'),
+  v('Pentatônico em bloco','Gospel','{R}6(9)',['R','R+'],['3','5','6','9'],'Bloco cheio com oitava na ME.',{rot:1}),
+  v('Básica com 6ª','Básica','{R}6',['R'],['R','3','5','6'],'Pop, choro, samba antigo.',{rot:1})]},
+{ id:'maj711', fam:'Maior', name:'maj7(#11)', title:'Maior lídio', formula:['R','3','5','7','#11'], scale:'Lídio',
+  use:'IV maior, bII maior (Jobim), finais "abertos" e modulações.', can:'9, #11 e 13. Nunca a 11 natural.',
+  vs:[
+  v('Cluster de tons (9, 3, #11)','MPB / bossa','{R}maj7(9,#11)',['R','7'],['9','3','#11'],'Cor de Jobim e Ivan Lins.',{rot:1}),
+  v('Tríade II sobre maj7','Jazz','{R}maj7(9,#11,13)',['R','7'],['9','#11','13'],'Estrutura superior: tríade maior um tom acima da fundamental.'),
+  v('Bloco lídio','Gospel / Neo-soul','{R}maj7(#11)',['R','5'],['7','3','#11','5'],'Pad aberto para finais e intros.',{rot:1})]},
+
+/* ---------- MENORES ---------- */
+{ id:'m7', fam:'Menor', name:'m7(9)', title:'Menor com 7ª', formula:['R','b3','5','b7','9','11'], scale:'Dórico (ii) ou eólio (vi)',
+  use:'ii do ii–V, vi, iii. Base de groove em soul e neo-soul.', can:'9 e 11 sempre; 13 só no dórico (ii). Evite b9.',
+  vs:[
+  v('Básica fechada','Básica','{R}m7',['R'],['R','b3','5','b7'],'Pop e estudo.',{rot:1}),
+  v('Rootless A','Jazz','{R}m7(9)',['R'],['b3','5','b7','9'],'Comping no ii do ii–V.'),
+  v('Rootless B','Jazz','{R}m7(9)',['R'],['b7','9','b3','5'],'Par da forma A.'),
+  v('Quartal m11 (11, b7, b3)','Jazz modal / Gospel','{R}m11',['R'],['11','b7','b3'],'Som aberto; uma pilha serve para 4 acordes.'),
+  v('So What','Jazz modal','{R}m7 (So What)',['R','9+','5'],['R','11','13'],'Dórico de Miles Davis e Bill Evans; as duas mãos em 4ªs.'),
+  v('Cluster m11','Neo-soul','{R}m11',['R','b7'],['9','b3','11','5'],'A 9ª encostada na b3 dá o brilho neo-soul.')]},
+{ id:'m69', fam:'Menor', name:'m6(9)', title:'Menor com 6ª e 9ª', formula:['R','b3','5','6','9'], scale:'Menor melódica / dórico',
+  use:'i menor como tônica (bossa, samba-canção, tango).', can:'9 e 7 maior. A 6ª maior é a cor; evite b6 junto.',
+  vs:[
+  v('Bossa (b3, 6, 9)','MPB / bossa','{R}m6(9)',['R','5'],['b3','6','9'],'O menor de Jobim.'),
+  v('Rootless','Jazz','{R}m6(9)',['R'],['b3','5','6','9'],'Comping em tônica menor.',{rot:1}),
+  v('Básica m6','Básica','{R}m6',['R'],['R','b3','5','6'],'Choro, tango, standards antigos.',{rot:1})]},
+{ id:'mmaj7', fam:'Menor', name:'m(maj7)', title:'Menor com 7ª maior', formula:['R','b3','5','7','9'], scale:'Menor melódica / harmônica',
+  use:'Tônica menor dramática, clichê de linha descendente (m, m(maj7), m7, m6).', can:'9 e 11. É uma cor de tônica, não de ii.',
+  vs:[
+  v('Rootless (b3, 5, 7, 9)','Jazz','{R}m(maj7)(9)',['R'],['b3','5','7','9'],'Som de trilha de suspense.'),
+  v('Bossa (ME com 5ª)','MPB','{R}m(maj7)(9)',['R','5'],['7','9','b3'],'Final menor sofisticado.',{rot:1}),
+  v('Básica','Básica','{R}m(maj7)',['R'],['R','b3','5','7'],'Linha cromática interna.',{rot:1})]},
+
+/* ---------- DOMINANTES NATURAIS ---------- */
+{ id:'7', fam:'Dominante', name:'7(9,13)', title:'Dominante com 9ª e 13ª', formula:['R','3','5','b7','9','13'], scale:'Mixolídio',
+  use:'V7 resolvendo em acorde maior. Blues, funk, soul.', can:'9, 13 e #11. Evite a 11 natural com a 3ª.', res:'maj',
+  vs:[
+  v('Básica fechada','Básica','{R}7',['R'],['R','3','5','b7'],'Pop, estudo.',{rot:1}),
+  v('Rootless A (3, 13, b7, 9)','Jazz','{R}7(9,13)',['R'],['3','13','b7','9'],'O dominante mais usado no jazz.'),
+  v('Rootless B (b7, 9, 3, 13)','Jazz','{R}7(9,13)',['R'],['b7','9','3','13'],'Par da forma A.'),
+  v('Quartal (3, 13, 9)','Jazz / MPB','{R}7(9,13)',['R','b7'],['3','13','9'],'Duas 4ªs na MD sobre o shell.'),
+  v('Gospel em bloco','Gospel / Soul','{R}7(9,13)',['R','R+'],['b7','9','3','13'],'ME em oitavas; som de órgão.',{rot:1})]},
+{ id:'7sus', fam:'Dominante', name:'7sus4', title:'Dominante suspenso', formula:['R','4','5','b7','9','13'], scale:'Mixolídio (sem 3ª)',
+  use:'V antes do V7, vamp modal, neo-soul.', can:'9 e 13. Pode resolver o sus4 na 3ª ou ir direto ao I.', res:'maj',
+  vs:[
+  v('IV/V (tríade do bVII)','Gospel','{b7}/{R}',['R','R+'],['b7','9','4'],'O "IV sobre V" do gospel = 9sus4.',{rot:1}),
+  v('Quartal puro (5, R, 4)','Jazz modal / Neo-soul','{R}7sus4',['R','b7'],['5','R','4'],'4ªs puras; som de McCoy Tyner.'),
+  v('13sus (4, 9, 13)','Neo-soul / Jazz','{R}7sus4(9,13)',['R','b7'],['4','9','13'],'Tríade menor do ii sobre o baixo do V.',{rot:1}),
+  v('Básica','Básica','{R}7sus4',['R'],['R','4','5','b7'],'Pop e rock.',{rot:1})]},
+
+/* ---------- DOMINANTES ALTERADOS ---------- */
+{ id:'7b9', fam:'Dominante alterado', name:'7(b9)', title:'Dominante com 9ª menor', formula:['R','3','5','b7','b9'], scale:'Menor harmônica 5º modo (mixolídio b9 b13)',
+  use:'V7 resolvendo em menor. Choro, samba, standards.', can:'b9 com b13 (para menor) ou b9 com 13 (escala diminuta). Evite 9 natural junto.', res:'min',
+  vs:[
+  v('Diminuto sobre o baixo','Básica / Choro','{R}7(b9)',['R'],['3','5','b7','b9'],'As 4 notas da MD formam um °7: truque mais simples.'),
+  v('Rootless B (b7, b9, 3, 5)','Jazz','{R}7(b9)',['R'],['b7','b9','3','5'],'Comping no V do ii–V menor.'),
+  v('b9 na voz de cima','MPB / Samba','{R}7(b9)',['R','5'],['3','b7','b9'],'A b9 canta e desce meio tom para a 5ª do alvo.')]},
+{ id:'7b9b13', fam:'Dominante alterado', name:'7(b9,b13)', title:'Dominante para menor', formula:['R','3','b7','b9','b13'], scale:'Mixolídio b9 b13 (5º modo da menor harmônica)',
+  use:'V7 do ii–V–i menor. O som "triste" antes do menor.', can:'b9 e b13. A 5ª justa sai para dar lugar à b13.', res:'min',
+  vs:[
+  v('Rootless A (3, b13, b7, b9)','Jazz','{R}7(b9,b13)',['R'],['3','b13','b7','b9'],'Clássico do jazz em menor.'),
+  v('Rootless B (b7, b9, 3, b13)','Jazz','{R}7(b9,b13)',['R'],['b7','b9','3','b13'],'Par da forma A.'),
+  v('Bossa (3, b13, b9)','MPB / bossa','{R}7(b9,b13)',['R','b7'],['3','b13','b9'],'Ivan Lins e Jobim; 3 notas na MD.',{rot:1}),
+  v('b13 no topo','MPB / Samba-canção','{R}7(b9,b13)',['R','b7'],['b9','3','b13'],'A b13 no topo é nota comum: vira a b3 do alvo menor.')]},
+{ id:'7s9', fam:'Dominante alterado', name:'7(#9)', title:'Dominante com 9ª aumentada', formula:['R','3','5','b7','#9'], scale:'Alterada ou diminuta (blues)',
+  use:'Blues, funk, rock, gospel. Também V7 para menor.', can:'#9 com b13 (alterado) ou #9 com 13 (diminuta).', res:'min',
+  vs:[
+  v('"Hendrix" (3, b7, #9)','Blues / Funk / Soul','{R}7(#9)',['R'],['3','b7','#9'],'O acorde do funk e do blues-rock.'),
+  v('Rootless (b7, #9, 3, 5)','Jazz','{R}7(#9)',['R'],['b7','#9','3','5'],'#9 encostada na 3ª: atrito de blues.'),
+  v('Gospel com oitava','Gospel','{R}7(#9)',['R','R+'],['3','5','b7','#9'],'Bloco de órgão com ME em oitavas.',{rot:1})]},
+{ id:'7alt', fam:'Dominante alterado', name:'7alt (#9, b13)', title:'Escala alterada completa', formula:['R','3','b7','b9','#9','#11','b13'], scale:'Alterada (7º modo da menor melódica)',
+  use:'O dominante mais tenso; resolve bem em menor e em maior.', can:'Todas as alteradas: b9, #9, #11, b13. A 5ª justa e a 9ª natural saem.', res:'min',
+  vs:[
+  v('Tríade bVI sobre o shell','Jazz / Gospel','{R}7(#9,b13)',['R','b7'],['3','b13','R','#9'],'Estrutura superior: tríade maior na b13 (b13, R, #9).'),
+  v('Rootless 3, b13, #9','Jazz','{R}7(#9,b13)',['R','b7'],['3','b13','#9'],'As três notas que definem o alterado, com fundamental e 7ª na ME.'),
+  v('Tríade bV (#11, b7, b9)','Jazz','{R}7(b9,#11)',['R','3+'],['#11','b7','b9'],'Tríade maior no trítono sobre fundamental e 3ª (10ª).'),
+  v('Cluster alterado','Gospel / Neo-soul','{R}7(b9,#9,b13)',['R','b7'],['b9','#9','3','b13'],'Bloco denso de igreja antes do I.')]},
+{ id:'7s11', fam:'Dominante alterado', name:'7(#11)', title:'Lídio dominante', formula:['R','3','5','b7','9','#11','13'], scale:'Lídio b7 (4º modo da menor melódica)',
+  use:'SubV7 (bII7), IV7 do blues, bVII7 backdoor.', can:'9, #11 e 13. A #11 substitui a 11 natural.', res:'sub',
+  vs:[
+  v('Tríade II sobre o shell','Jazz / Gospel','{R}7(9,#11,13)',['R','b7'],['3','#11','13','9'],'Estrutura superior: tríade maior um tom acima.'),
+  v('Rootless (b7, 9, 3, #11)','Jazz','{R}7(9,#11)',['R'],['b7','9','3','#11'],'Comping de subV.'),
+  v('Cluster de tons (9, 3, #11)','MPB / bossa','{R}7(9,#11)',['R','b7'],['9','3','#11'],'Som de escala de tons inteiros.',{rot:1})]},
+{ id:'7b913', fam:'Dominante alterado', name:'7(b9,13)', title:'Dominante diminuto', formula:['R','3','5','b7','b9','#9','13'], scale:'Diminuta semitom/tom',
+  use:'V7 resolvendo em maior com mais tensão; muito usado em gospel e bebop.', can:'b9, #9, #11 e 13. Nunca b13 junto da 13.', res:'maj',
+  vs:[
+  v('Rootless (3, 13, b7, b9)','Jazz','{R}7(b9,13)',['R'],['3','13','b7','b9'],'Voicing típico de Wynton Kelly e Red Garland.'),
+  v('Tríade VI sobre o shell','Jazz / Gospel','{R}7(b9,13)',['R','b7'],['13','b9','3'],'Estrutura superior: tríade maior na 13ª.'),
+  v('Gospel (b9, 3, 13, b7)','Gospel','{R}7(b9,13)',['R','R+'],['b9','3','13','b7'],'Bloco com ME em oitava.')]},
+{ id:'7s5', fam:'Dominante alterado', name:'7(#5) / 9(#5)', title:'Dominante aumentado', formula:['R','3','#5','b7','9'], scale:'Tons inteiros',
+  use:'V7 com a 5ª subindo para a 3ª do alvo. Som de sonho, Stevie Wonder, Debussy.', can:'9 e #11 (tons inteiros). Sem 5ª justa.', res:'maj',
+  vs:[
+  v('Rootless (b7, 9, 3, #5)','Jazz / Soul','{R}9(#5)',['R'],['b7','9','3','#5'],'Tons inteiros fechados.'),
+  v('Básica aumentada','Básica','{R}7(#5)',['R'],['R','3','#5','b7'],'Pop e baladas antigas.',{rot:1}),
+  v('Tons inteiros (9, 3, #5)','Neo-soul / MPB','{R}9(#5)',['R','b7'],['9','3','#5'],'Cluster de tons inteiros.',{rot:1})]},
+
+/* ---------- MEIO-DIMINUTOS E DIMINUTOS ---------- */
+{ id:'m7b5', fam:'Diminuto', name:'m7(b5)', title:'Meio-diminuto', formula:['R','b3','b5','b7','9','11'], scale:'Lócrio (ou lócrio #2 com 9 natural)',
+  use:'ii do ii–V menor; vii do maior.', can:'11 sempre; 9 natural com cuidado (lócrio #2). Evite b9.',
+  vs:[
+  v('Básica','Básica','{R}m7(b5)',['R'],['R','b3','b5','b7'],'Estudo e pop.',{rot:1}),
+  v('Rootless (b3, b5, b7, R)','Jazz','{R}m7(b5)',['R'],['b3','b5','b7','R'],'Comping de ii menor.',{rot:1}),
+  v('Com 11 (b3, b5, 11)','MPB / Jazz','{R}m7(b5,11)',['R','b7'],['b3','b5','11'],'Cor de bossa em menor.',{rot:1}),
+  v('Com 9 (b3, b5, b7, 9)','Jazz moderno','{R}m7(b5,9)',['R'],['b3','b5','b7','9'],'Lócrio #2: som mais escuro e moderno.')]},
+{ id:'dim7', fam:'Diminuto', name:'°7', title:'Diminuto (dominante sem fundamental)', formula:['R','b3','b5','bb7'], scale:'Diminuta tom/semitom',
+  use:'Passagem (#°, bII°) e substituto do V7(b9): o °7 sobre a 3ª do V é o próprio V7(b9) sem fundamental.', can:'Tensões a um tom acima de cada nota (9, 11, b13, 7).', res:'dim',
+  vs:[
+  v('Básica','Básica / Choro','{R}°7',['R'],['R','b3','b5','bb7'],'Passagem e choro.',{rot:1}),
+  v('Com b13 (b3, b5, b13, bb7)','MPB / bossa','{R}°7(b13)',['R'],['b3','b5','b13','bb7'],'Diminuto de Jobim: a b13 é nota do acorde seguinte.',{rot:1}),
+  v('Com 9 no topo','Jazz','{R}°7(9)',['R'],['b3','b5','bb7','9'],'Tensão de tom acima, som mais aberto.')]}
+];
+const DFAMS = ['Maior','Menor','Dominante','Dominante alterado','Diminuto'];
+function dictVoicing(entry, vi, rootName){ const x=entry.vs[vi]; return voiceLesson({ch:[c(0,0,x.sym,x.lh,x.rh,x.o)]}, rootName)[0]; }
+function dictResolve(entry, vi, rootName){
+  const x=entry.vs[vi]; const first=c(0,0,x.sym,x.lh,x.rh,x.o); let tgt;
+  if(entry.res==='min') tgt=c(5,3,'{R}m7(9)',['R'],['b3','5','b7','9'],{rot:1});
+  else if(entry.res==='maj') tgt=c(5,3,'{R}maj7(9)',['R'],['3','5','7','9'],{rot:1});
+  else if(entry.res==='sub') tgt=c(-1,-1,'{R}maj7(9)',['R'],['3','5','7','9'],{rot:1});
+  else if(entry.res==='dim') tgt=c(1,1,'{R}maj7(9)',['R'],['3','5','7','9'],{rot:1});
+  else return null;
+  return voiceLesson({ch:[first,tgt]}, rootName);
+}
+
+</script>
+
+<section class="dock" aria-label="Teclado mestre">
+  <div class="dk-in">
+    <div class="dk-row">
+      <div class="dk-act"><span class="dk-lab">Ativo:</span><b id="dk-sym">Toque um acorde</b><span id="dk-fn" class="dk-fn"></span></div>
+      <div class="dk-leg"><span><i class="sq lh"></i>Mão Esq.</span><span><i class="sq rh"></i>Mão Dir.</span></div>
+      <div class="dk-ctl">
+        <button type="button" id="dk-play" class="dk-btn amber">▶ Ouvir</button>
+        <label class="dk-box">Timbre: <select id="dk-timbre"><option value="piano">Piano</option><option value="pianopad">Piano + Pad</option><option value="rhodes">Rhodes</option><option value="pad">Warm Pad</option></select></label>
+        <label class="dk-box">BPM <input id="dk-bpm" type="range" min="40" max="200" value="76"><b id="dk-bpmv" class="mono">76</b></label>
+        <label class="dk-box" aria-label="Volume"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/></svg><input id="dk-vol" class="vol" type="range" min="0" max="100" value="80"></label>
+        <button type="button" id="dk-min" class="dk-btn" aria-expanded="true" aria-label="Recolher ou expandir o teclado"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
+    </div>
+    <div data-drum-slot data-bpm="dk-bpm"></div>
+    <div id="dk-deg" class="dk-deg"></div>
+    <div id="dk-kb" class="dk-kb"></div>
+  </div>
+</section>
+<script>
+(function(){
+const KEYS=['C','C#','Db','D','D#','Eb','E','F','F#','Gb','G','G#','Ab','A','A#','Bb','B'];
+const $=id=>document.getElementById(id);
+for(const id of ['key','target']) $(id).innerHTML=KEYS.map(k=>`<option value="${k}">${k}</option>`).join('');
+let dock={timbre:'pianopad',bpm:76,vol:0.8,min:false,cur:null}; try{ const sv=localStorage.getItem('caminhos-dock'); if(sv) Object.assign(dock,JSON.parse(sv)); else if(innerWidth<700) dock.min=true; }catch(e){}
+let st={key:'E',mode:'maj',target:'C#',q:'min',style:'auto',start:true,tempo:'1.15',cats:[]};
+try{ const s=JSON.parse(localStorage.getItem('caminhos-v1')||'null'); if(s) st=Object.assign(st,s); }catch(e){}
+for(const id of ['key','mode','target','q','style']) $(id).value=st[id];
+$('start').checked=st.start;
+const save=()=>{ try{ localStorage.setItem('caminhos-v1',JSON.stringify(st)); }catch(e){} };
+
+$('cats').innerHTML = `<button type="button" class="chip" data-c="">Todos</button>` + CATS.map(([id,n])=>`<button type="button" class="chip" data-c="${id}">${n}</button>`).join('');
+$('cats').addEventListener('click',e=>{ const b=e.target.closest('.chip'); if(!b) return; const c=b.dataset.c;
+  if(!c) st.cats=[]; else st.cats = st.cats.includes(c)? st.cats.filter(x=>x!==c) : st.cats.concat(c);
+  save(); render(); });
+document.getElementById('f').addEventListener('change',()=>{
+  for(const id of ['key','mode','target','q','style']) st[id]=$(id).value; st.start=$('start').checked; save(); render(); });
+
+/* ---- teclado SVG ---- */
+const isBlack=m=>[1,3,6,8,10].includes(((m%12)+12)%12);
+function keyboard(chord, lo, hi){
+  const W=20,H=92,BW=12,BH=57; const whites=[]; for(let m=lo;m<=hi;m++) if(!isBlack(m)) whites.push(m);
+  const xw={}; whites.forEach((m,i)=>xw[m]=i*W);
+  const width=whites.length*W; let s=`<svg class="kb" viewBox="-1 -1 ${width+2} ${H+16}" role="img" aria-label="Teclado de ${chord.sym}">`;
+  for(const m of whites){ s+=`<rect class="w" x="${xw[m]}" y="0" width="${W}" height="${H}" rx="2"/>`;
+    if(m%12===0){ const o=m/12-1; s+=`<text class="oct${o===4?' c4':''}" x="${xw[m]+W/2}" y="${H+11}">C${o}</text>`; } }
+  const bx=m=>xw[m-1]+W-BW/2;
+  for(let m=lo;m<=hi;m++) if(isBlack(m) && xw[m-1]!==undefined) s+=`<rect class="b" x="${bx(m)}" y="0" width="${BW}" height="${BH}" rx="1.5"/>`;
+  const dot=(n,cls)=>{ const b=isBlack(n.midi); const cx=b? bx(n.midi)+BW/2 : xw[n.midi]+W/2; const cy=b? BH-11 : H-13; const r=b?7.6:8.6;
+    const fs = n.deg.length>=3 ? 6.6 : n.deg.length===2 ? 7.6 : 9;
+    return `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}"/><text class="dl" x="${cx}" y="${cy+0.5}" font-size="${fs}">${n.deg}</text>`; };
+  for(const n of chord.lh) s+=dot(n,'lhd'); for(const n of chord.rh) s+=dot(n,'rhd');
+  return s+'</svg>';
+}
+function fingLH(n){ const k=n.length; if(k===1) return '5'; if(k===2) return (n[1].midi-n[0].midi>12)?'5-1 (abra a mão ou arpeje)':'5-1'; return '5-2-1'; }
+function fingRH(n){ const k=n.length, sp=n[k-1].midi-n[0].midi;
+  if(k===2) return sp>7?'1-5':'1-3'; if(k===3) return sp<=4?'1-2-3':sp<=7?'1-2-4':'1-3-5';
+  if(k===4) return sp<=5?'1-2-3-4':sp<=9?'1-2-3-5':'1-2-4-5'; return '1-2-3-4-5'; }
+function nl(arr){ return arr.map(n=>`<span>${n.label}<small>${n.deg}</small></span>`).join(''); }
+function vlText(a,b){
+  const parts=[]; const used=new Set();
+  for(const n of b.rh){ let best=null,bd=99; for(const o of a.rh){ const d=n.midi-o.midi; if(Math.abs(d)<Math.abs(bd)){bd=d;best=o;} }
+    if(!best) continue;
+    if(bd===0) parts.push(`fica ${n.label}`); else if(Math.abs(bd)<=2) parts.push(`${best.label}→${n.label} (${bd>0?'+':''}${bd})`); else parts.push(`${n.label} (salto ${bd>0?'+':''}${bd})`); }
+  const bassMv=b.lh[0].midi-a.lh[0].midi;
+  return `<b>Condução MD:</b> ${parts.join(' · ')}<br><b>Baixo:</b> ${a.lh[0].label} → ${b.lh[0].label} (${bassMv>0?'+':''}${bassMv} st)`;
+}
+
+/* ---- som (Web Audio) ---- */
+let ac=null, master=null;
+function actx(){ if(!ac){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; ac=new C(); master=ac.createGain(); master.gain.value=dock.vol;
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=4200; master.connect(lp); lp.connect(ac.destination); }
+  if(ac.state==='suspended') ac.resume(); return ac; }
+function note(midi,t,dur,vel){
+  if(window.Som&&Som.ok){ Som.play(midi, t-ac.currentTime, dur, 40+vel*400); return; }
+  const tb=dock.timbre;
+  if(tb==='rhodes'){ rhodes(midi,t,dur,vel); return; }
+  if(tb==='pad'){ pad(midi,t,dur,vel*1.1); return; }
+  if(tb==='pianopad'){ pad(midi,t,dur,vel*0.55); }
+  piano(midi,t,dur,vel); }
+function rhodes(midi,t,dur,vel){ const f=440*Math.pow(2,(midi-69)/12); const g=ac.createGain(); g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vel*1.1,t+0.01); g.gain.exponentialRampToValueAtTime(vel*0.5,t+0.7); g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.3);
+  const o1=ac.createOscillator(); o1.type='sine'; o1.frequency.value=f;
+  const bell=ac.createOscillator(); bell.type='sine'; bell.frequency.value=f*7.02; const gb=ac.createGain(); gb.gain.setValueAtTime(vel*0.25,t); gb.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
+  const trem=ac.createOscillator(); trem.frequency.value=4.6; const gt=ac.createGain(); gt.gain.value=0.18; const amp=ac.createGain(); amp.gain.value=0.82;
+  trem.connect(gt); gt.connect(amp.gain); o1.connect(g); g.connect(amp); bell.connect(gb); gb.connect(master); amp.connect(master);
+  for(const o of [o1,bell,trem]){ o.start(t); o.stop(t+dur+0.4); } }
+function pad(midi,t,dur,vel){ const f=440*Math.pow(2,(midi-69)/12); const g=ac.createGain(); g.gain.setValueAtTime(0.0001,t);
+  g.gain.linearRampToValueAtTime(vel*0.6,t+0.35); g.gain.setValueAtTime(vel*0.6,t+Math.max(0.36,dur-0.1)); g.gain.linearRampToValueAtTime(0.0001,t+dur+0.6);
+  const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=1400;
+  const os=[-6,6].map(dt=>{ const o=ac.createOscillator(); o.type='sawtooth'; o.frequency.value=f; o.detune.value=dt; o.connect(lp); return o; });
+  const gs=ac.createGain(); gs.gain.value=0.5; lp.connect(gs); gs.connect(g); g.connect(master);
+  for(const o of os){ o.start(t); o.stop(t+dur+0.7); } }
+function piano(midi,t,dur,vel){ const f=440*Math.pow(2,(midi-69)/12); const g=ac.createGain(); g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vel,t+0.008); g.gain.exponentialRampToValueAtTime(vel*0.35,t+0.5); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  const o1=ac.createOscillator(); o1.type='sine'; o1.frequency.value=f;
+  const o2=ac.createOscillator(); o2.type='triangle'; o2.frequency.value=f*2.001; const g2=ac.createGain(); g2.gain.value=0.18;
+  const o3=ac.createOscillator(); o3.type='sine'; o3.frequency.value=f*3; const g3=ac.createGain(); g3.gain.setValueAtTime(0.12,t); g3.gain.exponentialRampToValueAtTime(0.001,t+0.25);
+  o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g); g.connect(master);
+  for(const o of [o1,o2,o3]){ o.start(t); o.stop(t+dur+0.05); } }
+function playChord(ch,t,dur){ const all=ch.lh.concat(ch.rh); const v=0.22/Math.sqrt(all.length);
+  ch.lh.forEach((n,i)=>note(n.midi,t+i*0.012,dur,v*1.1)); ch.rh.forEach((n,i)=>note(n.midi,t+0.03+i*0.012,dur,v)); }
+let timers=[];
+function playSeq(els, chords){ const a=actx(); if(!a) return; timers.forEach(clearTimeout); timers=[]; document.querySelectorAll('.chord.playing').forEach(e=>e.classList.remove('playing'));
+  const step=120/dock.bpm; const t0=a.currentTime+0.05; dock.last={els,chords};
+  chords.forEach((c,i)=>{ const last=i===chords.length-1; playChord(c,t0+i*step,last?step*2.2:step*1.05);
+    timers.push(setTimeout(()=>{ els.forEach(e=>e.classList.remove('playing')); els[i]&&els[i].classList.add('playing'); showDock(c, els[i]); }, i*step*1000+50)); });
+  timers.push(setTimeout(()=>els.forEach(e=>e.classList.remove('playing')), (chords.length+1)*step*1000)); }
+
+/* ---- render ---- */
+let DATA=null;
+function render(){
+  document.querySelectorAll('#cats .chip').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.c? st.cats.includes(b.dataset.c) : st.cats.length===0)));
+  DATA=buildAll({key:st.key,mode:st.mode,target:st.target,q:st.q,style:st.style,start:st.start});
+  const modeName=st.mode==='min'?'menor':'maior';
+  $('sum').innerHTML=`<div class="big">${DATA.tn}</div><div class="meta"><div><b>${DATA.TR}</b> de ${st.key} ${modeName}${DATA.TR.match(/^[#b]/)?' (fora do campo harmônico)':''}</div>
+    <div class="tones">${DATA.tones.map(t=>`${t.name} <small style="color:var(--muted)">${t.deg}</small>`).join('&nbsp;&nbsp; ')}</div></div>`;
+  const list=DATA.paths.filter(p=>!st.cats.length||st.cats.includes(p.cat));
+  const catName=Object.fromEntries(CATS);
+  $('paths').innerHTML = list.length? list.map((p,pi)=>{
+    const all=p.chords.flatMap(c=>c.lh.concat(c.rh).map(n=>n.midi));
+    let lo=Math.min(...all)-2, hi=Math.max(...all)+2; while(isBlack(lo)) lo--; while(isBlack(hi)) hi++;
+    if(hi-lo<30){ hi=lo+30; while(isBlack(hi)) hi++; }
+    const prog=p.chords.map((c,i)=>`<span class="${c.target?'t':''}">${c.sym}</span>`).join('<span class="arr">→</span>');
+    const chords=p.chords.map((c,i)=>`
+      <div class="chord${c.target?' target':''}">
+        <div class="chord-top"><div><div class="sym">${c.sym}</div>
+          <div class="fn"><b>${c.fn}</b>${c.alias?` · ${c.alias}`:''} · ${c.keyRoman} em ${st.key}${c.start?'':`<span class="badge ${c.diatonic?'dia':'cro'}">${c.diatonic?'diatônico':'cromático'}</span>`}</div></div>
+          <button type="button" class="btn ghost" data-play="${pi}:${i}" aria-label="Ouvir ${c.sym}">▶ Ouvir</button></div>
+        ${keyboard(c,lo,hi)}
+        <div class="notes"><span class="hand lh">ME</span><span class="nl">${nl(c.lh)}</span><span class="hand rh">MD</span><span class="nl">${nl(c.rh)}</span></div>
+        <div class="fing">Dedilhado sugerido: ME ${fingLH(c.lh)} · MD ${fingRH(c.rh)}</div>
+        ${i>0?`<div class="vl">${vlText(p.chords[i-1],c)}</div>`:''}
+      </div>`).join('');
+    return `<article class="card" data-pi="${pi}">
+      <div class="card-head"><div><h2>${p.title}</h2><div class="tagrow"><span class="tag">${catName[p.cat]}</span><span class="tag">aberturas: ${STYLE_NAME[p.style]}</span></div></div>
+        <button type="button" class="btn" data-seq="${pi}">▶ Tocar caminho</button></div>
+      <div class="prog">${prog}</div>
+      <p class="why">${p.why}</p>
+      <div class="chords">${chords}</div></article>`; }).join('') : '<p class="empty">Nenhum caminho nesta categoria.</p>';
+  $('paths')._list=list;
+}
+$('paths').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const list=$('paths')._list;
+  if(b.dataset.seq!==undefined){ const pi=+b.dataset.seq; const card=b.closest('.card'); playSeq([...card.querySelectorAll('.chord')], list[pi].chords); }
+  else if(b.dataset.play){ const [pi,i]=b.dataset.play.split(':').map(Number); playSeq([b.closest('.chord')],[list[pi].chords[i]]); }
+});
+/* ---- Dicionário ---- */
+$('dkey').innerHTML=KEYS.map(k=>`<option value="${k}">${k}</option>`).join('');
+if(!st.dkey) st.dkey='C'; if(!st.dchord) st.dchord='7alt';
+function resName(E){ const r=parseName(st.dkey); const t = E.res==='min'?tr(r,5,3):E.res==='maj'?tr(r,5,3):E.res==='sub'?tr(r,-1,-1):E.res==='dim'?tr(r,1,1):null;
+  if(!t) return ''; return disp(simple(t))+(E.res==='min'?'m7(9)':'maj7(9)'); }
+function renderDict(){
+  $('dkey').value=st.dkey;
+  $('dindex').innerHTML=DFAMS.map(f=>`<div class="dfam"><div class="eyebrow">${f}</div><div class="chips">${DICT.filter(e=>e.fam===f).map(e=>
+    `<button type="button" class="chip mono" data-dchord="${e.id}" aria-pressed="${e.id===st.dchord}">${st.dkey}${e.name}</button>`).join('')}</div></div>`).join('');
+  const E=DICT.find(e=>e.id===st.dchord)||DICT[0]; const root=parseName(st.dkey);
+  const vs=E.vs.map((x,i)=>dictVoicing(E,i,st.dkey));
+  const all=vs.flatMap(c=>c.lh.concat(c.rh).map(n=>n.midi));
+  let lo=Math.min(...all)-2, hi=Math.max(...all)+2; while(isBlack(lo)) lo--; while(isBlack(hi)) hi++;
+  const rn=resName(E);
+  const formula=E.formula.map(d=>`<span><b>${disp(simple(degNote(root,d)))}</b><small>${d}</small></span>`).join('');
+  const table=`<div class="tw"><table><thead><tr><th>Abertura</th><th>Estilo</th><th>ME</th><th>MD</th></tr></thead><tbody>${E.vs.map((x,i)=>`<tr><td>${x.name}</td><td>${x.style}</td>
+    <td class="mono">${vs[i].lh.map(n=>`${n.label}<small> ${n.deg}</small>`).join(' ')}</td><td class="mono">${vs[i].rh.map(n=>`${n.label}<small> ${n.deg}</small>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>`;
+  const cards=E.vs.map((x,i)=>{ const c=vs[i]; return `<div class="chord">
+      <div class="chord-top"><div><div class="sym">${c.sym}</div><div class="fn"><b>${x.name}</b> · ${x.style}</div></div>
+        <div class="btns"><button type="button" class="btn ghost" data-dplay="${i}" aria-label="Ouvir ${c.sym}">▶ Ouvir</button>
+        ${rn?`<button type="button" class="btn ghost" data-dres="${i}" aria-label="Ouvir resolvendo">▶ Resolver em ${rn}</button>`:''}</div></div>
+      ${keyboard(c,lo,hi)}
+      <div class="notes">${c.lh.length?`<span class="hand lh">ME</span><span class="nl">${nl(c.lh)}</span>`:''}<span class="hand rh">MD</span><span class="nl">${nl(c.rh)}</span></div>
+      <div class="fing">Dedilhado: ME ${fingLH(c.lh)} · MD ${fingRH(c.rh)}</div>
+      <p class="why" style="margin:0">${x.use}</p></div>`; }).join('');
+  $('dentry').innerHTML=`<div class="summary"><div class="big">${st.dkey}${E.name}</div><div class="meta"><div><b>${E.title}</b> · ${E.fam}</div><div class="tones dform">${formula}</div></div></div>
+    <div class="lgrid">
+      <div class="lbox"><h4>Quando usar</h4><p>${E.use}</p><h4>Escala</h4><p>${E.scale}</p></div>
+      <div class="lbox"><h4>Tensões: pode e evite</h4><p>${E.can}</p>${rn?`<h4>Resolução</h4><p>O botão "Resolver" toca o voicing e depois ${rn}, conduzindo as vozes pelo caminho mais curto.</p>`:''}</div>
+    </div>
+    <h3 class="sec">Comparação das aberturas</h3>${table}
+    <h3 class="sec">${E.vs.length} voicings no teclado</h3><div class="chords">${cards}</div>`;
+  $('dentry')._E=E;
+}
+$('dindex').addEventListener('click',e=>{ const b=e.target.closest('[data-dchord]'); if(!b) return; st.dchord=b.dataset.dchord; save(); renderDict(); });
+$('dkey').addEventListener('change',()=>{ st.dkey=$('dkey').value; save(); renderDict(); });
+$('dentry').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; const E=$('dentry')._E;
+  if(b.dataset.dplay!==undefined) playSeq([b.closest('.chord')],[dictVoicing(E,+b.dataset.dplay,st.dkey)]);
+  else if(b.dataset.dres!==undefined){ const seq=dictResolve(E,+b.dataset.dres,st.dkey); if(seq) playSeq([b.closest('.chord')],seq); } });
+
+/* ---- Lições ---- */
+const CIRCLE=['C','F','Bb','Eb','Ab','Db','Gb','B','E','A','D','G'];
+const LKEYS=['C','Db','D','Eb','E','F','F#','Gb','G','Ab','A','Bb','B'];
+$('lkey').innerHTML=LKEYS.map(k=>`<option value="${k}">${k}</option>`).join('');
+if(!st.lkey) st.lkey='C'; if(!st.lesson) st.lesson='quartais';
+$('lkey').value=st.lkey;
+let prog={}; try{ prog=JSON.parse(localStorage.getItem('licoes-prog')||'{}')||{}; }catch(e){}
+const saveProg=()=>{ try{ localStorage.setItem('licoes-prog',JSON.stringify(prog)); }catch(e){} };
+const norm=k=>({'Db':'Db','C#':'Db','Gb':'Gb','F#':'Gb','A#':'Bb','D#':'Eb','G#':'Ab'}[k]||k);
+function lvl(a,b){
+  const out=[];
+  if(a.rh.length&&b.rh.length){ const parts=[]; for(const n of b.rh){ let best=null,bd=99; for(const o of a.rh){ const d=n.midi-o.midi; if(Math.abs(d)<Math.abs(bd)){bd=d;best=o;} }
+      if(bd===0) parts.push(`fica ${n.label}`); else if(Math.abs(bd)<=2) parts.push(`${best.label}→${n.label} (${bd>0?'+':''}${bd})`); else parts.push(`${n.label} (salto ${bd>0?'+':''}${bd})`); }
+    out.push(`<b>Condução MD:</b> ${parts.join(' · ')}`); }
+  if(a.lh.length&&b.lh.length){ const d=b.lh[0].midi-a.lh[0].midi; out.push(`<b>ME (nota mais grave):</b> ${a.lh[0].label} → ${b.lh[0].label} (${d>0?'+':''}${d} st)`); }
+  return out.join('<br>');
+}
+function renderLessons(){
+  $('lkey').value=st.lkey;
+  $('lindex').innerHTML=LESSONS.map((L,i)=>`<button type="button" class="lcard" data-lesson="${L.id}" aria-pressed="${L.id===st.lesson}">
+    <span class="lnum">${String(i+1).padStart(2,'0')}</span><span class="ltitle">${L.title}</span>
+    <span class="lmeta">${L.tags.join(' · ')} · ${L.ex.length} exercícios</span><span class="tag">${L.level}</span></button>`).join('');
+  const L=LESSONS.find(l=>l.id===st.lesson)||LESSONS[0];
+  const exHtml=L.ex.map((ex,ei)=>{
+    const ch=voiceLesson(ex,st.lkey);
+    const all=ch.flatMap(c=>c.lh.concat(c.rh).map(n=>n.midi));
+    let lo=Math.min(...all)-2, hi=Math.max(...all)+2; while(isBlack(lo)) lo--; while(isBlack(hi)) hi++; if(hi-lo<30){ hi=lo+30; while(isBlack(hi)) hi++; }
+    const done=(prog[L.id+':'+ei]||[]);
+    const chords=ch.map((c,i)=>`<div class="chord"><div class="chord-top"><div class="sym">${c.sym}</div>
+        <button type="button" class="btn ghost" data-lplay="${ei}:${i}" aria-label="Ouvir ${c.sym}">▶ Ouvir</button></div>
+        ${keyboard(c,lo,hi)}
+        <div class="notes">${c.lh.length?`<span class="hand lh">ME</span><span class="nl">${nl(c.lh)}</span>`:''}${c.rh.length?`<span class="hand rh">MD</span><span class="nl">${nl(c.rh)}</span>`:''}</div>
+        <div class="fing">Dedilhado: ${c.lh.length?'ME '+fingLH(c.lh):''}${c.lh.length&&c.rh.length?' · ':''}${c.rh.length?'MD '+fingRH(c.rh):''}</div>
+        ${i>0?`<div class="vl">${lvl(ch[i-1],c)}</div>`:''}</div>`).join('');
+    return `<article class="card" data-ex="${ei}">
+      <div class="card-head"><div><div class="eyebrow">Exercício ${ei+1} de ${L.ex.length}</div><h3>${ex.t}</h3></div>
+        <button type="button" class="btn" data-lseq="${ei}">▶ Tocar exercício</button></div>
+      <p class="why">${ex.how}</p>
+      <div class="prog">${ch.map(c=>`<span>${c.sym}</span>`).join('<span class="arr">→</span>')}</div>
+      <div class="fing"><b>Andamento:</b> ${ex.bpm}</div>
+      <div class="chords">${chords}</div>
+      <div class="track"><span class="fn">Feito nos tons (ciclo de 4ªs):</span>${CIRCLE.map(k=>`<button type="button" class="kchip" data-track="${ei}:${k}" aria-pressed="${done.includes(k)}">${k}</button>`).join('')}<span class="fn">${done.length}/12</span></div>
+    </article>`;}).join('');
+  $('lesson').innerHTML=`<div class="lhead"><h2>${L.title}</h2><div class="tagrow">${L.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">${L.level}</span></div></div>
+    <div class="lgrid">
+      <div class="lbox"><h4>O que é</h4><p>${L.what}</p><h4>Como ouvir</h4><p>${L.ear}</p></div>
+      <div class="lbox"><h4>Regras</h4><ul>${L.rules.map(r=>`<li>${r}</li>`).join('')}</ul>
+        ${L.plan?`<h4>Plano de 4 semanas</h4><ol>${L.plan.map(r=>`<li>${r}</li>`).join('')}</ol>`:''}</div>
+    </div>${exHtml}`;
+  $('lesson')._data=L;
+}
+$('lindex').addEventListener('click',e=>{ const b=e.target.closest('[data-lesson]'); if(!b) return; st.lesson=b.dataset.lesson; save(); renderLessons(); $('lesson').scrollIntoView({behavior:'smooth',block:'start'}); });
+$('lkey').addEventListener('change',()=>{ st.lkey=$('lkey').value; save(); renderLessons(); });
+$('lnext').addEventListener('click',()=>{ const i=CIRCLE.indexOf(norm(st.lkey)); st.lkey=CIRCLE[(i+1)%12]; save(); renderLessons(); });
+$('lesson').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const L=$('lesson')._data;
+  if(b.dataset.track){ const [ei,k]=b.dataset.track.split(':'); const id=L.id+':'+ei; const arr=prog[id]||[]; prog[id]=arr.includes(k)?arr.filter(x=>x!==k):arr.concat(k); saveProg(); renderLessons(); return; }
+  if(b.dataset.lseq!==undefined){ const ei=+b.dataset.lseq; const card=b.closest('.card'); playSeq([...card.querySelectorAll('.chord')], voiceLesson(L.ex[ei],st.lkey)); }
+  else if(b.dataset.lplay){ const [ei,i]=b.dataset.lplay.split(':').map(Number); playSeq([b.closest('.chord')],[voiceLesson(L.ex[ei],st.lkey)[i]]); }
+});
+function route(){ const h=['#licoes','#dicionario'].includes(location.hash)?location.hash:'#caminhos';
+  $('view-caminhos').hidden=h!=='#caminhos'; $('view-licoes').hidden=h!=='#licoes'; $('view-dicionario').hidden=h!=='#dicionario';
+  document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current', String(a.getAttribute('href')===h)));
+  if(h==='#licoes') renderLessons(); if(h==='#dicionario') renderDict(); }
+window.addEventListener('hashchange',route);
+
+/* ---- teclado mestre fixo (padrão Keys Academy) ---- */
+function pcName(lbl){ return String(lbl).replace(/-?\d+$/,''); }
+function bigKeyboard(ch){
+  const notes=ch?ch.lh.map(n=>({...n,h:'lh'})).concat(ch.rh.map(n=>({...n,h:'rh'}))):[];
+  let lo=36, hi=84; for(const n of notes){ lo=Math.min(lo,n.midi); hi=Math.max(hi,n.midi); }
+  while(isBlack(lo)) lo--; while(isBlack(hi)) hi++;
+  const on={}; for(const n of notes) on[n.midi]=n;
+  const W=40,H=180,BW=24,BH=112; const whites=[]; for(let m=lo;m<=hi;m++) if(!isBlack(m)) whites.push(m);
+  const xw={}; whites.forEach((m,i)=>xw[m]=i*W); const width=whites.length*W;
+  let s=`<svg class="mkb" viewBox="0 0 ${width} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Teclado mestre${ch?': '+ch.sym:''}">`;
+  for(const m of whites){ const n=on[m]; const cls=n?(n.h==='lh'?'k w lh':'k w rh'):'k w';
+    s+=`<rect class="${cls}" data-m="${m}" x="${xw[m]+1}" y="1" width="${W-2}" height="${H-2}" rx="5"/>`;
+    if(n) s+=`<text class="kn on" x="${xw[m]+W/2}" y="${H-34}">${pcName(n.label)}</text><text class="kd on" x="${xw[m]+W/2}" y="${H-16}">${n.deg}</text>`;
+    else if(m%12===0) s+=`<text class="kn" x="${xw[m]+W/2}" y="${H-16}">C${m/12-1}</text>`; }
+  const bx=m=>xw[m-1]+W-BW/2;
+  for(let m=lo;m<=hi;m++) if(isBlack(m)&&xw[m-1]!==undefined){ const n=on[m]; const cls=n?(n.h==='lh'?'k b lh':'k b rh'):'k b';
+    s+=`<rect class="${cls}" data-m="${m}" x="${bx(m)}" y="1" width="${BW}" height="${BH}" rx="4"/>`;
+    if(n) s+=`<text class="kn on bk" x="${bx(m)+BW/2}" y="${BH-30}">${pcName(n.label)}</text><text class="kd on bk" x="${bx(m)+BW/2}" y="${BH-14}">${n.deg}</text>`; }
+  return s+'</svg>';
+}
+function showDock(ch){
+  dock.cur=ch; $('dk-sym').textContent=ch?ch.sym:'Toque um acorde';
+  $('dk-fn').textContent=ch?[ch.fn,ch.alias].filter(Boolean).join(' · '):'Clique em qualquer cartão ou em Ouvir';
+  $('dk-deg').innerHTML=ch?ch.lh.map(n=>`<span class="dg lh">${pcName(n.label)} (${n.deg})</span>`).join('')+ch.rh.map(n=>`<span class="dg rh">${pcName(n.label)} (${n.deg})</span>`).join(''):'';
+  $('dk-kb').innerHTML=bigKeyboard(ch); }
+const dsave=()=>{ try{ localStorage.setItem('caminhos-dock',JSON.stringify({timbre:dock.timbre,bpm:dock.bpm,vol:dock.vol,min:dock.min})); }catch(e){} };
+$('dk-timbre').value=dock.timbre; $('dk-bpm').value=dock.bpm; $('dk-bpmv').textContent=dock.bpm; $('dk-vol').value=Math.round(dock.vol*100);
+document.documentElement.classList.toggle('dock-min',dock.min); $('dk-min').setAttribute('aria-expanded',String(!dock.min));
+$('dk-timbre').addEventListener('change',e=>{ dock.timbre=e.target.value; dsave(); });
+$('dk-bpm').addEventListener('input',e=>{ dock.bpm=+e.target.value; $('dk-bpmv').textContent=dock.bpm; dsave(); });
+$('dk-vol').addEventListener('input',e=>{ dock.vol=+e.target.value/100; if(master) master.gain.value=dock.vol; if(window.Som) Som.setInstVolume(+e.target.value); dsave(); });
+$('dk-min').addEventListener('click',()=>{ dock.min=!dock.min; document.documentElement.classList.toggle('dock-min',dock.min); $('dk-min').setAttribute('aria-expanded',String(!dock.min)); dsave(); });
+$('dk-play').addEventListener('click',()=>{ if(dock.cur) playSeq([],[dock.cur]); });
+$('dk-kb').addEventListener('pointerdown',e=>{ const k=e.target.closest('[data-m]'); if(!k) return; const a=actx(); if(!a) return; note(+k.dataset.m,a.currentTime+0.01,1.4,0.2);
+  k.classList.add('hit'); setTimeout(()=>k.classList.remove('hit'),180); });
+document.addEventListener('click',e=>{ if(e.target.closest('button,a,select,input,label,summary')) return; const c=e.target.closest('.chord'); if(!c) return; const b=c.querySelector('button[data-play],button[data-lplay],button[data-dplay]'); if(b) b.click(); });
+showDock(null);
+/* modo Praticar (midi.js): segue a sequência do último cartão tocado */
+let ultimo=null;
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-seq],[data-lseq],[data-play],[data-lplay],[data-dplay]')||(e.target.closest('.chord')&&e.target.closest('.chord').querySelector('[data-play],[data-lplay],[data-dplay]')); if(b) ultimo={...b.dataset}; },true);
+window.MidiSeq={ montar(){ timers.forEach(clearTimeout); timers=[]; const h=location.hash, u=ultimo||{}; let itens=null, ini=0;
+    const par=x=>String(x).split(':').map(Number);
+    if(h==='#licoes'){ const k=u.lplay!==undefined?par(u.lplay):u.lseq!==undefined?[+u.lseq,0]:[0,0]; const L=$('lesson')._data; if(L&&L.ex[k[0]]){ itens=voiceLesson(L.ex[k[0]],st.lkey); ini=k[1]; } }
+    else if(h==='#dicionario'){ itens=dock.cur?[dock.cur]:null; }
+    else { const k=u.play!==undefined?par(u.play):u.seq!==undefined?[+u.seq,0]:[0,0]; const p=($('paths')._list||[])[k[0]]||($('paths')._list||[])[0]; if(p){ itens=p.chords; ini=k[1]<itens.length?k[1]:0; } }
+    return itens&&{itens,ini}; },
+  mostrar(c){ showDock(c); } };
+render(); route();
+
+})();
+</script>
+
+<style>.embedded nav.tabs{display:none}.embedded body{padding-top:14px}</style>
+<script>
+{
+  const embedded = window.self !== window.top;
+  if (embedded) document.documentElement.classList.add('embedded');
+  const tell = () => { if (!embedded) return; const h = ['#licoes', '#dicionario'].includes(location.hash) ? location.hash : '#caminhos'; try { parent.postMessage({ app: 'harmonia', view: h.slice(1) }, '*'); } catch (e) {} };
+  addEventListener('hashchange', tell); tell();
+  addEventListener('message', e => { const d = e.data; if (d && d.app === 'harmonia' && d.go && location.hash !== '#' + d.go) location.hash = d.go; if (d && d.app === 'harmonia' && 'theme' in d) { if (d.theme) document.documentElement.dataset.theme = d.theme; else delete document.documentElement.dataset.theme; } });
+}
+</script>
+<script src="som.js"></script>
+<script>{ const sel = document.getElementById('dk-timbre'); const slot = document.createElement('span'); sel.closest('label').after(slot); Som.mountUI(sel, slot); Som.on(s => { if (s.status === 'ready') s.setInstVolume(Math.round(+document.getElementById('dk-vol').value)); }); }</script>
+<script src="drums.js"></script>
+<script src="midi.js"></script>
