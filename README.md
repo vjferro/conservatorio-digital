@@ -4,7 +4,7 @@ App aberto e gratuito para tecladistas estudarem harmonia, aberturas de acordes,
 
 ## Baixar e usar no Windows
 
-1. Baixe `Conservatorio-Digital-Windows.zip` na página de [versões](../../releases/latest).
+1. Baixe [Conservatorio-Digital-Windows.zip](baixar/Conservatorio-Digital-Windows.zip) (na página do arquivo, clique no botão de download).
 2. Clique nele com o botão direito e escolha **Extrair Tudo**.
 3. Abra `ABRIR Conservatorio Digital.html` no Chrome ou no Edge.
 
@@ -38,6 +38,7 @@ Cada acorde pode ser tocado em até nove sonoridades, da mais fácil à quartal.
 O app é feito de páginas HTML e JavaScript, sem etapa de compilação.
 
 - `app/`: o app. `index.html` é a casca e abre cada área.
+- `baixar/`: o zip pronto da versão mais recente.
 - `fonte/`: script que gera o zip e fontes do módulo de som.
 - `testes/`: verificações automáticas.
 
@@ -47,7 +48,7 @@ node testes/composicao.js
 node testes/aberturas.js
 ```
 
-O primeiro comando monta a pasta e o zip em `dist/`.
+O primeiro comando monta a pasta e o zip em `dist/`. A cada versão, copie o zip novo para `baixar/`.
 
 ## Como contribuir
 
