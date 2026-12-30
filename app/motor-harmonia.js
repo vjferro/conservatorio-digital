@@ -282,7 +282,9 @@ function voiceChord(ch, style, prev){
   }
   const mk = (midi,d,isLH)=>{ let n=nameOf(d); const tension = TENS.includes(degLbl(d)); if(Math.abs(n.acc)>=2 && (tension || ch.kind==='dim7')) n=simple(n); return {midi, deg:degLbl(d), name:n, label:disp(n)+octOf(n,midi)}; };
   const L = lh.map((m,i)=>mk(m,lhD[i])), R = best.st.map((m,i)=>mk(m,best.ord[i]));
-  return {lh:L, rh:R, bass:lh[0], sym:symbolOf(ch, L.concat(R), bassName)};
+  const v={lh:L, rh:R, sym:symbolOf(ch, L.concat(R), bassName)};
+  if(typeof Aberturas!=='undefined') Object.assign(v, Aberturas.aplicar(v, prev)); // mãos sem esbarrar e sonoridade escolhida
+  return Object.assign(v,{bass:v.lh[0].midi});
 }
 function octOf(n,midi){ return Math.round((midi-NAT[n.L]-n.acc)/12)-1; }
 function moveCost(a,b){

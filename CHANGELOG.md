@@ -2,6 +2,13 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v14 (2026-12-30)
+- Revisão das aberturas de acordes do app inteiro. Nas aulas e clichês, contando os 12 tons, 580 de 2.388 acordes tinham mãos cruzadas, polegares colados ou notas fora do alcance. Agora nenhum tem.
+- Dedilhado calculado pela distância entre as notas, com pelo menos três semitons entre os dois polegares.
+- Escolha de abertura no teclado fixo: Natural do estilo, Mais fácil, Fechada, Enxuta (shell), Aberta, Quartal, Cluster, Cheia e Sem fundamental.
+- Comparar aberturas: mostra as opções do acorde lado a lado para ouvir, ver outra posição e escolher por tipo de acorde.
+- O teclado fixo da área Aulas agora vai de C2 a C6, como nas outras áreas.
+
 ## v13 (2026-12-29)
 - Integração com teclado MIDI nas quatro áreas.
 - O teclado fixo mostra as teclas que faltam, as certas e as que estão fora do acorde, com o número do dedo.

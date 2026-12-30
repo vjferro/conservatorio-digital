@@ -299,6 +299,7 @@ html.dock-min .dk-deg,html.dock-min .dk-kb{display:none}
   </div>
 </div>
 
+<script src="aberturas.js"></script>
 <script>
 /* ===== Motor de teoria: soletração, graus, caminhos e voicings por regra ===== */
 const LET = ['C','D','E','F','G','A','B'];
@@ -584,7 +585,9 @@ function voiceChord(ch, style, prev){
   }
   const mk = (midi,d,isLH)=>{ let n=nameOf(d); const tension = TENS.includes(degLbl(d)); if(Math.abs(n.acc)>=2 && (tension || ch.kind==='dim7')) n=simple(n); return {midi, deg:degLbl(d), name:n, label:disp(n)+octOf(n,midi)}; };
   const L = lh.map((m,i)=>mk(m,lhD[i])), R = best.st.map((m,i)=>mk(m,best.ord[i]));
-  return {lh:L, rh:R, bass:lh[0], sym:symbolOf(ch, L.concat(R), bassName)};
+  const v={lh:L, rh:R, sym:symbolOf(ch, L.concat(R), bassName)};
+  if(typeof Aberturas!=='undefined') Object.assign(v, Aberturas.aplicar(v, prev)); // mãos sem esbarrar e sonoridade escolhida
+  return Object.assign(v,{bass:v.lh[0].midi});
 }
 function octOf(n,midi){ return Math.round((midi-NAT[n.L]-n.acc)/12)-1; }
 function moveCost(a,b){
@@ -824,7 +827,9 @@ function voiceLesson(ex, tonicName){
     } else prev={bass:lh.length?lh[0].m:0, rh:[], first:0};
     const mk=n=>{ let nm=nameOf(n.d); if(Math.abs(nm.acc)>=2) nm=simple(nm); return {midi:n.m, deg:n.d, label:disp(nm)+octOf(nm,n.m)}; };
     const sym=sp.sym.replace(/\{([^}]+)\}/g,(_,d)=>disp(simple(degNote(root,d))));
-    res.push({sym, fn:'', lh:lh.map(mk), rh:rh.map(mk)});
+    const vz={sym, fn:'', lh:lh.map(mk), rh:rh.map(mk)};
+    if(typeof Aberturas!=='undefined') Object.assign(vz, Aberturas.aplicar(vz,null,{fixo:true, decima:!sp.rh.length&&sp.lh.length===2&&sp.lh.some(d=>d.endsWith('+'))}));
+    res.push(vz);
   }
   return res;
 }
@@ -1024,8 +1029,8 @@ function keyboard(chord, lo, hi){
   for(const n of chord.lh) s+=dot(n,'lhd'); for(const n of chord.rh) s+=dot(n,'rhd');
   return s+'</svg>';
 }
-function fingLH(n){ const k=n.length; if(k===1) return '5'; if(k===2) return (n[1].midi-n[0].midi>12)?'5-1 (abra a mão ou arpeje)':'5-1'; return '5-2-1'; }
-function fingRH(n){ const k=n.length, sp=n[k-1].midi-n[0].midi;
+function fingLH(n){ const t=Aberturas.texto('lh',n); if(t!=='arpeje') return t; const k=n.length; if(k===1) return '5'; if(k===2) return (n[1].midi-n[0].midi>12)?'5-1 (abra a mão ou arpeje)':'5-1'; return '5-2-1'; }
+function fingRH(n){ const t=Aberturas.texto('rh',n); if(t!=='arpeje') return t; const k=n.length, sp=n[k-1].midi-n[0].midi;
   if(k===2) return sp>7?'1-5':'1-3'; if(k===3) return sp<=4?'1-2-3':sp<=7?'1-2-4':'1-3-5';
   if(k===4) return sp<=5?'1-2-3-4':sp<=9?'1-2-3-5':'1-2-4-5'; return '1-2-3-4-5'; }
 function nl(arr){ return arr.map(n=>`<span>${n.label}<small>${n.deg}</small></span>`).join(''); }
@@ -1101,7 +1106,7 @@ function render(){
           <button type="button" class="btn ghost" data-play="${pi}:${i}" aria-label="Ouvir ${c.sym}">▶ Ouvir</button></div>
         ${keyboard(c,lo,hi)}
         <div class="notes"><span class="hand lh">ME</span><span class="nl">${nl(c.lh)}</span><span class="hand rh">MD</span><span class="nl">${nl(c.rh)}</span></div>
-        <div class="fing">Dedilhado sugerido: ME ${fingLH(c.lh)} · MD ${fingRH(c.rh)}</div>
+        <div class="fing">${Aberturas.rotulo(c)}Dedilhado sugerido: ME ${fingLH(c.lh)} · MD ${fingRH(c.rh)}</div>
         ${i>0?`<div class="vl">${vlText(p.chords[i-1],c)}</div>`:''}
       </div>`).join('');
     return `<article class="card" data-pi="${pi}">
@@ -1270,6 +1275,9 @@ window.MidiSeq={ montar(){ timers.forEach(clearTimeout); timers=[]; const h=loca
     else { const k=u.play!==undefined?par(u.play):u.seq!==undefined?[+u.seq,0]:[0,0]; const p=($('paths')._list||[])[k[0]]||($('paths')._list||[])[0]; if(p){ itens=p.chords; ini=k[1]<itens.length?k[1]:0; } }
     return itens&&{itens,ini}; },
   mostrar(c){ showDock(c); } };
+window.AberturaPag={ atual:()=>dock.cur, mostrar:showDock, fixo:()=>['#licoes','#dicionario'].includes(location.hash),
+  tocar(v){ const a=actx(); if(a) playChord(v,a.currentTime+0.05,2); },
+  atualizar(){ timers.forEach(clearTimeout); timers=[]; const y=scrollY; render(); scrollTo(0,y); } };
 render(); route();
 
 })();
@@ -1289,3 +1297,4 @@ render(); route();
 <script>{ const sel = document.getElementById('dk-timbre'); const slot = document.createElement('span'); sel.closest('label').after(slot); Som.mountUI(sel, slot); Som.on(s => { if (s.status === 'ready') s.setInstVolume(Math.round(+document.getElementById('dk-vol').value)); }); }</script>
 <script src="drums.js"></script>
 <script src="midi.js"></script>
+<script src="aberturas-ui.js"></script>

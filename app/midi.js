@@ -74,7 +74,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     function dedilhar(temMaos) {
       const D = { lh: { 1: [5], 2: [5, 1], 3: [5, 2, 1], 4: [5, 3, 2, 1] }, rh: n => { const k = n.length, s = n[k - 1] - n[0]; return k === 1 ? [1] : k === 2 ? (s > 7 ? [1, 5] : [1, 3]) : k === 3 ? (s <= 4 ? [1, 2, 3] : s <= 7 ? [1, 2, 4] : [1, 3, 5]) : k === 4 ? (s <= 5 ? [1, 2, 3, 4] : s <= 9 ? [1, 2, 3, 5] : [1, 2, 4, 5]) : k === 5 ? [1, 2, 3, 4, 5] : []; } };
       if (!temMaos) return;
-      for (const h of ['lh', 'rh']) { const n = alvos.filter(x => x.h === h); if (!n.length) continue; const d = h === 'lh' ? D.lh[n.length] || [] : D.rh(n.map(x => x.m)); n.forEach((x, i) => { x.dedo = d[i]; }); }
+      for (const h of ['lh', 'rh']) { const n = alvos.filter(x => x.h === h); if (!n.length) continue; const ab = window.Aberturas && Aberturas.dedos(h, n.map(x => x.m)), d = ab ? ab.d : h === 'lh' ? D.lh[n.length] || [] : D.rh(n.map(x => x.m)); n.forEach((x, i) => { x.dedo = d[i]; }); }
     }
 
     /* ---------- estado do que está pressionado ---------- */

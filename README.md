@@ -21,6 +21,12 @@ Não precisa instalar nada. Para usar um teclado MIDI, ligue o cabo USB antes de
 
 Em todas as áreas há teclado fixo com graus e dedos, timbres, bateria, teclado MIDI e o modo **Praticar**.
 
+### Aberturas
+
+Cada acorde pode ser tocado em até nove sonoridades, da mais fácil à quartal. O botão **Comparar aberturas** mostra as opções lado a lado, com as notas, os graus e os dedos das duas mãos.
+
+![Comparação de aberturas de um acorde](imagens/aberturas.png)
+
 ## Limites desta versão
 
 - A busca de cifra por link e a leitura de PDF escaneado dependem do Claude e não funcionam fora dele. Digitar, colar e PDF com texto funcionam.
@@ -38,6 +44,7 @@ O app é feito de páginas HTML e JavaScript, sem etapa de compilação.
 ```
 python3 fonte/gerar-versao-local.py
 node testes/composicao.js
+node testes/aberturas.js
 ```
 
 O primeiro comando monta a pasta e o zip em `dist/`.

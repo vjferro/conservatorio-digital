@@ -383,6 +383,7 @@ textarea:focus-visible,input:focus-visible{outline:2px solid var(--amber);outlin
     <div id="dk-kb" class="dk-kb"></div>
   </div>
 </section>
+<script src="aberturas.js"></script>
 <script src="motor-harmonia.js"></script>
 <script src="composicao-motor.js"></script>
 <script src="composicao.js"></script>
@@ -390,5 +391,6 @@ textarea:focus-visible,input:focus-visible{outline:2px solid var(--amber);outlin
 <script>{ const sel = document.getElementById('dk-timbre'); const slot = document.createElement('span'); sel.closest('label').after(slot); Som.mountUI(sel, slot); Som.on(s => { if (s.status === 'ready') s.setInstVolume(Math.round(+document.getElementById('dk-vol').value)); }); }</script>
 <script src="drums.js"></script>
 <script src="midi.js"></script>
+<script src="aberturas-ui.js"></script>
 </body>
 </html>

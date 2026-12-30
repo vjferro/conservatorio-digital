@@ -486,14 +486,15 @@
     </div>
   </footer>
 
-  <script>
+  <script src="aberturas.js"></script>
+<script>
     /**
      * ============================================================================
      * 1. CORE MUSIC THEORY & MIDI UTILITIES
      * ============================================================================
      */
-    const MASTER_START_MIDI = 41; // F2
-    const MASTER_END_MIDI = 76;   // E5
+    const MASTER_START_MIDI = 36; // C2
+    const MASTER_END_MIDI = 84;   // C6
 
     const NOTE_NAMES_SHARP = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
     const NOTE_NAMES_FLAT  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
@@ -612,7 +613,27 @@
       );
     }
 
+    // aberturas.js: mãos sem esbarrar e a sonoridade escolhida pelo tecladista
+    function ajustarAberturas(chords, op) {
+      let ant = null;
+      return chords.map(ch => {
+        const raizPc = (m => m ? PITCH_CLASS_MAP[m[1] + (m[2] || '')] : null)(String(ch.symbol).match(/^([A-G])(#|b)?/));
+        const grau = m => raizPc === null ? '' : chordDegreeLabel(ch.symbol, ((m - raizPc) % 12 + 12) % 12);
+        const de = l => l.slice().sort((a, b) => a - b).map(m => ({ midi: m, deg: grau(m) }));
+        const v = { symbol: ch.symbol, lh: de(ch.lh), rh: de(ch.rh) }, a = Aberturas.aplicar(v, ant, op), lh = a.lh.map(n => n.midi), rh = a.rh.map(n => n.midi);
+        ant = { bass: lh[0], rh };
+        if (lh.join() === v.lh.map(n => n.midi).join() && rh.join() === v.rh.map(n => n.midi).join()) return { ...ch, abertura: 'estilo', base: ch, ant: a.ant };
+        const info = {}; ch.degrees.forEach(d => { const p = PITCH_CLASS_MAP[d.note]; if (p !== undefined && !info[p]) info[p] = d; });
+        const nota = (m, hand, i) => { const p = m % 12, o = info[p], b = hand === 'lh' && i === 0, papel = o ? o.role.replace(/^Baixo \((.*)\)$/, '$1') : grau(m); return { note: o ? o.note : midiToPitchName(m, ch.preferFlats), role: b && !/^(R|T[ôo]nica)/.test(papel) && papel ? 'Baixo (' + papel + ')' : papel, hand }; };
+        return { ...ch, lh, rh, abertura: a.abertura, base: ch, ant: a.ant, trick: ch.trick ? 'Na abertura original: ' + ch.trick : ch.trick, degrees: lh.map((m, i) => nota(m, 'lh', i)).concat(rh.map((m, i) => nota(m, 'rh', i))) };
+      });
+    }
+
     function getTransposedLesson(lesson, targetPc) {
+      const l = transporAula(lesson, targetPc);
+      return { ...l, progressions: l.progressions.map(p => ({ ...p, chords: ajustarAberturas(p.chords) })) };
+    }
+    function transporAula(lesson, targetPc) {
       const origPc = lesson.originalKeyPc !== undefined ? lesson.originalKeyPc : 0;
       const targetKeyObj = TRANSPOSE_KEYS.find(k => k.pc === targetPc) || TRANSPOSE_KEYS[0];
       let delta = ((targetPc - origPc) % 12 + 12) % 12;
@@ -1574,7 +1595,8 @@
     /**
      * Computes exact MIDI notes for Left Hand and Right Hand for any root, quality, and voicing
      */
-    function buildDictionaryChord() {
+    function buildDictionaryChord() { return ajustarAberturas([montarDicionario()], { fixo: true })[0]; }
+    function montarDicionario() {
       const rootObj = DICT_ROOTS[dictState.rootIndex];
       const qualObj = DICT_QUALITIES.find(q => q.id === dictState.qualityId) || DICT_QUALITIES[0];
       const baseRootMidi = 48 + rootObj.pc; // C3..B3 range
@@ -1691,7 +1713,8 @@
     /**
      * Builds a practical resolution chord (typically a 4th above / 5th below, resolving to maj9 or m9)
      */
-    function buildResolutionChordForActiveDict() {
+    function buildResolutionChordForActiveDict() { return ajustarAberturas([montarResolucao()])[0]; }
+    function montarResolucao() {
       const rootObj = DICT_ROOTS[dictState.rootIndex];
       const qualObj = DICT_QUALITIES.find(q => q.id === dictState.qualityId) || DICT_QUALITIES[0];
       const targetPc = (rootObj.pc + 5) % 12; // 4th up / 5th down resolution target
@@ -2294,7 +2317,7 @@
           const allMidi = [...chord.lh, ...chord.rh];
           const minNote = Math.min(...allMidi);
           const maxNote = Math.max(...allMidi);
-          const miniStart = minNote < 48 ? 41 : 48;
+          const miniStart = minNote < 41 ? 36 : minNote < 48 ? 41 : 48;
           const miniEnd = Math.max(miniStart + 28, maxNote + 1);
 
           const miniSVG = generatePianoSVG({
@@ -2836,6 +2859,10 @@
     }
 
     function getTransposedClicheItem(baseItem, targetPc) {
+      const i = transporCliche(baseItem, targetPc);
+      return { ...i, chords: ajustarAberturas(i.chords) };
+    }
+    function transporCliche(baseItem, targetPc) {
       const targetKeyObj = TRANSPOSE_KEYS.find(k => k.pc === targetPc) || TRANSPOSE_KEYS[0];
       let delta = ((targetPc - 0) % 12 + 12) % 12;
       if (delta > 6) delta -= 12;
@@ -3031,7 +3058,7 @@
           const allMidi = [...chord.lh, ...chord.rh];
           const minNote = Math.min(...allMidi);
           const maxNote = Math.max(...allMidi);
-          const miniStart = minNote < 48 ? 41 : 48;
+          const miniStart = minNote < 41 ? 36 : minNote < 48 ? 41 : 48;
           const miniEnd = Math.max(miniStart + 28, maxNote + 1);
 
           const miniSVG = generatePianoSVG({
@@ -3388,7 +3415,7 @@
       loadProgress();
       populateLessonDropdown();
       renderCatalog();
-      setDockChord(LESSONS_CATALOG[0].progressions[0].chords[0], null, false);
+      setDockChord(ajustarAberturas(LESSONS_CATALOG[0].progressions[0].chords)[0], null, false);
     });
   </script>
 
@@ -3423,5 +3450,23 @@ window.MidiSeq = {
 };
 </script>
 <script src="midi.js"></script>
+<script>
+// escolha de aberturas (aberturas-ui.js): converte entre o formato das aulas e o comum
+window.AberturaPag = (() => {
+  const papel = (ch, m) => { const d = ch.degrees.find(d => PITCH_CLASS_MAP[d.note] === m % 12); return d ? d.role.replace(/^Baixo \((.*)\)$/, '$1') : ''; };
+  const nota = (ch, m) => ({ midi: m, deg: papel(ch, m), label: midiToNoteLabel(m, ch.preferFlats) });
+  const vz = ch => ({ lh: ch.lh.slice().sort((a, b) => a - b).map(m => nota(ch, m)), rh: ch.rh.slice().sort((a, b) => a - b).map(m => nota(ch, m)) });
+  const cru = v => ({ ...v.ch, lh: v.lh.map(n => n.midi), rh: v.rh.map(n => n.midi), degrees: ['lh', 'rh'].flatMap(h => v[h].map(n => ({ note: n.label.replace(/-?\d+$/, ''), role: n.deg, hand: h }))), base: v.ch.base || v.ch });
+  const visivel = id => { const e = document.getElementById(id); return e && e.offsetParent !== null; };
+  return {
+    atual: () => activeDockChord && { sym: activeDockChord.symbol, ch: activeDockChord, ...vz(activeDockChord), base: vz(activeDockChord.base || activeDockChord), ant: activeDockChord.ant || null },
+    mostrar: v => setDockChord(cru(v), null, false),
+    tocar: v => playChordAudio(cru(v), true),
+    fixo: () => visivel('dict-voicings-grid'),
+    atualizar() { stopProgression(); const y = scrollY; if (document.getElementById('cliches-list-container').offsetParent) renderClichesView(); else if (!visivel('dict-voicings-grid')) renderClassroomContent(false); scrollTo(0, y); }
+  };
+})();
+</script>
+<script src="aberturas-ui.js"></script>
 </body>
 </html>

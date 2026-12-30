@@ -38,8 +38,7 @@
     }
     return s + '</svg>';
   }
-  const dedoLH = n => n.length === 1 ? '5' : n.length === 2 ? (n[1].midi - n[0].midi > 12 ? '5-1 (abra a mão ou arpeje)' : '5-1') : '5-2-1';
-  const dedoRH = n => { const k = n.length, sp = n[k - 1].midi - n[0].midi; return k === 2 ? (sp > 7 ? '1-5' : '1-3') : k === 3 ? (sp <= 4 ? '1-2-3' : sp <= 7 ? '1-2-4' : '1-3-5') : k === 4 ? (sp <= 5 ? '1-2-3-4' : sp <= 9 ? '1-2-3-5' : '1-2-4-5') : '1-2-3-4-5'; };
+  const dedoLH = n => Aberturas.texto('lh', n), dedoRH = n => Aberturas.texto('rh', n);
   function conducao(a, b) {
     const p = b.rh.map(n => { const o = a.rh.reduce((x, y) => Math.abs(n.midi - y.midi) < Math.abs(n.midi - x.midi) ? y : x), d = n.midi - o.midi; return d === 0 ? `${n.label} fica` : Math.abs(d) <= 2 ? `${o.label} vai a ${n.label} (${Math.abs(d) === 1 ? 'meio tom' : '1 tom'})` : `${n.label} (salto)`; });
     return `<b>Vindo de ${esc(a.sym)}:</b> ${p.join(' · ')}. <b>Baixo:</b> ${a.lh[0].label} para ${b.lh[0].label}.`;
@@ -49,7 +48,7 @@
     const nl = a => a.map(n => `<span>${n.label}<small>${n.deg}</small></span>`).join('');
     return `<div class="chord ${v.papel}${alvo ? ' alvo' : ''}" data-ev="${v.id}"><div class="chord-top"><div><div class="sym">${esc(v.sym)}</div><div class="fn">${esc(v.fn || '')}</div><div class="papel t-${v.papel}">${alvo ? 'Acorde alvo (próximo compasso)' : PAPEL[v.papel]}</div></div><button type="button" class="btn ghost" data-ouvir="${v.id}" aria-label="Ouvir ${esc(v.sym)}">▶</button></div>
       ${teclado(v, false, faixa)}<div class="notes"><span class="hand lh">ME</span><span class="nl">${nl(v.lh)}</span><span class="hand rh">MD</span><span class="nl">${nl(v.rh)}</span></div>
-      <div class="fing">Dedos: ME ${dedoLH(v.lh)}, MD ${dedoRH(v.rh)}</div>${ant ? `<div class="vl">${conducao(ant, v)}</div>` : ''}</div>`;
+      <div class="fing">${Aberturas.rotulo(v)}Dedos: ME ${dedoLH(v.lh)}, MD ${dedoRH(v.rh)}</div>${ant ? `<div class="vl">${conducao(ant, v)}</div>` : ''}</div>`;
   }
 
   /* ================= cálculo ================= */
@@ -345,6 +344,11 @@
 
   $('saida').addEventListener('change', e => { if (e.target.id === 'tr-n') treino.n = +e.target.value; else if (e.target.id === 'tr-ordem') treino.ordem = e.target.value; else return; const id = e.target.id; if (toc && toc.treino) parar(); refazTreino(); $(id).focus({ preventScroll: true }); });
 
+  /* escolha de aberturas (aberturas-ui.js) */
+  window.AberturaPag = {
+    atual: () => dock.cur, mostrar, tocar(v) { parar(); soar(v, .03, 2); },
+    atualizar() { if (!R || !R.voz) return; const y = scrollY; render(); scrollTo(0, y); if (toc && toc.longo) { if (toc.treino) parar(); else recarregar(); } }
+  };
   /* modo Praticar (midi.js) */
   window.MidiSeq = {
     opcoes: [['musica', 'Música toda'], ['trecho', 'Trecho do compasso'], ['tons', 'Trecho nos 12 tons']],
