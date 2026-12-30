@@ -18,13 +18,17 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
+            slate: { 600:'#4d5a86',700:'#3a4570',800:'#262f50',900:'#151b33',950:'#0a0e1c' },
+            amber: { 100:'#fef5da',200:'#fdeab5',300:'#fbdc85',400:'#f8cb57',500:'#f2b92f',600:'#c9931c',950:'#2f260f' },
+            cyan: { 200:'#d9d8ff',300:'#bcbaff',400:'#8f8bff',500:'#8683f8',600:'#6a66dd',950:'#1d1c4a' },
+            emerald: { 200:'#b8f2e6',300:'#86e8d3',400:'#34d3b4',500:'#27bfa1',950:'#0b332d' },
             studio: {
-              950: '#070a10',
-              900: '#0d121c',
-              850: '#111827',
-              800: '#161f30',
-              700: '#212e45',
-              600: '#334155',
+              950: '#080b17',
+              900: '#0f1425',
+              850: '#151b33',
+              800: '#1a2140',
+              700: '#2a345a',
+              600: '#3a4570',
             }
           }
         }
@@ -37,14 +41,14 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #070a10;
+      background: #080b17;
     }
     ::-webkit-scrollbar-thumb {
-      background: #212e45;
+      background: #2a345a;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #334155;
+      background: #3a4570;
     }
 
     .piano-white-key {
@@ -59,20 +63,28 @@
       cursor: pointer;
     }
     .piano-black-key:hover {
-      fill: #334155;
+      fill: #3a4570;
     }
 
     .chord-card-active {
-      border-color: #f59e0b !important;
-      box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
+      border-color: #f2b92f !important;
+      box-shadow: 0 0 24px rgba(242,185,47, 0.25);
       transform: translateY(-2px);
     }
 
     .glass-panel {
-      background: rgba(13, 18, 28, 0.85);
+      background: rgba(15,20,37, 0.85);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
+  button.bg-amber-500,a.bg-amber-500,button.from-amber-500,a.from-amber-500{background:linear-gradient(100deg,#6bb4f0,#34d3b4);border-color:transparent;color:#080b17}
+    button.bg-amber-500:hover,button.from-amber-500:hover{background:linear-gradient(100deg,#8ac6f7,#5fe3c9) !important}
+    button.text-amber-300{background:rgba(82,196,212,.16)!important;border-color:rgba(82,196,212,.5)!important;color:#a5e6ea !important}button.text-amber-300:hover{background:rgba(82,196,212,.3) !important}button.text-amber-400{color:#7cc8ee !important}
+    h1 span.text-amber-400{background-image:linear-gradient(90deg,#8f8bff,#5fb0e8 55%,#34d3b4);background-clip:text;-webkit-background-clip:text;color:transparent !important}input[type=range]{accent-color:#4cc3cf !important}select.text-cyan-300,select.text-cyan-400{color:#9fd3f7 !important}
+    #header-progress-bar,#card-progress-bar{background:linear-gradient(90deg,#8f8bff,#5fb0e8 55%,#34d3b4)}
+  .max-w-7xl.mx-auto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
+    #view-catalog .max-w-2xl,.max-w-3xl,.max-w-4xl{max-width:115ch}
+    @media(min-width:1536px){.grade.grid,#catalog-grid.grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}#catalog-grid.grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}}
   </style>
 </head>
 <body class="bg-studio-950 text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 pb-[300px]">
@@ -1932,19 +1944,19 @@
         const isRH = rhSet.has(midi);
 
         let fill = '#f8fafc';
-        if (isLH && isRH) fill = '#10b981';
-        else if (isLH) fill = '#06b6d4';
-        else if (isRH) fill = '#f59e0b';
+        if (isLH && isRH) fill = '#27bfa1';
+        else if (isLH) fill = '#8683f8';
+        else if (isRH) fill = '#f2b92f';
 
         const label = midiToPitchName(midi, preferFlats);
         const showLabel = isLH || isRH || (isMaster && midi % 12 === 0);
-        const textFill = (isLH || isRH) ? '#070a10' : '#64748b';
+        const textFill = (isLH || isRH) ? '#080b17' : '#64748b';
         const fontSize = isMaster ? 10 : 7.5;
         const clickAttr = isMaster ? `onclick="playSingleKeyNote(${midi})"` : '';
 
         whiteSvg += `
           <rect x="${x}" y="0" width="${wWidth - 1}" height="${wHeight}" rx="3"
-                fill="${fill}" stroke="#334155" stroke-width="1"
+                fill="${fill}" stroke="#3a4570" stroke-width="1"
                 class="piano-white-key" ${clickAttr}></rect>
           ${showLabel ? `
             <text x="${x + wWidth / 2 - 0.5}" y="${wHeight - (isMaster ? 8 : 5)}"
@@ -1962,9 +1974,9 @@
           const bRH = rhSet.has(nextMidi);
 
           let bFill = '#0f172a';
-          if (bLH && bRH) bFill = '#10b981';
-          else if (bLH) bFill = '#0891b2';
-          else if (bRH) bFill = '#d97706';
+          if (bLH && bRH) bFill = '#27bfa1';
+          else if (bLH) bFill = '#6a66dd';
+          else if (bRH) bFill = '#c9931c';
 
           const bLabel = midiToPitchName(nextMidi, preferFlats);
           const bClickAttr = isMaster ? `onclick="playSingleKeyNote(${nextMidi})"` : '';
@@ -2397,7 +2409,7 @@
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div class="grade grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               ${cardsHTML}
             </div>
           </div>
@@ -2596,8 +2608,9 @@
         renderCatalog();
       } else if (viewName === 'classroom') {
         const classroomContent = document.getElementById('classroom-content');
-        if (classroomContent && !classroomContent.innerHTML.trim()) {
-          renderClassroomContent(false);
+        if (classroomContent && !classroomContent.children.length) {
+          updateClassroomCompleteButton();
+          renderClassroomContent(true);
         }
       } else if (viewName === 'cliches') {
         renderClichesView();
@@ -3181,7 +3194,7 @@
             </div>
 
             <!-- Individual Chord Mini-Diagrams Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <div class="grade grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               ${chordCardsHTML}
             </div>
           </article>

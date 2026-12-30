@@ -94,7 +94,7 @@
     const on = {}; for (const n of notes) if (!on[n.midi]) on[n.midi] = n;
     const W = 40, H = 180, BW = 24, BH = 112; const wh = []; for (let m = lo; m <= hi; m++) if (!M.isBlack(m)) wh.push(m);
     const xw = {}; wh.forEach((m, i) => xw[m] = i * W); const width = wh.length * W;
-    let s = `<svg class="mkb" viewBox="0 0 ${width} ${H}" role="img" aria-label="Teclado mestre${ctx ? ': ' + esc(ctx.sym) : ''}">`;
+    let s = `<svg class="mkb" viewBox="0 30 ${width} ${H - 30}" role="img" aria-label="Teclado mestre${ctx ? ': ' + esc(ctx.sym) : ''}">`;
     for (const m of wh) { const n = on[m]; s += `<rect class="k w${n ? ' ' + n.c : ''}" data-m="${m}" x="${xw[m] + 1}" y="1" width="${W - 2}" height="${H - 2}" rx="5"/>`;
       if (n) s += `<text class="kn on" x="${xw[m] + W / 2}" y="${H - 34}">${esc(pcName(n.label))}</text><text class="kd on" x="${xw[m] + W / 2}" y="${H - 16}">${esc(n.deg)}</text>`;
       else if (m % 12 === 0) s += `<text class="kn" x="${xw[m] + W / 2}" y="${H - 16}">C${m / 12 - 1}</text>`; }
@@ -248,7 +248,7 @@
           <li>O 4º dedo cai uma vez por oitava: decore em qual nota (tabela abaixo). Isso resolve qualquer escala.</li>
           <li>Pulso solto e cotovelo levando a mão: o braço desliza, os dedos não se esticam.</li>
           <li>Estude devagar com metrônomo; velocidade é consequência da regularidade.</li></ul></div>
-        <div class="card"><div class="card-head"><div><h3>${esc(t)} maior: as duas mãos</h3><p class="why">Números nos círculos = dedos. ME em ciano (oitava de baixo), MD em âmbar.</p></div>
+        <div class="card"><div class="card-head"><div><h3>${esc(t)} maior: as duas mãos</h3><p class="why">Números nos círculos = dedos. ME em azul-violeta (oitava de baixo), MD em amarelo.</p></div>
           <div class="btns"><button type="button" class="btn" id="d-play">▶ Mãos juntas</button></div></div>
           <form class="panel" onsubmit="return false"><div class="field"><label for="d-tom">Tom</label><select id="d-tom">${optTons(t)}</select></div></form>
           ${kbd(S.map((n, i) => ({ midi: n.midi, txt: md[i], c: 'rh' })).concat(meNotes.map((n, i) => ({ midi: n.midi, txt: me[i], c: 'lh' }))), baseMidi(t) - 14, baseMidi(t) + 13, t + ' maior com dedilhado')}
@@ -365,7 +365,7 @@
     const v = $('view-ornamentos'), t = st.ornTom;
     const lista = D.ORNAMENTOS.map(o => ({ t: o.n, ac: o.ac, n: o.notas, o }));
     v.innerHTML = `<form class="panel" onsubmit="return false"><div class="field"><label for="o-tom">Tom</label><select id="o-tom">${optTons(t)}</select></div>
-      <p class="why">Ornamentos são notas de enfeite em volta de uma nota-alvo. Aqui o alvo é sempre nota do acorde (âmbar) e o enfeite aparece em ciano. Ouça devagar e depois aplique nos seus solos.</p></form>
+      <p class="why">Ornamentos são notas de enfeite em volta de uma nota-alvo. Aqui o alvo é sempre nota do acorde (amarelo) e o enfeite aparece em azul-violeta. Ouça devagar e depois aplique nos seus solos.</p></form>
       <div class="olist">${lista.map((x, i) => cartaoExemplo(t, x, i, `<div class="tagrow"><span class="tag">${esc(x.o.est)}</span></div><p class="why">${esc(x.o.o)}</p><p class="fing"><b>Como praticar:</b> ${esc(x.o.p)}</p>`)).join('')}</div>`;
     $('o-tom').onchange = ev => { st.ornTom = ev.target.value; save(); renderOrn(); };
     ligarExemplos(v, t, lista);
@@ -437,7 +437,7 @@
       <div class="card"><div id="l-kb"></div><div class="legend"><span><span class="dot ct"></span>nota do acorde (porto seguro)</span><span><span class="dot tn"></span>tensão da escala</span><span><span class="dot av"></span>evitar em nota longa</span></div></div>
       <div class="lgrid"><div class="lbox"><h4>Como usar</h4><ul>
         <li>Clique em Começar: a base toca acordes, baixo e bateria em loop. Improvise no seu teclado.</li>
-        <li>Primeiro toque só as notas do acorde (âmbar). Depois ligue-as com as tensões (ciano).</li>
+        <li>Primeiro toque só as notas do acorde (amarelo). Depois ligue-as com as tensões (azul-violeta).</li>
         <li>Mire na 3ª ou na 7ª no tempo 1 de cada compasso. Olhe o "Próximo" para chegar no alvo.</li>
         <li>Use pausas: frase de 2 compassos, pausa de 2 compassos.</li></ul></div>
         <div class="lbox"><h4>Desafios</h4><ul>

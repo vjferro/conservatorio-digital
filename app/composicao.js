@@ -24,7 +24,7 @@
     const [W, H, BW, BH] = grande ? [40, 180, 24, 112] : [20, 92, 12, 57]; const br = []; for (let m = lo; m <= hi; m++) if (!preta(m)) br.push(m);
     const xw = {}; br.forEach((m, i) => xw[m] = i * W); const bx = m => xw[m - 1] + W - BW / 2, on = {}; notas.forEach(n => on[n.midi] = n);
     const rot = 'role="img" aria-label="Teclado' + (ch ? ' de ' + esc(ch.sym) + ': ' + esc(notas.map(n => n.label).join(' ')) : '') + '"';
-    let s = grande ? `<svg class="mkb" viewBox="0 0 ${br.length * W} ${H}" ${rot}>` : `<svg class="kb" viewBox="-1 -1 ${br.length * W + 2} ${H + 16}" ${rot}>`;
+    let s = grande ? `<svg class="mkb" viewBox="0 30 ${br.length * W} ${H - 30}" ${rot}>` : `<svg class="kb" viewBox="-1 -1 ${br.length * W + 2} ${H + 16}" ${rot}>`;
     const pretas = []; for (let m = lo; m <= hi; m++) if (preta(m) && xw[m - 1] !== undefined) pretas.push(m);
     if (grande) {
       for (const m of br) { const n = on[m]; s += `<rect class="k w${n ? ' ' + n.h : ''}" data-m="${m}" x="${xw[m] + 1}" y="1" width="${W - 2}" height="${H - 2}" rx="5"/>`;
@@ -433,7 +433,7 @@
     novaSeq(texto, { tom, nome });
     const m = $('msg'); dica(`${nome || 'Cifra'}: ${lido.secs.reduce((a, s) => a + s.bars.length, 0)} compassos ${origem}. Compare com a cifra original antes de estudar, pois pode haver erro.${capo ? ` Capotraste na ${capo}ª casa.` : ''}`, 'av');
     const fs = (Array.isArray(v.fontes) ? v.fontes : []).filter(u => /^https:\/\//.test(u)).slice(0, 3);
-    fs.forEach((u, i) => { let h; try { h = new URL(u).hostname; } catch (e) { return; } const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = h; a.style.color = '#67e8f9'; m.append(i ? ', ' : ' Fonte: ', a); });
+    fs.forEach((u, i) => { let h; try { h = new URL(u).hostname; } catch (e) { return; } const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = h; a.style.color = '#bcbaff'; m.append(i ? ', ' : ' Fonte: ', a); });
   }
   async function lerImagens(im) { dica('O Claude está lendo a imagem. Pode levar um minuto.'); receber(await pedir('As imagens são páginas de uma cifra. Transcreva os acordes exatamente como estão, sem corrigir nem completar o que não der para ler. ' + FORMATO, im), 'lidos da imagem'); }
   const urlOk = s => { try { const u = new URL(/^https?:\/\//i.test(s) ? s : 'https://' + s); return /\./.test(u.hostname) && /^https?:$/.test(u.protocol) ? u : null; } catch (e) { return null; } };

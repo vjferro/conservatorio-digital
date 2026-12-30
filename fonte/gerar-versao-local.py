@@ -19,7 +19,7 @@ for f in ['caminhos.html','academia.html','melodia.html','composicao.html']:
     s=open(B+f).read(); a='<script src="som.js"></script>'; assert s.count(a)==1
     open(B+f,'w').write(s.replace(a,'<script src="local.js"></script>\n'+a))
 R=RAIZ+'dist/Conservatorio Digital/'
-open(R+'ABRIR Conservatorio Digital.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Conservatório Digital</title><meta http-equiv="refresh" content="0;url=app/index.html"><body style="background:#070a10;color:#f1f5f9;font:16px system-ui;padding:40px">Abrindo o app. <a style="color:#fbbf24" href="app/index.html">Clique aqui se não abrir</a>.</body></html>')
+open(R+'ABRIR Conservatorio Digital.html','w').write('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Conservatório Digital</title><meta http-equiv="refresh" content="0;url=app/index.html"><body style="background:#080b17;color:#f1f5f9;font:16px system-ui;padding:40px">Abrindo o app. <a style="color:#6bb4f0" href="app/index.html">Clique aqui se não abrir</a>.</body></html>')
 open(R+'LEIA-ME.txt','w',encoding='utf-8-sig',newline='\r\n').write("""CONSERVATÓRIO DIGITAL: VERSÃO PARA WINDOWS (CHROME OU EDGE)
 
 1. Clique com o botão direito no arquivo .zip e escolha "Extrair Tudo". Não abra o app de dentro do zip.

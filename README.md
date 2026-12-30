@@ -1,5 +1,7 @@
 # Conservatório Digital
 
+![Tela do Conservatório Digital](imagens/app.png)
+
 App aberto e gratuito para tecladistas estudarem harmonia, aberturas de acordes, rearmonização e melodia, com o teclado sempre visível na tela. Criado por Vinícius Ferro. Todo o app está em português do Brasil.
 
 ## Baixar e usar no Windows

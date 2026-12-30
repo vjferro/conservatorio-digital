@@ -8,22 +8,22 @@
     const css = document.createElement('style');
     css.textContent = `
 .ab{display:inline-flex;align-items:center;gap:8px;color:#cbd5e1}
-.mi .ab-cmp{color:#fcd34d;border-color:rgba(245,158,11,.5)}
-.ab-dlg{width:min(1180px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:1px solid #334155;border-radius:24px;background:#0d121c;color:#e2e8f0;font:14px/1.45 Inter,system-ui,sans-serif;overflow:auto}
+.mi .ab-cmp{color:#a5e6ea;border-color:rgba(82,196,212,.6)}
+.ab-dlg{width:min(1800px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 24px);margin:auto;padding:0;border:1px solid #3a4570;border-radius:24px;background:#0f1425;color:#e2e8f0;font:14px/1.45 Inter,system-ui,sans-serif;overflow:auto}
 .ab-dlg::backdrop{background:rgba(2,6,12,.78)}
 .ab-dlg *{box-sizing:border-box}
-.ab-top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 20px;background:#0d121c;border-bottom:1px solid #1e293b}
-.ab-top h2{margin:0;font:800 20px/1.2 Inter,sans-serif;color:#fff}.ab-top h2 b{font-family:'JetBrains Mono',monospace;color:#fbbf24}
+.ab-top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 20px;background:#0f1425;border-bottom:1px solid #262f50}
+.ab-top h2{margin:0;font:800 20px/1.2 Inter,sans-serif;color:#fff}.ab-top h2 b{font-family:'JetBrains Mono',monospace;color:#f8cb57}
 .ab-top p{margin:4px 0 0;color:#94a3b8;font-size:13px;max-width:70ch}
-.ab-dlg button{font:700 13px Inter,sans-serif;min-height:38px;padding:6px 13px;border-radius:12px;border:1px solid #334155;background:#070a10;color:#e2e8f0;cursor:pointer}
-.ab-dlg button:hover{background:#161f30}.ab-dlg button:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+.ab-dlg button{font:700 13px Inter,sans-serif;min-height:38px;padding:6px 13px;border-radius:12px;border:1px solid #3a4570;background:#080b17;color:#e2e8f0;cursor:pointer}
+.ab-dlg button:hover{background:#1a2140}.ab-dlg button:focus-visible{outline:2px solid #7cc8ee;outline-offset:2px}
 .ab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;padding:18px 20px}
-.ab-c{display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid #1e293b;border-radius:18px;background:#0a0f18}
-.ab-c.uso{border-color:#f59e0b}.ab-c h3{margin:0;font:800 16px Inter,sans-serif;color:#fff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ab-c h3 span{font:700 11px Inter,sans-serif;color:#fcd34d;border:1px solid rgba(245,158,11,.5);border-radius:8px;padding:2px 7px}
+.ab-c{display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid #262f50;border-radius:18px;background:#0a0f1f}
+.ab-c.uso{border-color:#4cc3cf}.ab-c h3{margin:0;font:800 16px Inter,sans-serif;color:#fff;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ab-c h3 span{font:700 11px Inter,sans-serif;color:#a5e6ea;border:1px solid rgba(82,196,212,.6);border-radius:8px;padding:2px 7px}
 .ab-c p{margin:0;color:#94a3b8;font-size:13px}.ab-c svg{width:100%;height:auto;display:block}
-.ab-n{font:12.5px/1.6 'JetBrains Mono',monospace}.ab-n i{font-style:normal;font-weight:700}.ab-n .l{color:#67e8f9}.ab-n .r{color:#fcd34d}.ab-n small{color:#94a3b8}
-.ab-b{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.ab-dlg .ab-b .usar{background:#f59e0b;border-color:#f59e0b;color:#070a10}.ab-dlg .ab-b .usar:hover{background:#fbbf24}
+.ab-n{font:12.5px/1.6 'JetBrains Mono',monospace}.ab-n i{font-style:normal;font-weight:700}.ab-n .l{color:#bcbaff}.ab-n .r{color:#fbdc85}.ab-n small{color:#94a3b8}
+.ab-b{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}.ab-dlg .ab-b .usar{background:linear-gradient(100deg,#6bb4f0,#34d3b4);border-color:transparent;color:#080b17}.ab-dlg .ab-b .usar:hover{background:linear-gradient(100deg,#8ac6f7,#5fe3c9)}
 .ab-nao{padding:0 20px 18px;margin:0;color:#94a3b8;font-size:13px}`;
     document.head.appendChild(css);
 
@@ -43,10 +43,10 @@
     function teclado(v, lo, hi) {
       const W = 20, H = 88, BW = 12, BH = 55, x = {}, br = []; for (let m = lo; m <= hi; m++) if (!preta(m)) { x[m] = br.length * W; br.push(m); }
       const on = {}; for (const h of ['lh', 'rh']) { const f = A.dedos(h, v[h].map(n => n.midi)); v[h].forEach((n, i) => { on[n.midi] = { h, d: f ? f.d[i] : '' }; }); }
-      const cor = o => o ? (o.h === 'lh' ? '#22d3ee' : '#f59e0b') : null; let s = `<svg viewBox="-1 -1 ${br.length * W + 2} ${H + 15}" role="img" aria-label="Teclado: ${esc(v.lh.concat(v.rh).map(n => n.label).join(' '))}">`;
-      const bola = (cx, cy, d) => `<circle cx="${cx}" cy="${cy}" r="7" fill="#070a10"/><text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="10" fill="#fff">${d}</text>`;
-      for (const m of br) { s += `<rect x="${x[m]}" y="0" width="${W}" height="${H}" rx="2" fill="${cor(on[m]) || '#f8fafc'}" stroke="#334155"/>`; if (on[m]) s += bola(x[m] + W / 2, H - 12, on[m].d); if (m % 12 === 0) s += `<text x="${x[m] + W / 2}" y="${H + 11}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#94a3b8">C${m / 12 - 1}</text>`; }
-      for (let m = lo; m <= hi; m++) if (preta(m) && x[m - 1] !== undefined) { const bx = x[m - 1] + W - BW / 2; s += `<rect x="${bx}" y="0" width="${BW}" height="${BH}" rx="1.5" fill="${cor(on[m]) || '#0f172a'}" stroke="#334155"/>`; if (on[m]) s += bola(bx + BW / 2, BH - 10, on[m].d); }
+      const cor = o => o ? (o.h === 'lh' ? '#8f8bff' : '#f2b92f') : null; let s = `<svg viewBox="-1 -1 ${br.length * W + 2} ${H + 15}" role="img" aria-label="Teclado: ${esc(v.lh.concat(v.rh).map(n => n.label).join(' '))}">`;
+      const bola = (cx, cy, d) => `<circle cx="${cx}" cy="${cy}" r="7" fill="#080b17"/><text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="10" fill="#fff">${d}</text>`;
+      for (const m of br) { s += `<rect x="${x[m]}" y="0" width="${W}" height="${H}" rx="2" fill="${cor(on[m]) || '#f8fafc'}" stroke="#3a4570"/>`; if (on[m]) s += bola(x[m] + W / 2, H - 12, on[m].d); if (m % 12 === 0) s += `<text x="${x[m] + W / 2}" y="${H + 11}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#94a3b8">C${m / 12 - 1}</text>`; }
+      for (let m = lo; m <= hi; m++) if (preta(m) && x[m - 1] !== undefined) { const bx = x[m - 1] + W - BW / 2; s += `<rect x="${bx}" y="0" width="${BW}" height="${BH}" rx="1.5" fill="${cor(on[m]) || '#0f172a'}" stroke="#3a4570"/>`; if (on[m]) s += bola(bx + BW / 2, BH - 10, on[m].d); }
       return s + '</svg>';
     }
 

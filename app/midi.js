@@ -16,21 +16,21 @@
     css.textContent = `
 .mi{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 6px;font:12.5px/1.3 Inter,system-ui,sans-serif;color:#cbd5e1}
 .mi *{box-sizing:border-box}
-.mi button,.mi select{font:inherit;font-weight:700;min-height:36px;padding:5px 12px;border-radius:12px;border:1px solid #334155;background:#070a10;color:#e2e8f0;cursor:pointer;width:auto}
-.mi button:hover{background:#161f30}.mi button:disabled{opacity:.45;cursor:default}
-.mi select{color:#67e8f9;padding:5px 8px;max-width:210px}.mi select option{background:#0d121c;color:#f1f5f9}
-.mi button:focus-visible,.mi select:focus-visible,.mi input:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
-.mi label{display:inline-flex;align-items:center;gap:6px}.mi input{accent-color:#f59e0b;width:16px;height:16px;margin:0}
-.mi .mi-prat{background:#34d399;border-color:#34d399;color:#04130d}.mi .mi-prat:hover{background:#6ee7b7}
+.mi button,.mi select{font:inherit;font-weight:700;min-height:36px;padding:5px 12px;border-radius:12px;border:1px solid #3a4570;background:#080b17;color:#e2e8f0;cursor:pointer;width:auto}
+.mi button:hover{background:#1a2140}.mi button:disabled{opacity:.45;cursor:default}
+.mi select{color:#9fd3f7;padding:5px 8px;max-width:210px}.mi select option{background:#0f1425;color:#f1f5f9}
+.mi button:focus-visible,.mi select:focus-visible,.mi input:focus-visible{outline:2px solid #7cc8ee;outline-offset:2px}
+.mi label{display:inline-flex;align-items:center;gap:6px}.mi input{accent-color:#4cc3cf;width:16px;height:16px;margin:0}
+.mi .mi-prat{background:#34d3b4;border-color:#34d3b4;color:#04130d}.mi .mi-prat:hover{background:#86e8d3}
 .mi .mi-prat[aria-pressed=true]{background:rgba(244,63,94,.2);border-color:rgba(244,63,94,.45);color:#fda4af}
-.mi-con[data-e=ok]{border-color:rgba(52,211,153,.55)!important;color:#6ee7b7!important}
-.mi-lin{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px;border-radius:12px;background:#0b1220;border:1px solid #1e293b;font-size:14px;min-height:40px}
-.mi-lin.certo{background:rgba(16,185,129,.18);border-color:#34d399}.mi-lin[hidden],.mi [hidden]{display:none!important}
-.mi-lin b{font-family:'JetBrains Mono',monospace;color:#fff}.mi-lin .f{color:#fcd34d}.mi-lin .r{color:#fda4af}.mi-lin .o{color:#6ee7b7}
+.mi-con[data-e=ok]{border-color:rgba(52,211,180,.55)!important;color:#86e8d3!important}
+.mi-lin{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 12px;border-radius:12px;background:#0c1122;border:1px solid #262f50;font-size:14px;min-height:40px}
+.mi-lin.certo{background:rgba(39,191,161,.18);border-color:#34d3b4}.mi-lin[hidden],.mi [hidden]{display:none!important}
+.mi-lin b{font-family:'JetBrains Mono',monospace;color:#fff}.mi-lin .f{color:#fbdc85}.mi-lin .r{color:#fda4af}.mi-lin .o{color:#86e8d3}
 .mi-lin button{min-height:32px;padding:3px 10px}
 .mi-lin>span{min-width:0;overflow-wrap:anywhere}
-.mk-falta{stroke:#070a10!important;stroke-width:3!important;animation:mkp 1.1s ease-in-out infinite}
-@keyframes mkp{50%{fill-opacity:.4}}
+.mk-falta{stroke:#080b17!important;stroke-width:3!important;animation:mkp 1.1s ease-in-out infinite}
+@keyframes mkp{50%{fill:var(--mk)}}
 .mk-ov{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.mk-falta{animation:none}}
 html.dock-min .mi select,html.dock-min .mi label{display:none}`;
@@ -53,7 +53,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     let teclas = new Map(), alvos = [];
     function mapear() {
       teclas = new Map();
-      caixa.querySelectorAll('rect').forEach(r => { const on = /\((\d+)\)/.exec(r.getAttribute('onclick') || ''); const m = r.dataset.m !== undefined ? +r.dataset.m : on ? +on[1] : null; if (m !== null) teclas.set(m, r); });
+      caixa.querySelectorAll('rect').forEach(r => { const on = /\((\d+)\)/.exec(r.getAttribute('onclick') || ''); const m = r.dataset.m !== undefined ? +r.dataset.m : on ? +on[1] : null; if (m !== null) { teclas.set(m, r); const c = r.classList, f = r.getAttribute('fill'); r.style.setProperty('--mk', f === '#8683f8' || f === '#6a66dd' || ['lh', 'tn', 'ap'].some(x => c.contains(x)) ? '#d9d8ff' : c.contains('av') ? '#fbcdd6' : '#fdeab5'); } });
     }
     const alvoDe = it => !!it && Array.isArray(it.alvo); // na Composição, alvo é só uma marca do acorde de chegada
     const centro = r => +r.getAttribute('x') + r.getAttribute('width') / 2;
@@ -88,12 +88,12 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       caixa.querySelectorAll('.mk-ov').forEach(e => e.remove());
       teclas.forEach((r, m) => {
         const alvo = alvos.find(x => x.m === m), ok = alvo && T.some(t => casa(t, m)), aperta = T.includes(m), certa = aperta && alvos.some(x => casa(m, x.m));
-        r.style.fill = ok || certa ? '#22c55e' : aperta ? (alvos.length ? '#f43f5e' : '#fbbf24') : prat && alvoDe(prat.itens[prat.i]) && !alvo ? (preta(m) ? '#0f172a' : '#f8fafc') : '';
+        r.style.fill = ok || certa ? '#22c55e' : aperta ? (alvos.length ? '#f43f5e' : '#f8cb57') : prat && alvoDe(prat.itens[prat.i]) && !alvo ? (preta(m) ? '#0f172a' : '#f8fafc') : '';
         r.classList.toggle('mk-falta', !!(prat && !pausada && alvo && !ok));
         if (alvo && alvo.dedo && cf.dedos) {
           const w = +r.getAttribute('width'), H = +r.getAttribute('height'), k = preta(m) ? w * .4 : w * .27, bh = Math.max(...[...teclas].filter(([n]) => preta(n)).map(([, e]) => +e.getAttribute('height')));
-          const y = preta(m) ? k + H * .14 : bh + k + 1, g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'mk-ov');
-          g.innerHTML = `<circle cx="${centro(r)}" cy="${y}" r="${k}" fill="#070a10" stroke="#fff" stroke-width="1"/><text x="${centro(r)}" y="${y}" dy=".36em" text-anchor="middle" style="fill:#fff;font:800 ${k * 1.35}px Inter,sans-serif">${alvo.dedo}</text>`;
+          const topo = r.ownerSVGElement.viewBox.baseVal.y, y = preta(m) ? topo + k + H * (topo ? .07 : .14) : bh + k + 1, g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'mk-ov');
+          g.innerHTML = `<circle cx="${centro(r)}" cy="${y}" r="${k}" fill="#080b17" stroke="#fff" stroke-width="1"/><text x="${centro(r)}" y="${y}" dy=".36em" text-anchor="middle" style="fill:#fff;font:800 ${k * 1.35}px Inter,sans-serif">${alvo.dedo}</text>`;
           caixa.querySelector('svg').appendChild(g);
         }
       });

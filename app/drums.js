@@ -188,30 +188,30 @@
   css.textContent = `
 .dr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 0 8px;font-family:Inter,system-ui,sans-serif}
 .dr *{box-sizing:border-box}
-.dr-box{display:flex;align-items:center;gap:8px;background:#070a10;border:1px solid #1e293b;border-radius:12px;padding:5px 10px;min-height:36px;font-size:12px;color:#94a3b8}
+.dr-box{display:flex;align-items:center;gap:8px;background:#080b17;border:1px solid #262f50;border-radius:12px;padding:5px 10px;min-height:36px;font-size:12px;color:#94a3b8}
 .dr-lab{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8}
-.dr select{font:inherit;font-size:12.5px;font-weight:700;color:#67e8f9;background:transparent;border:0;border-radius:6px;padding:2px 4px;width:auto;max-width:210px;cursor:pointer}
-.dr select option,.dr select optgroup{background:#0d121c;color:#f1f5f9}
+.dr select{font:inherit;font-size:12.5px;font-weight:700;color:#9fd3f7;background:transparent;border:0;border-radius:6px;padding:2px 4px;width:auto;max-width:210px;cursor:pointer}
+.dr select option,.dr select optgroup{background:#0f1425;color:#f1f5f9}
 .dr-sig{font-family:'JetBrains Mono',monospace;font-size:11px;color:#64748b;white-space:nowrap}
-.dr-btn{font:inherit;font-size:12.5px;font-weight:700;min-height:36px;padding:5px 12px;border-radius:12px;border:1px solid #334155;background:#070a10;color:#e2e8f0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.dr-btn:hover{background:#161f30}
-.dr-btn:focus-visible,.dr select:focus-visible,.dr input:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
-.dr-play{background:#f59e0b;border-color:#f59e0b;color:#070a10;min-width:104px;justify-content:center}
-.dr-play:hover{background:#fbbf24}
+.dr-btn{font:inherit;font-size:12.5px;font-weight:700;min-height:36px;padding:5px 12px;border-radius:12px;border:1px solid #3a4570;background:#080b17;color:#e2e8f0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dr-btn:hover{background:#1a2140}
+.dr-btn:focus-visible,.dr select:focus-visible,.dr input:focus-visible{outline:2px solid #7cc8ee;outline-offset:2px}
+.dr-play{background:linear-gradient(100deg,#6bb4f0,#34d3b4);border-color:transparent;color:#080b17;min-width:104px;justify-content:center}
+.dr-play:hover{background:linear-gradient(100deg,#8ac6f7,#5fe3c9)}
 .dr-play[aria-pressed=true]{background:rgba(244,63,94,.2);border-color:rgba(244,63,94,.45);color:#fda4af}
-.dr-seg{display:inline-flex;border:1px solid #334155;border-radius:12px;overflow:hidden}
-.dr-seg button{font:inherit;font-size:12px;font-weight:700;min-height:34px;padding:4px 10px;border:0;background:#070a10;color:#cbd5e1;cursor:pointer}
-.dr-seg button+button{border-left:1px solid #334155}
-.dr-seg button[aria-pressed=true]{background:rgba(245,158,11,.18);color:#fcd34d}
-.dr-fill[aria-pressed=true]{border-color:rgba(6,182,212,.5);color:#67e8f9;background:rgba(6,182,212,.12)}
+.dr-seg{display:inline-flex;border:1px solid #3a4570;border-radius:12px;overflow:hidden}
+.dr-seg button{font:inherit;font-size:12px;font-weight:700;min-height:34px;padding:4px 10px;border:0;background:#080b17;color:#cbd5e1;cursor:pointer}
+.dr-seg button+button{border-left:1px solid #3a4570}
+.dr-seg button[aria-pressed=true]{background:rgba(82,196,212,.22);color:#a5e6ea}
+.dr-fill[aria-pressed=true]{border-color:rgba(134,131,248,.5);color:#bcbaff;background:rgba(134,131,248,.12)}
 .dr-steps{display:flex;gap:3px;align-items:center}
-.dr-steps i{width:7px;height:14px;border-radius:3px;background:#1e293b;display:block}
-.dr-steps i.beat{background:#334155}
-.dr-steps i.on{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.6)}
-.dr-steps.fill i.on{background:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.6)}
-.dr input[type=range]{width:60px;accent-color:#f59e0b}
+.dr-steps i{width:7px;height:14px;border-radius:3px;background:#262f50;display:block}
+.dr-steps i.beat{background:#3a4570}
+.dr-steps i.on{background:#f2b92f;box-shadow:0 0 8px rgba(242,185,47,.6)}
+.dr-steps.fill i.on{background:#8f8bff;box-shadow:0 0 8px rgba(143,139,255,.6)}
+.dr input[type=range]{width:60px;accent-color:#4cc3cf}
 .dr-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;cursor:pointer}
-.dr-chk input{accent-color:#f59e0b;width:15px;height:15px}
+.dr-chk input{accent-color:#4cc3cf;width:15px;height:15px}
 @media(max-width:700px){.dr-sig,.dr-steps{display:none}.dr select{max-width:150px}}`;
   document.head.appendChild(css);
 

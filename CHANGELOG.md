@@ -2,6 +2,14 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v16 (2026-12-30)
+- Novo logo, com o símbolo no cabeçalho e no ícone da aba, e título redesenhado com a assinatura de Vinícius Ferro ao lado.
+- Cores do app tiradas do logo: azul e verde nos botões e itens selecionados, azul-violeta na mão esquerda, amarelo na mão direita e nos destaques.
+- Cabeçalho reorganizado: as subseções ficam abaixo das seções, e o logo e o título estão maiores.
+- O conteúdo e o teclado fixo ocupam toda a largura da página, com teclados de acordes maiores em telas grandes.
+- Correção: no Praticar, as teclas que faltam agora piscam clareando, sem esconder a nota.
+- Correção: a Sala de aula abria vazia ao entrar direto pela aba.
+
 ## v15 (2026-12-30)
 - Praticar em ciclos: ao chegar no fim, a prática volta ao começo sozinha e só termina no botão Parar prática. A linha de aviso mostra o número do ciclo.
 - A prática continua ligada ao trocar de acorde, tom, abertura ou área. Quando o app toca a música, ela faz uma pausa e volta quando o som para.

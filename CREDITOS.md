@@ -8,6 +8,7 @@ A licença MIT deste repositório vale para o código próprio do projeto. Os it
 | Motor de som | `app/som.js`, `app/spessasynth_processor.min.js` | [SpessaSynth](https://github.com/spessasus/spessasynth_lib), Apache 2.0 |
 | Leitura de PDF | `app/pdf.min.js`, `app/pdf.worker.min.js` | [PDF.js](https://github.com/mozilla/pdf.js) 3.11.174, Mozilla, Apache 2.0 |
 | Visual da área Aulas | carregado da internet | [Tailwind CSS](https://tailwindcss.com), MIT |
-| Letras | carregadas da internet | Inter e JetBrains Mono, SIL Open Font License |
+| Logo | `app/index.html`, `imagens/logo.webp` | Criado por Vinícius Ferro com o Gemini |
+| Letras | carregadas da internet | Inter, JetBrains Mono e Montserrat, SIL Open Font License |
 
 A área Aulas foi inspirada nos conteúdos públicos de Tiago Mallen, Thiago Rosário e @Thiaguinhokeys. Cada aula traz o link do vídeo ou canal original. O projeto não tem vínculo com eles.
