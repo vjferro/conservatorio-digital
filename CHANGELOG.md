@@ -2,6 +2,14 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## 1.0.21 (2026-12-31)
+- Versão para Windows
+  - Ícone com o logo do Conservatório Digital.
+  - Novo arquivo `CRIAR ATALHO com o logo.bat`: cria o atalho do app com o logo na área de trabalho e na pasta.
+  - O LEIA-ME mostra o número da versão.
+- Repositório
+  - As versões passam a ter três números e a lista de mudanças separada por área.
+
 ## v20 (2026-12-31)
 - Aula 25 refeita a partir da transcrição do vídeo: tom de C# (Db) Maior, tríades abertas com apogiatura nos graus I, IV e V, ii grau em m7 aberto e acordes add9 com a 3ª no baixo no lugar de iii, vi e vii.
 - As aberturas dessa aula são tocadas exatamente como no vídeo, sem o ajuste automático das mãos.

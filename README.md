@@ -9,6 +9,7 @@ App aberto e gratuito para tecladistas estudarem harmonia, aberturas de acordes,
 1. Baixe [Conservatorio-Digital-Windows.zip](baixar/Conservatorio-Digital-Windows.zip) (na página do arquivo, clique no botão de download).
 2. Clique nele com o botão direito e escolha **Extrair Tudo**.
 3. Abra `ABRIR Conservatorio Digital.html` no Chrome ou no Edge.
+4. Se quiser um ícone com o logo, dê dois cliques em `CRIAR ATALHO com o logo.bat`. O atalho aparece na área de trabalho e na pasta.
 
 Não precisa instalar nada. Para usar um teclado MIDI, ligue o cabo USB antes de abrir o app, clique em **Conectar teclado MIDI** e permita o acesso.
 
