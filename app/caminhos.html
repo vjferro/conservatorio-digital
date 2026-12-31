@@ -187,7 +187,9 @@ select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid 
 .lcard .ltitle{color:#fff;font-weight:700}
 .eyebrow{color:var(--amber-hi)}
 .kchip{background:#080b17;border:1px solid #3a4570;border-radius:8px;color:#cbd5e1;font-weight:700}
-.kchip[aria-pressed="true"]{background:var(--target);border-color:var(--target);color:#080b17}
+.kchip[aria-pressed="true"]{background:linear-gradient(100deg,#6bb4f0,#34d3b4);border-color:transparent;color:#080b17}
+.kchip.feito:not([aria-pressed="true"]){border-color:var(--target);color:var(--target)}
+.kchip small{font-size:10px;margin-left:3px}
 .tw table{color:var(--fg)} .tw th{color:var(--muted)}
 summary{color:#fff}
 @media (max-width:520px){.wrap>header{padding:20px;border-radius:20px}}
@@ -301,8 +303,9 @@ body{margin-left:0;margin-right:0;padding-left:clamp(16px,2.2vw,44px);padding-ri
   <div id="view-licoes" class="view" hidden>
     <form class="panel lpanel" onsubmit="return false">
       <div class="field"><label for="lkey">Tom da lição</label><select id="lkey"></select></div>
-      <button type="button" class="btn" id="lnext">Próximo tom no ciclo de 4ªs →</button>
-      <p class="fn" style="margin:0">Os exercícios são gerados por regra em qualquer tom. Marque cada tom que você já tocou sem errar.</p>
+      <div class="field"><label for="lord">Ordem dos tons</label><select id="lord"><option value="4">Ciclo das quartas (C, F, Bb)</option><option value="5">Ciclo das quintas (C, G, D)</option></select></div>
+      <button type="button" class="btn" id="lnext" style="justify-content:center">Próximo tom →</button>
+      <p class="fn" style="margin:0">Os exercícios são gerados por regra em qualquer tom. Em cada exercício, escolha o tom no ciclo e a sequência muda na hora. Marque os tons que você já tocou sem errar.</p>
     </form>
     <h2 class="sec">Lista de técnicas</h2>
     <div class="lindex" id="lindex"></div>
@@ -1189,6 +1192,7 @@ if(!st.lkey) st.lkey='C'; if(!st.lesson) st.lesson='quartais';
 $('lkey').value=st.lkey;
 let prog={}; try{ prog=JSON.parse(localStorage.getItem('licoes-prog')||'{}')||{}; }catch(e){}
 const saveProg=()=>{ try{ localStorage.setItem('licoes-prog',JSON.stringify(prog)); }catch(e){} };
+const ordemTons=()=>st.lord==='5'?[CIRCLE[0]].concat(CIRCLE.slice(1).reverse()):CIRCLE;
 const norm=k=>({'Db':'Db','C#':'Db','Gb':'Gb','F#':'Gb','A#':'Bb','D#':'Eb','G#':'Ab'}[k]||k);
 function lvl(a,b){
   const out=[];
@@ -1221,8 +1225,9 @@ function renderLessons(){
       <p class="why">${ex.how}</p>
       <div class="prog">${ch.map(c=>`<span>${c.sym}</span>`).join('<span class="arr">→</span>')}</div>
       <div class="fing"><b>Andamento:</b> ${ex.bpm}</div>
+      <div class="track" role="group" aria-label="Tom do exercício"><span class="fn">Tocar em (ciclo das ${st.lord==='5'?'quintas':'quartas'}):</span>${ordemTons().map(k=>`<button type="button" class="kchip${done.includes(k)?' feito':''}" data-tom="${ei}:${k}" aria-pressed="${k===norm(st.lkey)}"${done.includes(k)?` aria-label="${k}, feito"`:''}>${k}${done.includes(k)?'<small>✓</small>':''}</button>`).join('')}
+        <button type="button" class="btn ghost" data-track="${ei}:${norm(st.lkey)}" aria-pressed="${done.includes(norm(st.lkey))}">${done.includes(norm(st.lkey))?`Desmarcar ${norm(st.lkey)}`:`✓ Marcar ${norm(st.lkey)} como feito`}</button><span class="fn">${done.length}/12 tons feitos</span></div>
       <div class="chords">${chords}</div>
-      <div class="track"><span class="fn">Feito nos tons (ciclo de 4ªs):</span>${CIRCLE.map(k=>`<button type="button" class="kchip" data-track="${ei}:${k}" aria-pressed="${done.includes(k)}">${k}</button>`).join('')}<span class="fn">${done.length}/12</span></div>
     </article>`;}).join('');
   $('lesson').innerHTML=`<div class="lhead"><h2>${L.title}</h2><div class="tagrow">${L.tags.map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">${L.level}</span></div></div>
     <div class="lgrid">
@@ -1233,10 +1238,24 @@ function renderLessons(){
   $('lesson')._data=L;
 }
 $('lindex').addEventListener('click',e=>{ const b=e.target.closest('[data-lesson]'); if(!b) return; st.lesson=b.dataset.lesson; save(); renderLessons(); $('lesson').scrollIntoView({behavior:'smooth',block:'start'}); });
-$('lkey').addEventListener('change',()=>{ st.lkey=$('lkey').value; save(); renderLessons(); });
-$('lnext').addEventListener('click',()=>{ const i=CIRCLE.indexOf(norm(st.lkey)); st.lkey=CIRCLE[(i+1)%12]; save(); renderLessons(); });
+/* troca o tom da lição: sequência, teclado fixo e Praticar acompanham; ei = exercício em que a pessoa clicou */
+function mudaTom(k,ei){
+  const tocava=!!document.querySelector('#lesson .chord.playing'), u=ultimo||{};
+  if(ei===undefined) ei=u.lseq!==undefined?+u.lseq:u.lplay!==undefined?+u.lplay.split(':')[0]:0;
+  st.lkey=k; save(); renderLessons();
+  const L=$('lesson')._data; if(!L.ex[ei]) ei=0; ultimo={lseq:String(ei)};
+  const ch=voiceLesson(L.ex[ei],st.lkey);
+  if(tocava) playSeq([...document.querySelectorAll(`[data-ex="${ei}"] .chord`)],ch); else showDock(ch[0]);
+  if(window.Midi) Midi.refazer();
+}
+$('lkey').addEventListener('change',()=>mudaTom($('lkey').value));
+$('lord').value=st.lord==='5'?'5':'4';
+$('lord').addEventListener('change',()=>{ st.lord=$('lord').value; save(); renderLessons(); });
+$('lnext').addEventListener('click',()=>{ const o=ordemTons(); mudaTom(o[(o.indexOf(norm(st.lkey))+1)%12]); });
 $('lesson').addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return; const L=$('lesson')._data;
+  if(b.dataset.tom){ const [ei,k]=b.dataset.tom.split(':'); const y=b.getBoundingClientRect().top; mudaTom(k,+ei);
+    const n=$('lesson').querySelector(`[data-tom="${ei}:${k}"]`); if(n){ scrollBy(0,n.getBoundingClientRect().top-y); n.focus({preventScroll:true}); } return; }
   if(b.dataset.track){ const [ei,k]=b.dataset.track.split(':'); const id=L.id+':'+ei; const arr=prog[id]||[]; prog[id]=arr.includes(k)?arr.filter(x=>x!==k):arr.concat(k); saveProg(); renderLessons(); return; }
   if(b.dataset.lseq!==undefined){ const ei=+b.dataset.lseq; const card=b.closest('.card'); playSeq([...card.querySelectorAll('.chord')], voiceLesson(L.ex[ei],st.lkey)); }
   else if(b.dataset.lplay){ const [ei,i]=b.dataset.lplay.split(':').map(Number); playSeq([b.closest('.chord')],[voiceLesson(L.ex[ei],st.lkey)[i]]); }

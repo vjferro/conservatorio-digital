@@ -2,6 +2,13 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v18 (2026-12-31)
+- Lições de técnica: escolher um tom no ciclo dentro de cada exercício agora muda a sequência de acordes, os teclados, o teclado fixo e o Praticar. Antes, o clique só marcava o tom como feito.
+- Ordem dos tons por ciclo das quartas ou ciclo das quintas, também no botão Próximo tom. Marcar o tom como feito virou um botão próprio.
+- Dedilhados: o exercício de ciclo de 4ªs começa no tom escolhido e passa pelos 12 tons.
+- Aulas 26 a 34 com o link do vídeo e a duração de cada uma. A aula 30 passa a se chamar "Shell & Rootless Voicings: Destravando o Campo Harmônico".
+- Novo teste: `testes/tons-licoes.js`.
+
 ## v17 (2026-12-31)
 - Dez aulas novas, da 25 à 34, inspiradas em Lucas Mota (Tocando Jazz): campo harmônico gospel, sliding voicings, clusters, cadência backdoor, cadeia de dominantes, rootless voicings, menor melódica, introduções em Eb, apogiaturas e worship minimalista. O catálogo passa a ter 34 lições.
 - Bloco de créditos no fim do catálogo, com links para os professores e canais de referência.

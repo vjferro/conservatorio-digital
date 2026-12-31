@@ -230,7 +230,7 @@
     { t: 'Escala em ritmo pontuado', how: 'Toque a escala longo-curto e depois curto-longo. Isso firma a passagem do polegar e iguala os dedos.', pont: true, seq: (S) => S.concat(S.slice(0, -1).reverse()), bpm: '70 bpm' },
     { t: 'Escala em 3ªs', how: 'Notas da escala de 3ª em 3ª (1-3, 2-4, 3-5...). Mantém a mão em posição e treina saltos pequenos.', seq: (S) => padrao('tercas', S), bpm: '72 bpm em colcheias' },
     { t: 'Grupos de 4 com acento', how: 'Acentue a primeira de cada grupo de 4. Treina controle de dinâmica e regularidade.', acento: 4, seq: (S) => padrao('g4', S), bpm: '80 bpm em semicolcheias (comece em 60)' },
-    { t: 'Ciclo de 4ªs nos 12 tons', how: 'Toque a escala maior de C, depois F, Bb, Eb... uma oitava cada, sem parar o metrônomo. Plano: 60 bpm em colcheias; suba 4 bpm por semana até 120.', ciclo: true, bpm: '60 a 120 bpm' }
+    { t: 'Ciclo de 4ªs nos 12 tons', how: 'Comece no tom escolhido e siga por quartas (de C vai para F, Bb, Eb...), uma oitava de escala maior cada, sem parar o metrônomo. Plano: 60 bpm em colcheias; suba 4 bpm por semana até 120.', ciclo: true, bpm: '60 a 120 bpm' }
   ];
   function renderDed() {
     const v = $('view-dedilhados'), t = st.dedTom;
@@ -272,7 +272,7 @@
     $('d-play').onclick = maos;
     v.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => {
       const x = EXERC[+b.dataset.ex]; const evs = [];
-      if (x.ciclo) { let at = 0; for (const k of ['C', 'F', 'Bb', 'Eb', 'Ab', 'Db']) { const s = M.notasEscala(k, M.ESCALAS[0].g, baseMidi(k), 1); s.forEach(n => { evs.push({ midi: n.midi, at, dur: 0.5 }); at += 0.5; }); } }
+      if (x.ciclo) { let at = 0; const i0 = baseMidi(t) % 12; for (let j = 0; j < 12; j++) { const k = TONS.find(x => baseMidi(x) % 12 === (i0 + 5 * j) % 12); const s = M.notasEscala(k, M.ESCALAS[0].g, baseMidi(k), 1); s.forEach(n => { evs.push({ midi: n.midi, at, dur: 0.5 }); at += 0.5; }); } }
       else { const S2 = M.notasEscala(t, M.ESCALAS[0].g, baseMidi(t), 2); const seq = x.seq(S2); let at = 0;
         seq.forEach((n, i) => { const d = x.pont ? (i % 2 === 0 ? 0.75 : 0.25) : x.acento ? 0.25 : 0.5; evs.push({ midi: n.midi, at, dur: d, vel: x.acento && i % x.acento === 0 ? 118 : 82 }); at += d; }); }
       tocar(evs, { ...ctxD, sym: x.t, replay: () => b.click() });
