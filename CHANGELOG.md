@@ -2,6 +2,14 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v17 (2026-12-31)
+- Dez aulas novas, da 25 à 34, inspiradas em Lucas Mota (Tocando Jazz): campo harmônico gospel, sliding voicings, clusters, cadência backdoor, cadeia de dominantes, rootless voicings, menor melódica, introduções em Eb, apogiaturas e worship minimalista. O catálogo passa a ter 34 lições.
+- Bloco de créditos no fim do catálogo, com links para os professores e canais de referência.
+- Nas aulas novas, as duas mãos mudam de tom juntas, para manter o desenho do acorde nos 12 tons.
+- Os contadores de lições seguem o tamanho do catálogo.
+- Correção: ao mudar o tom, algumas palavras dos textos das aulas eram trocadas como se fossem notas (Dó, Empréstimo, Dórico), e nomes por extenso não acompanhavam o tom.
+- Novo teste do catálogo: `testes/aulas.js` confere campos, notas e cifras nos 12 tons.
+
 ## v16 (2026-12-30)
 - Novo logo, com o símbolo no cabeçalho e no ícone da aba, e título redesenhado com a assinatura de Vinícius Ferro ao lado.
 - Cores do app tiradas do logo: azul e verde nos botões e itens selecionados, azul-violeta na mão esquerda, amarelo na mão direita e nos destaques.

@@ -11,4 +11,4 @@ A licença MIT deste repositório vale para o código próprio do projeto. Os it
 | Logo | `app/index.html`, `imagens/logo.webp` | Criado por Vinícius Ferro com o Gemini |
 | Letras | carregadas da internet | Inter, JetBrains Mono e Montserrat, SIL Open Font License |
 
-A área Aulas foi inspirada nos conteúdos públicos de Tiago Mallen, Thiago Rosário e @Thiaguinhokeys. Cada aula traz o link do vídeo ou canal original. O projeto não tem vínculo com eles.
+A área Aulas foi inspirada nos conteúdos públicos de Tiago Mallen (lição 1), @Thiaguinhokeys (lições 2 a 22), Thiago Rosário (lições 23 e 24 e clichês) e Lucas Mota, do canal Tocando Jazz (lições 25 a 34). Cada aula traz o link do vídeo ou canal original, e o app mostra os créditos no fim do catálogo. O projeto não tem vínculo com eles.

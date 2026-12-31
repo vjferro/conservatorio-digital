@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keys Academy Studio | Catálogo de 24 Lições &amp; Dicionário de Acordes</title>
+  <title>Keys Academy Studio | Catálogo de 34 Lições &amp; Dicionário de Acordes</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,7 +112,7 @@
         <button id="tab-catalog" onclick="switchView('catalog')"
                 class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 bg-amber-500 text-studio-950 shadow">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-          <span>Catálogo (24 Lições)</span>
+          <span>Catálogo (<span data-total-licoes>34</span> Lições)</span>
         </button>
 
         <button id="tab-classroom" onclick="switchView('classroom')"
@@ -165,11 +165,11 @@
               Trilha Completa de Teclado Moderno
             </span>
             <span class="px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
-              Inspirado em @Thiaguinhokeys, Thiago Rosário &amp; Tiago Mallen
+              Inspirado em @Thiaguinhokeys, Thiago Rosário, Tiago Mallen &amp; Lucas Mota
             </span>
           </div>
           <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-            Catálogo de Estudos: <span class="text-amber-400">24 Lições Práticas</span>
+            Catálogo de Estudos: <span class="text-amber-400"><span data-total-licoes>34</span> Lições Práticas</span>
           </h1>
           <p class="text-slate-400 text-sm sm:text-base mt-2 leading-relaxed">
             Domine acordes de passagem, Movimento 1-2 com Drop 2, Walk-Ups gospel americanos, rearmonização de hinos, fundo musical worship e aberturas profissionais com diagramas visuais e áudio interativo.
@@ -185,8 +185,8 @@
           <div class="w-full h-2.5 bg-studio-800 rounded-full overflow-hidden mb-2.5">
             <div id="card-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-amber-400 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span id="card-progress-count">0 de 23 lições estudadas</span>
+          <div class="flex items-center justify-between gap-4 text-xs text-slate-400">
+            <span id="card-progress-count">0 de 34 lições estudadas</span>
             <button onclick="switchView('cliches')" class="text-amber-400 hover:underline font-bold">
               Clichês &amp; Walk-Ups →
             </button>
@@ -240,8 +240,49 @@
 
     <!-- Lessons Grid -->
     <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- 22 Lesson Cards injected via JS -->
+      <!-- Lesson cards injected via JS -->
     </div>
+
+    <!-- Créditos aos criadores de conteúdo -->
+    <section id="catalog-credits" aria-labelledby="credits-title" class="bg-studio-900/70 border border-slate-800 rounded-2xl p-5 sm:p-6">
+      <h2 id="credits-title" class="text-lg sm:text-xl font-extrabold text-white">Créditos &amp; Canais de Referência</h2>
+      <p class="text-sm text-slate-400 mt-1 mb-4">As lições se inspiram no trabalho destes professores. Assista às aulas originais e apoie os canais.</p>
+      <div class="creditos grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-studio-950/90 border border-slate-800 rounded-xl p-4 flex flex-col gap-1.5">
+          <h3 class="text-sm font-bold text-white">Tiago Mallen</h3>
+          <p class="text-xs font-semibold text-amber-300">Lição #01</p>
+          <p class="text-xs text-slate-400 leading-relaxed">7 Maneiras de Terminar uma Música (em Ré Maior)</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 mt-auto pt-1">
+            <a href="https://www.youtube.com/watch?v=ptTBodL7I3g" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:underline">Assistir à aula ↗</a>
+          </div>
+        </div>
+        <div class="bg-studio-950/90 border border-slate-800 rounded-xl p-4 flex flex-col gap-1.5">
+          <h3 class="text-sm font-bold text-white">Thiaguinho Keys (@Thiaguinhokeys)</h3>
+          <p class="text-xs font-semibold text-amber-300">Lições #02 a #22</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Acordes de Passagem, Drop 2, Rearmonização, Worship, Neo-Soul, Turnarounds e Voicings</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 mt-auto pt-1">
+            <a href="https://www.youtube.com/@Thiaguinhokeys/videos" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:underline">Ver o canal ↗</a>
+          </div>
+        </div>
+        <div class="bg-studio-950/90 border border-slate-800 rounded-xl p-4 flex flex-col gap-1.5">
+          <h3 class="text-sm font-bold text-white">Thiago Rosário</h3>
+          <p class="text-xs font-semibold text-amber-300">Lições #23 e #24, Clichês Gospel e Walk-Ups</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Movimento 1-2, Walk-Ups e Acorde Diminuto</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 mt-auto pt-1">
+            <a href="https://www.youtube.com/watch?v=vVfuvpT8D7o" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:underline">Movimento 1-2 ↗</a>
+            <a href="https://www.youtube.com/watch?v=M7Gb_vitTgw" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:underline">Acorde diminuto ↗</a>
+          </div>
+        </div>
+        <div class="bg-studio-950/90 border border-slate-800 rounded-xl p-4 flex flex-col gap-1.5">
+          <h3 class="text-sm font-bold text-white">Lucas Mota (Tocando Jazz)</h3>
+          <p class="text-xs font-semibold text-amber-300">Lições #25 a #34</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Campo Harmônico Gospel, Sliding Voicings, Clusters, Backdoor, Rootless e Menor Melódica</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 mt-auto pt-1">
+            <a href="https://www.youtube.com/watch?v=vObOuTUUf28" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:underline">Assistir à aula ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- ==========================================================================
@@ -618,11 +659,15 @@
       // Match musical root/bass note tokens (e.g. D7M(9), Bb7M, C°/D, F#m7, Ab, etc.)
       // Avoid matching Portuguese words by requiring chord/note boundary context
       return text.replace(
-        /(^|[^A-Za-zÀ-ÿ])([A-G](?:#|b)?)(?=(?:m(?!a)|M|7|9|11|13|6|4|2|°|\+|sus|dim|aug|add|\(|\/|\b|$))/g,
+        /(^|[^A-Za-zÀ-ÿ])(?!A (?:nota|terça|quinta|sétima|mão|esquerda|direita|ponta|tríade|b?\d+ª))([A-G](?:#|b)?)(?=(?:m(?![a-zà-ÿ])|M|7|9|11|13|6|5|4|3|2|°|\+|sus|dim|aug|add|\(|\/|(?![A-Za-zÀ-ÿ0-9_#])))/g,
         (match, prefix, noteTok) => {
           return prefix + transposeNoteToken(noteTok, semitones, preferFlats);
         }
-      );
+      ).replace(/(^|[^A-Za-zÀ-ÿ])(Dó|Ré|Mi|Fá|Sol|Lá)(?![A-Za-zÀ-ÿ])/g, (match, prefix, nome) => {
+        // nomes por extenso: "sobre Dó" acompanha o tom
+        const n = transposeNoteToken({ 'Dó': 'C', 'Ré': 'D', 'Mi': 'E', 'Fá': 'F', 'Sol': 'G', 'Lá': 'A' }[nome], semitones, preferFlats);
+        return prefix + { C: 'Dó', D: 'Ré', E: 'Mi', F: 'Fá', G: 'Sol', A: 'Lá', B: 'Si' }[n[0]] + n.slice(1);
+      });
     }
 
     // aberturas.js: mãos sem esbarrar e a sonoridade escolhida pelo tecladista
@@ -651,6 +696,8 @@
       let delta = ((targetPc - origPc) % 12 + 12) % 12;
       // Choose shortest musical shift (-5 to +6) so voicings stay close to original register
       if (delta > 6) delta -= 12;
+      // juntas: as duas mãos sobem ou descem iguais, para manter o desenho da aula em todos os tons
+      if (lesson.juntas && delta === -5) delta = 7;
 
       if (delta === 0) {
         return {
@@ -668,16 +715,16 @@
           let newRh = chord.rh.map(m => m + delta);
 
           // Keep LH comfortably inside F2..E4 (41..64) without muddy low notes
-          if (Math.min(...newLh) < 41) {
+          if (!lesson.juntas && Math.min(...newLh) < 41) {
             newLh = newLh.map(m => m + 12);
-          } else if (Math.max(...newLh) > 64 && Math.min(...newLh) >= 53) {
+          } else if (!lesson.juntas && Math.max(...newLh) > 64 && Math.min(...newLh) >= 53) {
             newLh = newLh.map(m => m - 12);
           }
 
           // Keep RH comfortably inside A3..E5 (57..76) on the master keyboard
-          if (Math.max(...newRh) > 76) {
+          if (!lesson.juntas && Math.max(...newRh) > 76) {
             newRh = newRh.map(m => m - 12);
-          } else if (Math.min(...newRh) < 55) {
+          } else if (!lesson.juntas && Math.min(...newRh) < 55) {
             newRh = newRh.map(m => m + 12);
           }
 
@@ -2093,6 +2140,8 @@
       const total = LESSONS_CATALOG.length;
       const done = completedLessons.size;
       const pct = Math.round((done / total) * 100);
+      document.querySelectorAll('[data-total-licoes]').forEach(e => e.textContent = total);
+      document.title = document.title.replace(/\d+ Lições/, total + ' Lições');
 
       document.getElementById('header-progress-text').textContent = `${done} / ${total} concluídas`;
       document.getElementById('header-progress-bar').style.width = `${pct}%`;
@@ -2704,6 +2753,287 @@
         ]
       });
     }
+
+    // Lições #25 a #34 (curadoria de Vinícius Ferro, referência: Lucas Mota, Tocando Jazz). Novas aulas entram no fim desta lista.
+    LESSONS_CATALOG.push(
+      {
+        id: 25,
+        number: '25',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        juntas: true,
+        title: 'O Segredo dos Americanos: Campo Harmônico Gospel (Tocando Jazz)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Intermediário',
+        duration: '18 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Aprenda a substituir os acordes simples do campo harmônico maior por voicings gospel americanos com 9ª, 11ª, 13ª, clusters e inversões ricas sem perder a clareza tonal.',
+        theoryNote: 'Os pianistas gospel americanos raramente tocam tríades puras no campo harmônico. Cada grau recebe uma cor específica: I7M(9), ii7(9,11), iii7(b13) ou I/3ª, IV7M(9), V9sus4 (ou V7(9,13)), vi7(9,11) e viiø (m7b5), com condução suave entre as vozes.',
+        tip: 'Mantenha a nota mais aguda (ponta da mão direita) caminhando por grau conjunto ou parada como nota pedal enquanto a mão esquerda define a harmonia gospel.',
+        progressions: [
+          {
+            label: 'Campo Harmônico Gospel Completo em C Maior (I -> ii -> iii -> IV -> V -> vi -> viiø -> I)',
+            chords: [
+              makeChord('C7M(9)', 'I Grau Gospel', [48, 55], [59, 62, 64, 67], 'Em7/C com cluster suave entre D e E.', false),
+              makeChord('Dm7(9,11)', 'ii Grau com cluster', [50, 57], [60, 64, 65, 67], 'E, F e G colados sobre D e A, com a 7ª (C) no polegar.', false),
+              makeChord('Em7(b13)', 'iii Grau (C7M/E)', [52, 59], [62, 64, 67, 72], 'Mesmas notas do C7M sobre o baixo em E: soa mais aberto que o Em7 tradicional.', false),
+              makeChord('F7M(9)', 'IV Grau Luminoso', [41, 53], [57, 60, 64, 67], 'Am7 na direita sobre F oitavado.', false),
+              makeChord('G9sus4', 'V Grau Suspenso', [43, 53], [57, 60, 62, 65], 'Dm7 sobre G traz peso gospel imediato.', false),
+              makeChord('Am7(9,11)', 'vi Grau Aberto', [45, 55], [59, 60, 62, 64], 'Cluster B-C-D-E na mão direita sobre A e G.', false),
+              makeChord('Bm7(b5)', 'viiø de passagem', [47, 57], [62, 65, 69], 'Tríade de Dm sobre B e A, puxando para C ou E7.', false),
+              makeChord('C7M(9,13)', 'Resolução Gospel', [48, 55], [59, 62, 64, 69], 'Com a 13ª no topo vem o brilho americano.', false)
+            ]
+          }
+        ]
+      },
+      {
+        id: 26,
+        number: '26',
+        originalKeyPc: 3,
+        originalKeyLabel: 'Eb Maior',
+        juntas: true,
+        title: 'Sliding Voicings: O Segredo dos Pianistas de Jazz para Progressões Perfeitas',
+        category: 'Técnica & Voicings',
+        level: 'Avançado',
+        duration: '15 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Aprenda a técnica de deslizar um mesmo formato de voicing por semitons (chromatic sliding) para conectar acordes distantes com fluidez cinematográfica.',
+        theoryNote: 'O Sliding Voicing mantém a estrutura intervalar fixa e desloca todas as vozes meio tom acima ou abaixo antes de pousar no acorde alvo, gerando tensão e resolução instantânea.',
+        tip: 'Mantenha os dedos firmes no mesmo molde (quartal ou cluster) e apenas escorregue meio tom no tempo fraco antes do próximo compasso!',
+        progressions: [
+          {
+            label: 'Deslizamento Cromático em Eb Maior (Fm11 -> F#m11 -> Bb13(b9) -> Eb7M(9))',
+            chords: [
+              makeChord('Fm11', 'ii Grau Quartal', [41, 51], [58, 63, 68], 'Base em quartas empilhadas.', true),
+              makeChord('F#m11', 'Sliding +1 semitom', [42, 52], [59, 64, 69], 'Deslize tudo meio tom acima no contratempo.', false),
+              makeChord('Bb13(b9)', 'V7 Alterado', [46, 56], [62, 67, 71], 'Tríade de G na direita. Conduz diretamente ao I grau.', true),
+              makeChord('Eb7M(9)', 'I Grau Final', [51, 58], [62, 65, 67, 70], 'Resolução suave em Eb.', true)
+            ]
+          }
+        ]
+      },
+      {
+        id: 27,
+        number: '27',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        juntas: true,
+        title: 'Clusters no Teclado: Como Usar Notas Coladas sem Soar Sujo',
+        category: 'Gospel & Neo-Soul',
+        level: 'Intermediário',
+        duration: '14 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Desvende o uso estratégico de intervalos de 2ª (ex: D+E, G+A) dentro dos acordes para alcançar aquele som encorpado de piano gospel moderno.',
+        theoryNote: 'Notas vizinhas (clusters) soam sujas nos graves, mas na região média e aguda (de B3 a C5) criam o brilho harmônico e a densidade característicos do gospel.',
+        tip: 'Use o polegar da mão direita para pegar duas teclas brancas vizinhas ao mesmo tempo enquanto os outros dedos sustentam as demais notas do acorde.',
+        progressions: [
+          {
+            label: 'Clusters em 1 - 4 - 6 - 5 (C Maior)',
+            chords: [
+              makeChord('C7M(9)', 'Cluster D-E: 9ª e 3ª', [48, 55], [59, 62, 64, 67], 'D e E colados dão brilho cristalino.', false),
+              makeChord('F7M(9)', 'Cluster G-A: 9ª e 3ª', [41, 53], [60, 64, 67, 69], 'G e A colados sobre F.', false),
+              makeChord('Am7(9)', 'Cluster B-C: 9ª e b3', [45, 52], [59, 60, 64, 67], 'B e C colados criam emoção imediata.', false),
+              makeChord('G9sus4', 'Cluster C-D: 4ª e 5ª', [43, 53], [57, 60, 62, 65], 'C e D colados preparando o retorno.', false)
+            ]
+          }
+        ]
+      },
+      {
+        id: 28,
+        number: '28',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        juntas: true,
+        title: 'Cadência Backdoor (Entrada dos Fundos): iv7 -> bVII7 -> I7M(9)',
+        category: 'Rearmonização',
+        level: 'Intermediário',
+        duration: '13 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Substitua a cadência tradicional V7 -> I pela sofisticada entrada dos fundos do jazz e do gospel americano, usando empréstimo modal menor.',
+        theoryNote: 'Em Dó Maior, em vez de usar Dm7 -> G7 -> C7M, pegamos o iv7 e o bVII7 emprestados do tom menor: Fm9 -> Bb7(9,13) -> C7M(9). O efeito de surpresa harmônica é imediato.',
+        tip: 'Variação com #11: no Bb7(9,#11), toque a tríade de C maior na direita sobre Bb e Ab na esquerda (C = 9ª, E = #11, G = 13ª) e resolva em C7M(9).',
+        progressions: [
+          {
+            label: 'Backdoor Gospel em C Maior (F7M(9) -> Fm9 -> Bb7(9,13) -> C7M(9))',
+            chords: [
+              makeChord('F7M(9)', 'IV Grau Maior', [41, 53], [57, 60, 64, 67], 'Prepara a virada menor.', false),
+              makeChord('Fm9', 'iv7: Empréstimo Modal', [41, 51], [56, 60, 63, 67], 'Ab7M na direita sobre F e Eb.', true),
+              makeChord('Bb7(9,13)', 'bVII7: Dominante Backdoor', [46, 56], [60, 62, 67], 'Aproxima o I grau vindo de baixo (Bb -> C).', true),
+              makeChord('C7M(9)', 'I Grau: Surpresa Luminosa', [48, 55], [59, 62, 64, 67], 'Pouso cinematográfico sem usar G7.', false)
+            ]
+          }
+        ]
+      },
+      {
+        id: 29,
+        number: '29',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Maior',
+        juntas: true,
+        title: 'Cadeia de Dominantes (E7 -> A7 -> D7 -> G7 -> C7M) no Gospel',
+        category: 'Rearmonização',
+        level: 'Avançado',
+        duration: '16 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Aprenda a encadear acordes dominantes com 9ª, 13ª e alterações em ciclo de quintas para criar pontes e viradas de altíssimo nível.',
+        theoryNote: 'Em um ciclo de quintas descendente (E -> A -> D -> G -> C), podemos alternar entre dominantes 7(9,13) e dominantes alterados 7(#5,#9) ou 7(#5,b9), mantendo a condução cromática das notas guias (3ª e 7ª).',
+        tip: 'Repare como a 3ª de um dominante desce meio tom e se transforma exatamente na 7ª do próximo dominante!',
+        progressions: [
+          {
+            label: 'Cadeia Completa Alternando Dominantes Alterados e com 13ª',
+            chords: [
+              makeChord('E7(#5,#9)', 'V7/vi Alterado', [52, 56], [62, 67, 72], 'D, G e C na direita. No próximo acorde, as três descem meio tom.', false),
+              makeChord('A7(9,13)', 'V7/ii Aberto', [45, 55], [61, 66, 71], 'C#, F# e B na direita.', false),
+              makeChord('D7(#5,b9)', 'V7/V Alterado', [50, 60], [63, 66, 70], 'Tensão cromática rumo ao G.', true, [{ note: 'D', role: 'R', hand: 'lh' }, { note: 'C', role: 'b7', hand: 'lh' }, { note: 'Eb', role: 'b9', hand: 'rh' }, { note: 'F#', role: '3', hand: 'rh' }, { note: 'Bb', role: '#5', hand: 'rh' }]),
+              makeChord('G7(9,13)', 'V7/I Aberto', [43, 53], [59, 64, 69], 'Resolução clássica.', false),
+              makeChord('C7M(9)', 'I Grau Final', [48, 55], [59, 62, 64, 67], 'Alívio imediato.', false)
+            ]
+          }
+        ]
+      },
+      {
+        id: 30,
+        number: '30',
+        originalKeyPc: 5,
+        originalKeyLabel: 'F Maior',
+        juntas: true,
+        title: 'Rootless Voicings (Tipo A e B): Tocando em Banda sem Embolar',
+        category: 'Técnica & Voicings',
+        level: 'Avançado',
+        duration: '17 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Aprenda os famosos voicings sem fundamental de Bill Evans (Tipo A: 3-5-7-9 e Tipo B: 7-9-3-5) para liberar sua mão direita para melodias e solos.',
+        theoryNote: 'Quando há um baixista na banda, tocar a tônica na mão esquerda é redundante. O Rootless Voicing coloca a cor do acorde (3ª, 7ª, 9ª e 13ª) na esquerda e deixa o grave para o baixo.',
+        tip: 'No Tipo A começamos pela 3ª (3 - 5 - 7 - 9). No Tipo B começamos pela 7ª (7 - 9 - 3 - 5, ou 13 no lugar da 5 nos dominantes). Alterne Tipo A -> Tipo B em um 2-5-1 para quase não mexer a mão!',
+        progressions: [
+          {
+            label: '2-5-1 em F Maior com Rootless Voicings (Gm9 -> C13 -> F7M(9))',
+            chords: [
+              makeChord('Gm9', 'Começa na 3ª: 3-5-7-9 na esquerda', [46, 50, 53, 57], [69, 72], 'Bb-D-F-A sem tocar a tônica.', true, [{ note: 'Bb', role: 'b3', hand: 'lh' }, { note: 'D', role: '5', hand: 'lh' }, { note: 'F', role: 'b7', hand: 'lh' }, { note: 'A', role: '9', hand: 'lh' }, { note: 'A', role: '9', hand: 'rh' }, { note: 'C', role: '11', hand: 'rh' }]),
+              makeChord('C13', 'Começa na 7ª: 7-9-3-13', [46, 50, 52, 57], [67, 72], 'Só um dedo se move: a 7ª do Gm9 (F) desce para E.', true, [{ note: 'Bb', role: 'b7', hand: 'lh' }, { note: 'D', role: '9', hand: 'lh' }, { note: 'E', role: '3', hand: 'lh' }, { note: 'A', role: '13', hand: 'lh' }, { note: 'G', role: '5', hand: 'rh' }, { note: 'C', role: 'R', hand: 'rh' }]),
+              makeChord('F7M(9)', 'Começa na 3ª: 3-5-7M-9', [45, 48, 52, 55], [69, 72], 'A-C-E-G sobre o F do baixista.', true, [{ note: 'A', role: '3', hand: 'lh' }, { note: 'C', role: '5', hand: 'lh' }, { note: 'E', role: '7M', hand: 'lh' }, { note: 'G', role: '9', hand: 'lh' }, { note: 'A', role: '3', hand: 'rh' }, { note: 'C', role: '5', hand: 'rh' }])
+            ]
+          }
+        ]
+      },
+      {
+        id: 31,
+        number: '31',
+        originalKeyPc: 0,
+        originalKeyLabel: 'C Menor',
+        juntas: true,
+        title: 'Escala Menor Melódica no Gospel: Acordes m(7M) e 7(#11)',
+        category: 'Gospel & Neo-Soul',
+        level: 'Avançado',
+        duration: '19 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Desbloqueie as sonoridades mais sofisticadas da harmonia moderna usando a escala menor melódica para gerar acordes m(7M,9), 7(#11) e 7alt.',
+        theoryNote: 'Na menor melódica, a tríade menor convive com a 7ª maior e a 9ª (C - Eb - G - B - D): é o som cinematográfico de jazz gospel usado em finalizações e pontes. Em Dó menor melódica, o IV grau gera F7(#11) e o VII grau gera B7alt.',
+        tip: 'Use Cm(7M,9) como acorde de passagem entre Cm(add9) e Cm7(9), criando o famoso clichê de linha cromática interna (C -> B -> Bb -> A)!',
+        progressions: [
+          {
+            label: 'Line Cliché com Menor Melódica (Cm(add9) -> Cm(7M,9) -> Cm7(9) -> Cm6(9))',
+            chords: [
+              makeChord('Cm(add9)', 'Tônica Menor', [48, 55], [60, 62, 63, 67], 'Ponto de partida da linha.', true),
+              makeChord('Cm(7M,9)', 'Linha na 7M (B)', [48, 55], [59, 62, 63, 67], 'C desce meio tom para B.', true),
+              makeChord('Cm7(9)', 'Linha na b7 (Bb)', [48, 55], [58, 62, 63, 67], 'B desce meio tom para Bb.', true),
+              makeChord('Cm6(9)', 'Linha na 6ª maior (A)', [48], [57, 62, 63, 67], 'Bb desce meio tom para A. Solte a 5ª na esquerda para dar espaço ao polegar.', true)
+            ]
+          }
+        ]
+      },
+      {
+        id: 32,
+        number: '32',
+        originalKeyPc: 3,
+        originalKeyLabel: 'Eb Maior',
+        juntas: true,
+        title: 'Introduções Gospel em Eb Maior (O Tom Favorito da Igreja Americana)',
+        category: 'Finalizações',
+        level: 'Intermediário',
+        duration: '15 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Construa introduções abertas e majestosas em Mi bemol Maior (Eb), explorando as teclas pretas para facilitar saltos rápidos e aberturas em 9ª.',
+        theoryNote: 'Muitos pianistas americanos preferem Eb, Ab e Db porque as teclas pretas ficam ergonomicamente posicionadas sob os dedos longos (2, 3 e 4), favorecendo acordes rápidos e apogiaturas.',
+        tip: 'Comece a introdução com o acorde IV7M(9) (Ab7M(9)) ou vi7(11) (Cm11) antes de revelar a tônica Eb7M(9)!',
+        progressions: [
+          {
+            label: 'Introdução Gospel Clássica em Eb (Ab7M(9) -> Bb9sus4 -> Gm11 -> C7(#5,#9) -> Fm11 -> Bb13(b9) -> Eb7M(9))',
+            chords: [
+              makeChord('Ab7M(9)', 'IV Grau de abertura', [44, 51], [58, 60, 63, 67], 'Cm7 na direita sobre Ab e Eb.', true),
+              makeChord('Bb9sus4', 'V9sus4 (Ab/Bb)', [46, 53], [60, 63, 68], 'Ab maior sobre Bb.', true),
+              makeChord('Gm11', 'iii Grau com 11ª', [43, 53], [58, 60, 62, 65], 'Ponte elegante.', true),
+              makeChord('C7(#5,#9)', 'V7/ii Alterado', [48, 58], [64, 68, 75], 'Pressão máxima antes do Fm.', true),
+              makeChord('Fm11', 'ii Grau Quartal', [41, 51], [58, 63, 68], 'Empilhamento quartal.', true),
+              makeChord('Bb13(b9)', 'V7 com 13ª e b9', [46, 56], [62, 67, 71], 'Tríade de G na direita sobre Bb e Ab.', true),
+              makeChord('Eb7M(9)', 'Resolução Majestosa', [51, 58], [62, 65, 67, 70], 'Gm7 na direita sobre Eb e Bb.', true)
+            ]
+          }
+        ]
+      },
+      {
+        id: 33,
+        number: '33',
+        originalKeyPc: 8,
+        originalKeyLabel: 'Ab Maior',
+        juntas: true,
+        title: 'Grace Notes e Apogiaturas: Como Dar Alma e Expressão aos Acordes',
+        category: 'Técnica & Voicings',
+        level: 'Iniciante',
+        duration: '12 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Aprenda a técnica de escorregar o dedo da 2ª maior ou 3ª menor para a 3ª maior (apogiatura blues/gospel) para transformar acordes simples em interpretações cheias de emoção.',
+        theoryNote: 'Uma grace note é uma nota rápida tocada imediatamente antes da nota principal, geralmente deslizando de uma tecla preta para uma branca, como de Bb para C em Ab, ou da b3 para a 3.',
+        tip: 'Ao tocar um acorde maior, ataque a 3ª menor junto e solte instantaneamente, deixando apenas a 3ª maior soar com sustain!',
+        progressions: [
+          {
+            label: 'Base em Ab Maior para Treinar Apogiaturas',
+            chords: [
+              makeChord('Abadd9', 'I Grau (Apogiatura Bb -> C)', [44, 51], [58, 60, 63, 68], 'Deslize rápido de Bb para C, ou de B para C.', true),
+              makeChord('Db7M(9)', 'IV Grau (Apogiatura Eb -> F)', [49, 56], [60, 63, 65, 68], 'Deslize rápido na terça maior.', true),
+              makeChord('Fm7(9)', 'vi Grau', [41, 51], [56, 60, 63, 67], 'Mantenha o pedal firme.', true),
+              makeChord('Eb9sus4', 'V9sus4 (Db/Eb)', [51, 58], [61, 65, 68], 'Resolução suave de volta ao Ab.', true)
+            ]
+          }
+        ]
+      },
+      {
+        id: 34,
+        number: '34',
+        originalKeyPc: 2,
+        originalKeyLabel: 'D Maior',
+        juntas: true,
+        title: 'Worship Minimalista: Como Menos é Mais em Bandas Grandes',
+        category: 'Worship & Fundo',
+        level: 'Iniciante',
+        duration: '11 min',
+        instructor: 'Lucas Mota (Tocando Jazz)',
+        videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
+        summary: 'Saiba exatamente o que tocar (e o que deixar de tocar) em bandas com 2 guitarras, baixo e bateria para manter o som grande, limpo e cinematográfico.',
+        theoryNote: 'Em músicas com muitos instrumentos, acorde cheio atrapalha. Use oitavas ou quintas na mão esquerda e apenas duas notas na mão direita.',
+        tip: 'Mantenha D4 e A4 presos na mão direita como notas-guia (drone notes) enquanto o baixo muda para D -> G -> Bm -> A.',
+        progressions: [
+          {
+            label: 'Base Worship Minimalista em D (Drone Notes D-A)',
+            chords: [
+              makeChord('D5', 'I Grau Aberto (só tônica e 5ª)', [50, 57], [62, 69], 'Sem 3ª! Deixa a guitarra brilhar.', false),
+              makeChord('Gsus2', 'IV Grau Aberto (sem 3ª)', [43, 55], [62, 69], 'Mantenha D e A presos: viram 5ª e 9ª.', false),
+              makeChord('Bm7', 'vi Grau com Drone', [47, 54], [62, 69], 'D e A viram b3 e b7!', false),
+              makeChord('Asus4', 'V Grau Suspenso', [45, 52], [62, 69], 'D e A viram 4ª e tônica.', false)
+            ]
+          }
+        ]
+      }
+    );
 
     const CLICHES_CATEGORIES = [
       'Todos',

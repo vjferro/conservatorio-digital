@@ -17,7 +17,7 @@ Não precisa instalar nada. Para usar um teclado MIDI, ligue o cabo USB antes de
 | Área | Para que serve |
 | --- | --- |
 | Harmonia | Caminhos até um acorde alvo, lições de técnica nos 12 tons e dicionário de acordes |
-| Aulas | Progressões e clichês de gospel e worship, com transposição |
+| Aulas | 34 lições de gospel, worship, jazz e neo-soul, clichês e walk-ups, com transposição |
 | Melodia | Escalas, dedilhados, arpejos, ornamentos, frases e improviso com bateria |
 | Composição | Recebe uma sequência de acordes e devolve uma versão rearmonizada, com acordes de passagem e empréstimo modal |
 
