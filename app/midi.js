@@ -191,3 +191,18 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     addEventListener('DOMContentLoaded', opcoes); opcoes(); atualizar();
   }
 }
+
+/* espaço no fim da página igual à altura do teclado fixo, que muda com a tela, o MIDI, a bateria e o Praticar */
+(() => {
+  const dock = document.querySelector('.dock, footer.fixed'); if (!dock) return;
+  const raiz = document.documentElement; let antes = 0;
+  // no celular, o teclado fixo aberto nunca passa da altura da tela
+  document.head.insertAdjacentHTML('beforeend', '<style>@media (max-width:700px){.dock,footer.fixed{max-height:80vh;max-height:80dvh;overflow-y:auto;overscroll-behavior:contain}}</style>');
+  const medir = () => {
+    const h = dock.offsetHeight; if (!h || h === antes) return; antes = h;
+    const noFim = scrollY > 0 && scrollY + innerHeight >= raiz.scrollHeight - 2;
+    document.body.style.paddingBottom = h + 32 + 'px'; raiz.style.scrollPaddingBottom = h + 16 + 'px';
+    if (noFim) scrollTo(scrollX, raiz.scrollHeight);
+  };
+  new ResizeObserver(medir).observe(dock); medir();
+})();

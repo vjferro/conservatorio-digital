@@ -2,6 +2,11 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v19 (2026-12-31)
+- Correção: a página agora rola até o último acorde aparecer inteiro acima do teclado fixo, em todas as áreas. O espaço no fim acompanha a altura do teclado, que muda com o tamanho da tela, o MIDI, a bateria e o Praticar.
+- No celular, o teclado fixo aberto não passa mais da altura da tela.
+- Novo teste: `testes/rolagem.js`.
+
 ## v18 (2026-12-31)
 - Lições de técnica: escolher um tom no ciclo dentro de cada exercício agora muda a sequência de acordes, os teclados, o teclado fixo e o Praticar. Antes, o clique só marcava o tom como feito.
 - Ordem dos tons por ciclo das quartas ou ciclo das quintas, também no botão Próximo tom. Marcar o tom como feito virou um botão próprio.

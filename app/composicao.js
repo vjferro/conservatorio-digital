@@ -292,7 +292,6 @@
   $('dk-bat').addEventListener('change', e => { st.comBateria = e.target.checked; salvarSt(); if (toc && toc.longo && window.Bateria) { if (st.comBateria) { toc.bat = true; Bateria.start(); } else Bateria.stop(); } });
   $('dk-sorteia').addEventListener('click', () => sortear());
   // o conteúdo nunca fica escondido atrás do teclado
-  const altura = new ResizeObserver(() => { const h = $('dock').offsetHeight; document.body.style.paddingBottom = h + 32 + 'px'; document.documentElement.style.scrollPaddingBottom = h + 16 + 'px'; }); altura.observe($('dock'));
   $('dk-play').addEventListener('click', () => { if (dock.cur) { const v = dock.cur; parar(); soar(v, .03, 2); } });
   $('dk-kb').addEventListener('pointerdown', e => { const k = e.target.closest('[data-m]'); if (!k) return; nota(+k.dataset.m, 0, 1.2, 96); k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 180); });
 
