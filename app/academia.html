@@ -85,7 +85,8 @@
   .max-w-7xl.mx-auto{max-width:none;padding-left:clamp(16px,2.2vw,44px);padding-right:clamp(16px,2.2vw,44px)}
     #view-catalog .max-w-2xl,.max-w-3xl,.max-w-4xl{max-width:115ch}
     @media(min-width:1536px){.grade.grid,#catalog-grid.grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}#catalog-grid.grid{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}}
-  </style>
+  body{font-variant-ligatures:none} /* "#(" nas cifras não vira um símbolo só */
+</style>
 </head>
 <body class="bg-studio-950 text-slate-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200 pb-[300px]">
 
@@ -688,7 +689,7 @@
 
     function getTransposedLesson(lesson, targetPc) {
       const l = transporAula(lesson, targetPc);
-      return { ...l, progressions: l.progressions.map(p => ({ ...p, chords: ajustarAberturas(p.chords) })) };
+      return { ...l, progressions: l.progressions.map(p => ({ ...p, chords: l.exato ? p.chords.map(c => ({ ...c, abertura: 'estilo', base: c, ant: null })) : ajustarAberturas(p.chords) })) }; // exato: abertura transcrita do vídeo, sem ajuste
     }
     function transporAula(lesson, targetPc) {
       const origPc = lesson.originalKeyPc !== undefined ? lesson.originalKeyPc : 0;
@@ -2759,30 +2760,31 @@
       {
         id: 25,
         number: '25',
-        originalKeyPc: 0,
-        originalKeyLabel: 'C Maior',
+        originalKeyPc: 1,
+        originalKeyLabel: 'C# Maior (Db Maior)',
         juntas: true,
+        exato: true,
         title: 'O Segredo dos Americanos: Campo Harmônico Gospel (Tocando Jazz)',
         category: 'Gospel & Neo-Soul',
         level: 'Intermediário',
-        duration: '18 min',
+        duration: '11 min',
         instructor: 'Lucas Mota (Tocando Jazz)',
         videoUrl: 'https://www.youtube.com/watch?v=vObOuTUUf28',
-        summary: 'Aprenda a substituir os acordes simples do campo harmônico maior por voicings gospel americanos com 9ª, 11ª, 13ª, clusters e inversões ricas sem perder a clareza tonal.',
-        theoryNote: 'Os pianistas gospel americanos raramente tocam tríades puras no campo harmônico. Cada grau recebe uma cor específica: I7M(9), ii7(9,11), iii7(b13) ou I/3ª, IV7M(9), V9sus4 (ou V7(9,13)), vi7(9,11) e viiø (m7b5), com condução suave entre as vozes.',
-        tip: 'Mantenha a nota mais aguda (ponta da mão direita) caminhando por grau conjunto ou parada como nota pedal enquanto a mão esquerda define a harmonia gospel.',
+        summary: 'Aprenda a rearmonizar o campo harmônico de Dó# Maior (Db) como os tecladistas americanos fazem: tríades abertas (1 - 5 - 3) com apogiatura de 1 tom da 2ª para a 3ª e acordes add9 com a 3ª no baixo, C#(add9)/F, F#(add9)/A# e G#(add9)/C, guiados pela melodia.',
+        theoryNote: 'Em vez de tocar tríades e tétrades fechadas em sequência (I -> ii -> iii -> IV -> V -> vi -> vii°), a rearmonização gospel americana mantém a escala de Dó# Maior no baixo e transforma os graus III (Fm), VI (A#m) e VII (C°) em inversões com a terça no baixo dos acordes maiores com nona: I(add9)/3ª, IV(add9)/3ª e V(add9)/3ª. Nos graus I, IV e V, use a tríade aberta (1 - 5 - 3). No ii grau, use o m7 aberto (1 - 5 - b7 - b3).',
+        tip: 'Pratique subindo e descendo a escala de C# Maior (Db) com metrônomo. No I grau, e também no IV e no V, faça uma apogiatura rápida de 1 tom, escorregando da 2ª para a 3ª (em C#, de D# para F). Ao aplicar em músicas como "Aleluia (Agnus Dei)", "Quão Bondoso Amigo é Cristo" e "Bendito Seja o Cordeiro", deixe a nota da melodia sempre na ponta mais aguda do voicing!',
         progressions: [
           {
-            label: 'Campo Harmônico Gospel Completo em C Maior (I -> ii -> iii -> IV -> V -> vi -> viiø -> I)',
+            label: 'Campo Harmônico Gospel Americano em C# Maior (Subindo e Descendo)',
             chords: [
-              makeChord('C7M(9)', 'I Grau Gospel', [48, 55], [59, 62, 64, 67], 'Em7/C com cluster suave entre D e E.', false),
-              makeChord('Dm7(9,11)', 'ii Grau com cluster', [50, 57], [60, 64, 65, 67], 'E, F e G colados sobre D e A, com a 7ª (C) no polegar.', false),
-              makeChord('Em7(b13)', 'iii Grau (C7M/E)', [52, 59], [62, 64, 67, 72], 'Mesmas notas do C7M sobre o baixo em E: soa mais aberto que o Em7 tradicional.', false),
-              makeChord('F7M(9)', 'IV Grau Luminoso', [41, 53], [57, 60, 64, 67], 'Am7 na direita sobre F oitavado.', false),
-              makeChord('G9sus4', 'V Grau Suspenso', [43, 53], [57, 60, 62, 65], 'Dm7 sobre G traz peso gospel imediato.', false),
-              makeChord('Am7(9,11)', 'vi Grau Aberto', [45, 55], [59, 60, 62, 64], 'Cluster B-C-D-E na mão direita sobre A e G.', false),
-              makeChord('Bm7(b5)', 'viiø de passagem', [47, 57], [62, 65, 69], 'Tríade de Dm sobre B e A, puxando para C ou E7.', false),
-              makeChord('C7M(9,13)', 'Resolução Gospel', [48, 55], [59, 62, 64, 69], 'Com a 13ª no topo vem o brilho americano.', false)
+              makeChord('C#', 'I Grau, tríade aberta: 1 - 5 - 3', [49, 56], [65], 'ME: C# e G#. MD: F, com apogiatura rápida de D# para F.', false),
+              makeChord('D#m7', 'ii Grau aberto: 1 - 5 - b7 - b3', [51, 58], [61, 66], 'ME: D# e A#. MD: C# e F#.', false),
+              makeChord('C#(add9)/F', 'III Grau rearmonizado: 3 - 1 - 9 - 5', [41, 49], [51, 56], 'No lugar de Fm! ME: F e C#. MD: D# e G#. Se preferir, toque tudo uma oitava acima.', false),
+              makeChord('F#', 'IV Grau, tríade aberta: 1 - 5 - 3', [42, 49], [58], 'Mesmo formato aberto do I grau! ME: F# e C#. MD: A#, com apogiatura de G# para A#.', false),
+              makeChord('G#', 'V Grau, tríade aberta: 1 - 5 - 3', [44, 51], [60], 'Mesmo formato aberto do I e do IV! ME: G# e D#. MD: C, com apogiatura de A# para C.', false),
+              makeChord('F#(add9)/A#', 'VI Grau rearmonizado: 3 - 1 - 9 - 5', [46, 54], [56, 61], 'No lugar de A#m! ME: A# e F#. MD: G# e C#.', false),
+              makeChord('G#(add9)/C', 'VII Grau rearmonizado: 3 - 1 - 9 - 5', [48, 56], [58, 63], 'No lugar de C°! ME: C e G#. MD: A# e D#.', false),
+              makeChord('C#', 'I Grau, tríade aberta: 1 - 5 - 3 - 1', [49, 56], [65, 73], 'Fecha a escala com o voicing inicial e a tônica dobrada no topo!', false)
             ]
           }
         ]

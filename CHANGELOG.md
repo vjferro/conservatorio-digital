@@ -2,6 +2,11 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## v20 (2026-12-31)
+- Aula 25 refeita a partir da transcrição do vídeo: tom de C# (Db) Maior, tríades abertas com apogiatura nos graus I, IV e V, ii grau em m7 aberto e acordes add9 com a 3ª no baixo no lugar de iii, vi e vii.
+- As aberturas dessa aula são tocadas exatamente como no vídeo, sem o ajuste automático das mãos.
+- Correção: em cifras como C#(add9), o "#" e o parêntese apareciam grudados.
+
 ## v19 (2026-12-31)
 - Correção: a página agora rola até o último acorde aparecer inteiro acima do teclado fixo, em todas as áreas. O espaço no fim acompanha a altura do teclado, que muda com o tamanho da tela, o MIDI, a bateria e o Praticar.
 - No celular, o teclado fixo aberto não passa mais da altura da tela.
