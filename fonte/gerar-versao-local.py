@@ -51,7 +51,7 @@ open(R+'LEIA-ME.txt','w',encoding='utf-8-sig',newline='\r\n').write(f"""CONSERVA
 2. Ligue o teclado no USB antes de abrir o app.
 3. Abra "ABRIR Conservatorio Digital.html" com o Chrome ou o Edge.
 4. No rodapé, clique em "Conectar teclado MIDI" e permita o acesso.
-5. Clique em "Praticar".
+5. Clique em "Praticar", ou marque "Tocar livre" para tocar sem marcações e ver o nome dos acordes.
 
 PARA TER O ÍCONE COM O LOGO: dê dois cliques em "CRIAR ATALHO com o logo.bat". O atalho aparece na área de trabalho e nesta pasta, e abre o app. Se o Windows mostrar um aviso de segurança, clique em "Mais informações" e "Executar assim mesmo". O arquivo só cria os atalhos. Se mudar a pasta de lugar, rode de novo.
 

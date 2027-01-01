@@ -1,6 +1,7 @@
 /* Conservatório Digital: teclado MIDI e modo Praticar, comum às quatro áreas.
    A casca (index.html) abre o MIDI uma vez e repassa as notas para a área visível.
    Cada página pode definir window.MidiSeq = { opcoes: [[id, nome]], montar(id) → { itens, ini } , mostrar(item, i) }.
+   Tocar livre: tira as marcações do teclado e mostra num visor o acorde tocado (acordes-nomes.js); a prática espera.
    Item: { sym, alvo?: [midi] }. Sem alvo, valem as teclas acesas no teclado fixo. */
 {
   const caixa = document.getElementById('dk-kb') || document.getElementById('master-piano-container');
@@ -33,7 +34,16 @@
 @keyframes mkp{50%{fill:var(--mk)}}
 .mk-ov{pointer-events:none}
 @media (prefers-reduced-motion:reduce){.mk-falta{animation:none}}
-html.dock-min .mi select,html.dock-min .mi label{display:none}`;
+html.dock-min .mi select,html.dock-min .mi label:not(.mi-ll){display:none}
+.mi .mi-ll{min-height:36px;padding:5px 12px;border-radius:12px;border:1px solid #3a4570;background:#080b17;color:#e2e8f0;font-weight:700;cursor:pointer}
+.mi .mi-ll:has(input:checked){border-color:#34d3b4;background:rgba(52,211,180,.16);color:#86e8d3}
+.mi-vis{display:flex;align-items:center;gap:12px;width:400px;max-width:100%;height:46px;padding:0 14px;border-radius:12px;background:#0c1122;border:1px solid #34d3b4}
+.mi-vis b{font:800 21px/1 'JetBrains Mono',monospace;font-variant-ligatures:none;color:#f8cb57;white-space:nowrap}
+.mi-vis small{font:600 12px/1.25 Inter,system-ui,sans-serif;color:#aab4d4;min-width:0;max-height:30px;overflow:hidden}
+.mi-vis small i{font-style:normal;color:#86e8d3}.mi-vis.solto b{opacity:.55}.mi-vis.longo b{font-size:16px}.mi-vis.dica b{font:700 13px/1.3 Inter,system-ui,sans-serif;color:#cbd5e1;white-space:normal}
+html.livre .mi-maos,html.livre .mi-oit,html.livre .mi-ld,html.livre #dk-deg,html.livre #dock-degrees-strip,html.livre .mi-seq,html.livre .ab,html.livre .dk-act,html.livre .dk-leg,html.livre .dk-so-acorde{display:none!important}
+.mk-base text:not(.mk-t){display:none}
+@media (max-width:700px){.mi-vis{width:100%}}`;
     document.head.appendChild(css);
 
     const ui = document.createElement('div'); ui.className = 'mi'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Teclado MIDI e prática');
@@ -42,7 +52,9 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       <button type="button" class="mi-prat" aria-pressed="false">Praticar</button><select class="mi-seq" aria-label="O que praticar" hidden></select>
       <select class="mi-maos" aria-label="Mãos"><option value="duas">As duas mãos</option><option value="lh">Só mão esquerda</option><option value="rh">Só mão direita</option></select>
       <select class="mi-oit" aria-label="Oitava"><option value="exata">Oitava exata</option><option value="livre">Qualquer oitava</option></select>
-      <label><input type="checkbox" class="mi-ded"> Mostrar dedos</label><label class="mi-ls"><input type="checkbox" class="mi-som"> Som do app no MIDI</label>
+      <label class="mi-ll" title="Limpa as marcações do teclado e mostra o nome do que você toca"><input type="checkbox" class="mi-livre"> Tocar livre</label>
+      <div class="mi-vis dica" role="status" aria-label="Acorde tocado" hidden><b></b><small></small></div><button type="button" class="mi-limpa" hidden>Limpar</button>
+      <label class="mi-ld"><input type="checkbox" class="mi-ded"> Mostrar dedos</label><label class="mi-ls"><input type="checkbox" class="mi-som"> Som do app no MIDI</label>
       <div class="mi-lin" hidden><span class="mi-txt" role="status"></span><button type="button" class="mi-ant" aria-label="Acorde anterior">◀</button><button type="button" class="mi-pro" aria-label="Pular para o próximo">Pular ▶</button></div>`;
     gaveta.before(ui);
     const q = s => ui.querySelector(s), lin = q('.mi-lin'), txt = q('.mi-txt');
@@ -83,7 +95,48 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     const tocadas = () => new Set([...dedos, ...pedal, ...marcadas]);
     const casa = (a, b) => cf.oitava === 'livre' ? (a - b) % 12 === 0 : a === b;
     let ativo = false; // só pinta quando há MIDI ou prática
+    /* ---------- tocar livre: teclado sem marcações e visor do acorde ---------- */
+    let livre = false, visor = null, pico = 0, espera = 0;
+    const vis = q('.mi-vis'), BR = caixa.id === 'master-piano-container'; // as Aulas escrevem 7M; as outras áreas, maj7
+    function lerAcorde() { // com o pedal, só usa as notas presas por ele se o conjunto ainda formar um acorde simples
+      const mao = [...dedos, ...marcadas], tudo = [...new Set([...mao, ...pedal])], a = AcordeNome.ler(tudo, { br: BR });
+      return mao.length > 2 && tudo.length > mao.length && a && (a.tipo !== 'acorde' || a.custo > 3.5) ? AcordeNome.ler(mao, { br: BR }) : a;
+    }
+    function mostrarVisor() {
+      const n = tocadas().size, b = vis.querySelector('b'), sm = vis.querySelector('small'); clearTimeout(espera);
+      if (n > pico) { visor = lerAcorde(); pico = n; } // ao soltar as teclas uma a uma, o nome do acorde não muda na hora
+      else if (!n) pico = 0;
+      else espera = setTimeout(() => { if (!livre) return; pico = 0; mostrarVisor(); }, 350);
+      vis.classList.toggle('dica', !visor); vis.classList.toggle('solto', !!visor && !n); vis.classList.toggle('longo', !!visor && visor.sym.length > 11);
+      b.textContent = visor ? visor.sym : 'Toque um acorde no seu teclado ou clique nas teclas.';
+      sm.innerHTML = visor && visor.tipo !== 'nota' ? visor.notas.map(x => esc(x.nome) + (x.grau ? ` <i>${x.grau}</i>` : '')).join(' · ') : '';
+      q('.mi-limpa').hidden = !marcadas.size;
+    }
+    function pintarLivre() {
+      const svg = caixa.querySelector('svg'), T = tocadas(); caixa.querySelectorAll('.mk-ov').forEach(e => e.remove()); if (svg) svg.classList.add('mk-base');
+      mostrarVisor(); let t = '';
+      const base = Math.max(...[...teclas].filter(([m]) => !preta(m)).map(([, e]) => +e.getAttribute('y') + +e.getAttribute('height')));
+      teclas.forEach((r, m) => {
+        const on = T.has(m), k = preta(m), w = +r.getAttribute('width'), x = centro(r); r.classList.remove('mk-falta');
+        r.style.fill = on ? (k ? '#e0a92a' : '#f8cb57') : k ? '#0f172a' : '#f8fafc';
+        const nt = on && visor && visor.notas.find(z => z.midi === m), n = on ? (nt ? nt.nome : FL[m % 12]) : m % 12 === 0 ? 'C' + (m / 12 - 1) : ''; if (!n) return;
+        const y = k ? +r.getAttribute('y') + +r.getAttribute('height') - w * .5 : base - w * .35;
+        t += `<text class="mk-t" x="${x}" y="${y}" text-anchor="middle" style="fill:${on ? '#080b17' : '#64748b'};font:${on ? 800 : 600} ${w * (k ? .5 : .38)}px Inter,sans-serif">${n}</text>`;
+      });
+      if (svg) { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'mk-ov'); g.innerHTML = t; svg.appendChild(g); }
+      lin.hidden = true;
+    }
+    function mudarLivre(v, avisa) {
+      if (v === livre) return; livre = v; q('.mi-livre').checked = v; document.documentElement.classList.toggle('livre', v); vis.hidden = !v;
+      marcadas.clear(); velhas.clear(); travado = false; visor = null; pico = 0; clearTimeout(espera); q('.mi-limpa').hidden = true;
+      if (avisa) try { parent.postMessage({ app: 'harmonia', midi: 'livre', valor: v }, '*'); } catch (e) {} // vale para as quatro áreas
+      if (v) return pintar();
+      caixa.querySelectorAll('.mk-base').forEach(e => e.classList.remove('mk-base')); dedos.forEach(m => velhas.add(m));
+      mapear(); if (prat && !pausada) { if (prat.suja) { prat.suja = false; refazer({ i: prat.i }); } else irPara(prat.i); } else atualizar(); // a prática continua de onde parou
+    }
+
     function pintar() {
+      if (livre) { pintarLivre(); return false; }
       const T = [...tocadas()].filter(m => !velhas.has(m) || (!(prat && prat.solta) && alvos.some(x => casa(m, x.m))));
       caixa.querySelectorAll('.mk-ov').forEach(e => e.remove());
       teclas.forEach((r, m) => {
@@ -112,13 +165,14 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     }
     const atualizar = () => { mapear(); lerAlvos(); return pintar(); };
     // a página redesenha o teclado a cada acorde
-    const olho = new MutationObserver(ms => { if (!ms.some(m => m.target === caixa)) return; if (prat && !pausada) return trocou(); atualizar(); }); olho.observe(caixa, { childList: true });
+    const olho = new MutationObserver(ms => { if (!ms.some(m => m.target === caixa)) return; if (livre) { if (prat) prat.suja = true; return atualizar(); } if (prat && !pausada) return trocou(); atualizar(); }); olho.observe(caixa, { childList: true });
 
     function apertou(m) {
+      if (livre) return pintar();
       if (m !== null) velhas.delete(m); if (travado) durante = true;
       const ok = pintar(); if (!prat || pausada || !ok || travado) return;
       travado = true; durante = false; const eu = prat; dedos.forEach(x => velhas.add(x)); pedal.clear();
-      setTimeout(() => { if (prat !== eu) return; travado = false; if (pausada) return; marcadas.clear(); avancar(); if (durante) { durante = false; apertou(null); } }, alvoDe(prat.itens[prat.i]) ? 60 : 380);
+      setTimeout(() => { if (prat !== eu || livre) return; travado = false; if (pausada) return; marcadas.clear(); avancar(); if (durante) { durante = false; apertou(null); } }, alvoDe(prat.itens[prat.i]) ? 60 : 380);
     }
 
     /* ---------- som do que chega pelo MIDI ---------- */
@@ -129,7 +183,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); cala(m); const o = ac.createOscillator(), g = ac.createGain(); o.type = 'triangle'; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(.18 * v / 127 + .001, ac.currentTime + .006); g.gain.setTargetAtTime(.02, ac.currentTime + .02, .8); o.connect(g); g.connect(ac.destination); o.start(); osc.set(m, [o, g]); } catch (e) {}
     }
     function cala(m) { if (real()) { Som.synth.noteOff(0, m); Som.synth.noteOff(1, m); } const x = osc.get(m); if (x) { osc.delete(m); x[1].gain.cancelScheduledValues(ac.currentTime); x[1].gain.setTargetAtTime(.0001, ac.currentTime, .06); x[0].stop(ac.currentTime + .4); } }
-    function soltarTudo() { [...dedos, ...pedal].forEach(cala); dedos.clear(); pedal.clear(); velhas.clear(); pisando = false; if (real()) { Som.synth.controllerChange(0, 64, 0); Som.synth.controllerChange(1, 64, 0); } pintar(); }
+    function soltarTudo() { [...dedos, ...pedal].forEach(cala); dedos.clear(); pedal.clear(); velhas.clear(); pisando = false; pico = 0; if (real()) { Som.synth.controllerChange(0, 64, 0); Som.synth.controllerChange(1, 64, 0); } pintar(); }
     function mensagem([s, a, b]) {
       const t = s & 0xf0;
       if (t === 0x90 && b > 0) { pedal.delete(a); dedos.add(a); soa(a, b); apertou(a); }
@@ -151,7 +205,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     con.addEventListener('click', () => { clicou = true; if (window.Som && Som.resume) Som.resume(); pedir('conectar'); });
     addEventListener('message', e => {
       const d = e.data; if (!d || d.app !== 'harmonia' || e.source !== parent) return;
-      if (d.midiEstado) mostrarEstado(d.midiEstado, clicou); else if (d.midiMsg) mensagem(d.midiMsg);
+      if ('livre' in d) mudarLivre(!!d.livre); if (d.midiEstado) mostrarEstado(d.midiEstado, clicou); else if (d.midiMsg) mensagem(d.midiMsg);
       if (d.stopDrums) soltarTudo(); // trocar de área não desliga a prática
     });
     if (solto) con.hidden = true; else pedir('estado');
@@ -168,7 +222,7 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
     function avancar() { const j = seguinte(); if (j <= prat.i) prat.ciclo++; irPara(j); }
     // o conteúdo mudou (tom, abertura, outro acorde): a prática continua com o que está na tela
     function refazer(manter) {
-      if (!prat) return; if (pausada) { prat.suja = true; return; }
+      if (!prat) return; if (pausada || livre) { prat.suja = true; return; }
       const s = temSeq(), r = s ? s.montar(sel.value, true) : null, L = r && r.itens.length ? r.itens : [{}], n = prat.itens.length;
       marcadas.clear(); travado = false; prat = { itens: L, i: 0, ciclo: prat.ciclo }; irPara(manter && n === L.length ? Math.min(manter.i, n - 1) : r && r.ini || 0);
     }
@@ -179,15 +233,17 @@ html.dock-min .mi select,html.dock-min .mi label{display:none}`;
       const m = document.getElementById('dk-min'); if (document.documentElement.classList.contains('dock-min') && m) m.click(); irPara(r.ini || 0); if (innerWidth < 700) setTimeout(() => caixa.scrollIntoView({ block: 'end' }), 60);
     }
     function parar() { prat = null; travado = pausada = false; marcadas.clear(); pb.textContent = 'Praticar'; pb.setAttribute('aria-pressed', 'false'); atualizar(); }
-    pb.addEventListener('click', () => prat ? parar() : comecar());
+    pb.addEventListener('click', () => { if (prat) return parar(); mudarLivre(false, true); comecar(); });
+    q('.mi-livre').addEventListener('change', e => mudarLivre(e.target.checked, true));
+    q('.mi-limpa').addEventListener('click', () => { marcadas.clear(); visor = null; pico = 0; pintar(); });
     sel.addEventListener('change', () => { if (prat) comecar(); });
     q('.mi-pro').addEventListener('click', () => { if (!prat) return; travado = false; marcadas.clear(); avancar(); });
     q('.mi-ant').addEventListener('click', () => { if (prat && prat.i) { marcadas.clear(); irPara(prat.i - 1); } });
     [['.mi-maos', 'maos', 'value'], ['.mi-oit', 'oitava', 'value'], ['.mi-ded', 'dedos', 'checked'], ['.mi-som', 'som', 'checked']].forEach(([s, k, p]) => q(s).addEventListener('change', e => { cf[k] = e.target[p]; salvar(); if (k === 'som' && !cf.som) [...dedos, ...pedal].forEach(cala); atualizar(); }));
     // sem teclado físico: na prática, cada clique prende ou solta a tecla da tela
-    caixa.addEventListener('pointerdown', e => { if (!prat || travado || pausada) return; const r = e.target.closest('rect'); for (const [m, x] of teclas) if (x === r) { if (marcadas.has(m)) marcadas.delete(m); else marcadas.add(m); if (alvoDe(prat.itens[prat.i]) && !alvos.some(a => casa(m, a.m))) setTimeout(() => { marcadas.delete(m); pintar(); }, 300); apertou(m); } });
-    window.Midi = { refazer: () => { if (prat) refazer({ i: prat.i }); }, este: (v, mostrar) => { if (prat) { marcadas.clear(); travado = false; prat = { itens: [v], i: 0, ciclo: prat.ciclo, mostrar }; irPara(0); } else mostrar(v); },
-      pausar: () => { if (prat) { pausada = true; marcadas.clear(); travado = false; pintar(); } }, voltar: () => { if (!prat || !pausada) return; pausada = false; if (prat.suja) refazer({ i: prat.i }); else irPara(prat.i); }, get praticando() { return !!prat; } };
+    caixa.addEventListener('pointerdown', e => { const tc = livre && e.target.closest('rect'); if (tc) for (const [m, x] of teclas) if (x === tc) { if (!marcadas.delete(m)) marcadas.add(m); pico = 0; visor = null; pintar(); } if (livre || !prat || travado || pausada) return; const r = e.target.closest('rect'); for (const [m, x] of teclas) if (x === r) { if (marcadas.has(m)) marcadas.delete(m); else marcadas.add(m); if (alvoDe(prat.itens[prat.i]) && !alvos.some(a => casa(m, a.m))) setTimeout(() => { marcadas.delete(m); pintar(); }, 300); apertou(m); } });
+    window.Midi = { get livre() { return livre; }, refazer: () => { if (prat) refazer({ i: prat.i }); }, este: (v, mostrar) => { if (prat && !livre) { marcadas.clear(); travado = false; prat = { itens: [v], i: 0, ciclo: prat.ciclo, mostrar }; irPara(0); } else mostrar(v); },
+      pausar: () => { if (prat) { pausada = true; marcadas.clear(); travado = false; pintar(); } }, voltar: () => { if (!prat || !pausada) return; pausada = false; if (livre) return; if (prat.suja) refazer({ i: prat.i }); else irPara(prat.i); }, get praticando() { return !!prat; } };
     addEventListener('DOMContentLoaded', opcoes); opcoes(); atualizar();
   }
 }

@@ -466,7 +466,7 @@
       <!-- Top Control Strip -->
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <!-- Active Chord Badge + Hand Legend -->
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="dk-so-acorde flex flex-wrap items-center gap-2 sm:gap-3">
           <div class="flex items-center gap-2 bg-studio-950 border border-slate-800 px-3 py-1 rounded-xl">
             <span class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Ativo:</span>
             <span id="dock-chord-name" class="font-mono text-sm sm:text-base font-extrabold text-amber-400">D9</span>
@@ -3794,6 +3794,7 @@ window.MidiSeq = {
   mostrar(it) { const c = it.id && document.getElementById(it.id); if (!c) return; if (c.classList.contains('chord-card-active')) { it.sym = activeDockChord.symbol; return; } const som = window.playChordAudio; window.playChordAudio = () => {}; try { c.click(); } finally { window.playChordAudio = som; } it.sym = activeDockChord.symbol; }
 };
 </script>
+<script src="acordes-nomes.js"></script>
 <script src="midi.js"></script>
 <script>
 // escolha de aberturas (aberturas-ui.js): converte entre o formato das aulas e o comum

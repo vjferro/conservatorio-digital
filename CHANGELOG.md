@@ -2,6 +2,15 @@
 
 Cada melhoria do app entra aqui com a versão e a descrição. As versões 1 a 12 são anteriores a este repositório e estão registradas só como histórico.
 
+## 1.0.22 (2027-01-01)
+- Teclado fixo (nas quatro áreas)
+  - Nova caixa "Tocar livre": tira do teclado as marcações dos acordes e deixa só as teclas, para estudar livremente.
+  - Visor de acordes: mostra a cifra do que está sendo tocado, com as notas e os graus. Reconhece tríades, tétrades, tensões, sus, diminutos, aumentados e inversões; com duas notas, mostra o intervalo.
+  - Funciona com o teclado MIDI, com o pedal e com cliques nas teclas da tela (o botão Limpar solta as teclas clicadas).
+  - A escolha vale para todas as áreas. Se a função Praticar estiver ligada, ela espera e continua do mesmo acorde ao sair do modo livre.
+- Testes
+  - Nomes dos acordes nos 12 tons (testes/acordes-nomes.js) e modo livre nas quatro áreas (testes/livre.js).
+
 ## 1.0.21 (2026-12-31)
 - Versão para Windows
   - Ícone com o logo do Conservatório Digital.

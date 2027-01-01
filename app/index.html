@@ -148,7 +148,7 @@ iframe[hidden]{display:none}
   });
 
   // Teclado MIDI: uma conexão só, repassada para a área visível
-  let midi = null, midiEstado = { s: 'off' };
+  let midi = null, midiEstado = { s: 'off' }, livre = false; // livre: modo Tocar livre, igual nas quatro áreas
   const midiAvisa = (e) => { midiEstado = e; for (const k in frames) { try { frames[k].contentWindow.postMessage({ app: 'harmonia', midiEstado }, '*'); } catch (err) {} } };
   const midiLigar = () => {
     const nomes = [];
@@ -166,7 +166,9 @@ iframe[hidden]{display:none}
   };
   addEventListener('message', (e) => {
     const d = e.data; if (!d || d.app !== 'harmonia' || !d.midi || !Object.values(frames).some(f => f.contentWindow === e.source)) return;
-    if (d.midi === 'conectar') midiConectar(); else try { e.source.postMessage({ app: 'harmonia', midiEstado }, '*'); } catch (err) {}
+    if (d.midi === 'conectar') return midiConectar();
+    if (d.midi === 'livre') { livre = !!d.valor; for (const k in frames) if (frames[k].contentWindow !== e.source) try { frames[k].contentWindow.postMessage({ app: 'harmonia', livre }, '*'); } catch (err) {} return; }
+    try { e.source.postMessage({ app: 'harmonia', midiEstado, livre }, '*'); } catch (err) {}
   });
   // se a permissão já foi dada antes, conecta sozinho
   try { navigator.permissions.query({ name: 'midi' }).then(p => { if (p.state === 'granted') midiConectar(); }, () => {}); } catch (e) {}
